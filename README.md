@@ -4,8 +4,8 @@ A companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for 
 
 ## How to use
 
-1. Add pstack `/add-plugin pstack` → `/setup-pstack`.
-2. Add gd-pstack to Cursor using `/add-plugin` gd-pstack.
+1. Add pstack `/add-plugin pstack` -> `/setup-pstack`.
+2. In Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> "https://github.com/ProHandsomeGod/gd-pstack" -> Import. Or clone to `~/.cursor/plugins/local/` and reload Cursor.
 3. Open the game project folder.
 4. Run `/setup-gd-pstack`. If you are using Godot, it sets things up automatically (writes `.cursor/rules/gd-pstack.mdc` in this project). If you use another engine, just answer its quick questions.
 5. Run `/create-gd-verification-skill`. It ask about the project, writes `.cursor/skills/verify-<game>/`, and test it once to prove it works.
@@ -36,7 +36,7 @@ flowchart TD
 
 You still start with `/poteto-mode` plus what you want. Then:
 
-1. pstack picks the right recipe (a playbook) — bug fix, new feature, make it faster, etc.
+1. pstack picks the right recipe (a playbook) - bug fix, new feature, make it faster, etc.
 
 2. Follows the recipe step by step. When the recipe asks for a control skill, gd-pstack uses `verify-<game>` instead of `control-ui`, `control-cli`, or a browser.
 

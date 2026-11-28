@@ -1,0 +1,16 @@
+{
+  "name": "gd-pstack-plugins",
+  "owner": {
+    "name": "macpie"
+  },
+  "metadata": {
+    "description": "Marketplace for the gd-pstack plugin, a companion to pstack for any game project."
+  },
+  "plugins": [
+    {
+      "name": "gd-pstack",
+      "source": ".",
+      "description": "A companion to pstack for any game project."
+    }
+  ]
+}
