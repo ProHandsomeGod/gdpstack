@@ -1,0 +1,110 @@
+---
+name: create-gd-verification-skill
+description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /create-gd-verification-skill, or when a game project has no verify-<game> control surface."
+disable-model-invocation: true
+---
+
+# Create a game verification skill
+
+This skill generates a project-local verification skill at `.cursor/skills/verify-<game>/` in the game repo. You write it for the next agent, not for a human: it will be read cold, mid-task.
+
+This is not a pstack playbook fork. Formal verification, shipping, and independent review stay pstack's.
+
+Run this in the game project, not in the gd-pstack plugin folder. If `.cursor/rules/gd-pstack.mdc` is missing, tell the user to run `/setup-gd-pstack` first, then stop unless they ask you to run setup now.
+
+## Detect again
+
+Use the same official-adapter list as setup. In this version:
+
+- **Godot** — marker file: `project.godot`. Follow the Godot official adapter in the "If this is Godot" section below. Bounds are Godot 4.7 / 4.7.2-stable. Do not invent engine APIs past what that version documents.
+
+If detect disagrees with what setup wrote, say so and follow current detect. You may keep the composition vocabulary already in the project rule unless the interview updates it.
+
+If no official adapter matches, this is an unknown engine. Bind through interview. That is enough for the skill to exist. Automated drive stays off until there is a documented inspect/input path.
+
+## 1. Interview
+
+Always learn the game name and a feature map. Prefer the codebase, and only ask what you cannot observe.
+
+Choose `<game>` as a short kebab-case slug from the project's display name or folder name. Do not collide with an unrelated existing skill name.
+
+If the project does not open or build as-is, fix that first (or report it precisely) before generating. A skill written against a broken base teaches wrong steps.
+
+### If an official adapter matched
+
+Take surfaces, driver, pitfalls, and skill defaults from that adapter. Ask only which of those surfaces this game actually uses, plus the feature map and any launch paths you cannot observe.
+
+### If no official adapter matched
+
+Ask:
+
+- How to launch each surface this game has: logic or headless, packed or exported playable, visual, and player eval
+- What a passing log or exit looks like, if they have one
+- Whether there is a documented inspect/input path. If the user cannot point at a documented mechanism, the driver is not supported. Do not invent one.
+- What evidence can be captured on each surface
+- Composition vocabulary, if setup did not already record it
+
+## 2. Generate the skill, and a driver only when one is documented
+
+Write `.cursor/skills/verify-<game>/SKILL.md` with YAML frontmatter (`name: verify-<game>` and a description that names the game and when to use it — without frontmatter the skill never registers) and these sections, each grounded in what the interview found (no placeholders left):
+
+- **Launch:** the exact commands for this project, and how to tell the instance is ready. Include teardown.
+- **Doctor:** one read-only check that answers whether this instance is worth driving — process up, expected engine version if known, project path, log, display name, and any feature flags the interview found.
+- **Drive:** the inspect/input recipe for this repo, or a clear statement that automated drive is not supported.
+- **Evidence:** what to capture for each surface, and where it goes. Cleanup must not delete it. For playtest, evidence is the playtest plus notes.
+- **Cleanup:** how to tear down instances this run started. Never kill by process name; kill what you started. Evidence survives.
+- **Helpers:** any script the skill ships is executable, and its invocation is shown in the skill body.
+
+Also write a feature map under `.cursor/skills/verify-<game>/` (an index plus one file per seeded feature). Each feature file should say, from the player's point of view, what it is, how to reach it, how to drive it, and what observable end state proves it.
+
+Add a debug-only driver only when the adapter or the interview supplies a documented inspect/input path. Enable it in a verify or debug configuration, not in the player release.
+
+## 3. Fill the project rule
+
+Once the skill exists, update `.cursor/rules/gd-pstack.mdc` so every `verify-<game>` placeholder is the real skill name. Do not write user-level Cursor rules.
+
+## 4. Prove the generated skill before handing it over
+
+Run its own instructions end to end once, as far as this project can go:
+
+- Always: launch, doctor, capture what evidence this surface allows, clean up.
+- If automated drive is supported: drive one mapped feature as well.
+- After cleanup, confirm the evidence still exists at the named location.
+
+Fix what fails, and run cleanup after failed iterations too. An untested generated skill is a draft, not a deliverable. Player-eval-only proof does not enable unattended loops. Unattended loops stay off until a documented drive path has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feel and fun eval without a human.
+
+## 5. Hand off
+
+Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule is the source of the eval loop:
+
+- A logic or assertion pass is not a player test.
+- After the work, the main agent playtests and evaluates feel and fun. A fresh verifier then does the same eval, including its own playtest when it can. Give the verifier only the task goal, the playtest evidence, and `verify-<game>`. It must not only re-grade the author's notes.
+- Only both verdicts together are a pass. If either fails, fix the named issues — one juice pass in that round if fun is weak (make it a lot more fun) — then both stages run again, up to three rounds, with a fresh Stage 2 verifier each round.
+- Missing evidence is a proof fail: fail closed, and do not loop it as a feel fail. A missing drive path is not a proof fail by itself.
+- Feel and fun are judgments, not checkable oracles. Two runs can disagree.
+- Unattended loops stay off until a documented drive path has been proved once. Player-eval-only proof does not enable unattended loops.
+
+## If this is Godot
+
+Use this official adapter. It matches `adapters/godot/ADAPTER.md`.
+
+**Interview the repo, not the user**, and only ask what you cannot observe:
+
+- `project.godot`: Godot version expectation, `config/name`, main scene, autoloads, display and window settings, and any other project settings that affect launch
+- Export presets: which presets exist, whether a debug or verify preset already exists, and which features they enable
+- How the game starts, and any existing harnesses, headless scripts, or verify scenes
+- User-facing features from scenes, menus, and docs, enough to seed a feature map
+
+Choose `<game>` from `config/name` or the project directory.
+
+**Launch.** Use the editor binary with `--headless --path`, and optionally `--scene` or `--script`. A `--script` must extend `SceneTree` or `MainLoop`. Export is a separate editor-binary step (`--export-release` / `--export-debug`). Packed smoke runs the exported binary with all-template flags only — do not pass `--path`, `--scene`, or `--script` to a stock release template.
+
+**Stop.** Use `SceneTree.quit`, or `--quit` / `--quit-after` (iterations, not physics ticks). Do not use `OS.quit()`.
+
+**Inspect and input.** In-process only (`Input.parse_input_event` / `Viewport.push_input`). No DAP or remote-debug as a scene-tree bus. No OS input injection. Do not use `Input.action_press` if the game needs `_input()`. Follow `adapters/godot/driver/TEMPLATE.md` when you add the driver. Enable it in a verify or debug export preset, not in the player release.
+
+**Capture.** Headless disables all rendering; RenderingServer methods return dummy values, and there are no pixels. `Viewport.get_texture` after `await RenderingServer.frame_post_draw` is only valid when a real renderer is present. Compare visual evidence tolerantly; physics and rendering are not deterministic, so a zero pixel diff is not required.
+
+**Do not specify until proven.** Do not teach these as supported methods unless this repo has already proven them: headless screenshots, `--write-movie` as gameplay evidence, GUT or GdUnit as built-in, `--test` as a project runner, physics replay.
+
+Physics is not officially deterministic.

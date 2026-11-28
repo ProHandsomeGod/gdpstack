@@ -1,0 +1,22 @@
+{
+  "name": "gd-pstack",
+  "displayName": "gd-pstack",
+  "version": "0.4.1",
+  "description": "A companion to pstack for any game project. After setup, it becomes the matching control surface and the working rules for the game repo.",
+  "author": {
+    "name": "macpie",
+    "url": "https://github.com/ProHandsomeGod"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gd-pstack",
+    "gdpstack",
+    "gd",
+    "pstack",
+    "game-dev",
+    "godot",
+    "verification"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/"
+}

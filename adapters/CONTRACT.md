@@ -1,0 +1,62 @@
+# Official adapter contract
+
+An official adapter is optional help for a known engine. It is not what makes gd-pstack work on a game project. The project-local rule and the generated `verify-<game>` skill are.
+
+This file is the schema. The Godot pack at `adapters/godot/` is the first instance. Do not invent engine APIs. Only document what that engine's version already documents.
+
+To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it names) and add its marker to the detect list in `skills/setup-gd-pstack/SKILL.md` and `skills/create-gd-verification-skill/SKILL.md`. Those skills run inside the game project, so they must carry the detect list themselves.
+
+## What an ADAPTER.md must declare
+
+### Identity
+
+- `id` — short slug, for example `godot`
+- display name
+
+### Detect
+
+- Marker paths relative to the project root
+- How to read the engine version, or `unknown` if it cannot be read
+- First matching official adapter wins. If two match, stop and ask. Auto-invoke writes nothing in that case.
+- Unknown means no pack matched, not "this is not a game."
+
+### Bounds
+
+- Supported versions
+- If the project is outside them: warn, and do not claim version-bounded behavior. The core rule may still be written.
+
+### Composition
+
+- `inventory_objects` — what to inventory before creating something new
+- `place_and_tune_document` and `reusable_instance`, or none
+
+### Surfaces
+
+For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
+
+- Supported or not
+- A documented launch recipe
+- Valid evidence, and evidence that is not valid
+
+### Driver
+
+- Supported or not
+- The documented inspect/input mechanism only. If the engine has no documented agent-callable inspect/input path, the driver is not supported.
+- Debug-only templates. They must not ship in the player release.
+- Do not invent a shared driver that claims to work on every engine.
+
+### Pitfalls
+
+- Fail-closed rules for this engine
+
+### Skill defaults
+
+- Starter Launch, Doctor, Drive, Evidence, and Cleanup text that the create skill can specialize
+
+## Ownership
+
+- Adapter packs live in this plugin.
+- The project rule and `verify-<game>` live in the game repo.
+- Setup writes the rule.
+- The create skill writes `verify-<game>` and patches the skill name into the rule.
+- Agents doing work only see that rule and that skill. Playbooks never see adapters.
