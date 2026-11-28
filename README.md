@@ -2,7 +2,37 @@
 
 A companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
 
+## How to use
+
+1. Add pstack `/add-plugin pstack` → `/setup-pstack`.
+2. Add gd-pstack to Cursor using `/add-plugin` gd-pstack.
+3. Open the game project folder.
+4. Run `/setup-gd-pstack`. If you are using Godot, it sets things up automatically (writes `.cursor/rules/gd-pstack.mdc` in this project). If you use another engine, just answer its quick questions.
+5. Run `/create-gd-verification-skill`. It ask about the project, writes `.cursor/skills/verify-<game>/`, and test it once to prove it works.
+6. Start with `/poteto-mode`, and give a checkable pass or fail like "Add a double-jump so the player can reach the high ledge". Do not write "make it better" as the check.
+7. Sit back, the main agent and the fresh verifier playtest your game up to 3 times until it feels great!
+
+`/gd-pstack-help` explains the skills and common pitfalls.
+
 ## Work flow
+
+```mermaid
+flowchart TD
+  A[Goal plus a checkable pass or fail] --> B["/poteto-mode matches a pstack playbook"]
+  B --> C[Playbook asks for a control skill]
+  C --> D["gd-pstack: use verify-game, not control-ui or browser"]
+  D --> E[Inventory what already exists for reuse]
+  E --> F[Do the tasks]
+  F --> G["/verify-game: launches the game, plays it, and takes notes"]
+  G --> S1[Stage 1: main agent playtests, evals feel and fun]
+  S1 -->|Missing evidence| PF[Fail closed. Do not loop]
+  S1 -->|Feel or fun ready| S2[Stage 2: fresh verifier playtests and evals]
+  S2 -->|Missing evidence| PF
+  S2 -->|Both agent pass| REV[Return to the pstack playbook]
+  S2 -->|feel/fun fail, <3 rounds| FIX["Fix named issues. if fun is weak: make it a lot more fun"]
+  FIX --> S1
+  S2 -->|3 rounds done| FC[Fail closed.]
+```
 
 You still start with `/poteto-mode` plus what you want. Then:
 
@@ -39,24 +69,6 @@ You still start with `/poteto-mode` plus what you want. Then:
 
 Feel and fun: May add a standard later without changing this flow.
 
-```mermaid
-flowchart TD
-  A[Goal plus a checkable pass or fail] --> B["/poteto-mode matches a pstack playbook"]
-  B --> C[Playbook asks for a control skill]
-  C --> D["gd-pstack: use verify-game, not control-ui or browser"]
-  D --> E[Inventory what already exists for reuse]
-  E --> F[Do the tasks]
-  F --> G["/verify-game: launches the game, plays it, and takes notes"]
-  G --> S1[Stage 1: main agent playtests, evals feel and fun]
-  S1 -->|Missing evidence| PF[Fail closed. Do not loop]
-  S1 -->|Feel or fun ready| S2[Stage 2: fresh verifier playtests and evals]
-  S2 -->|Missing evidence| PF
-  S2 -->|Both agent pass| REV[Return to the pstack playbook]
-  S2 -->|feel/fun fail, <3 rounds| FIX["Fix named issues. if fun is weak: make it a lot more fun"]
-  FIX --> S1
-  S2 -->|3 rounds done| FC[Fail closed.]
-```
-
 ## Works on any game project
 
 gd-pstack is a trust loop. Three layers:
@@ -84,18 +96,6 @@ flowchart TD
   I --> J
   J --> K[Two-stage feel and fun eval]
 ```
-
-## How to use
-
-1. Add pstack `/add-plugin pstack` → `/setup-pstack`.
-2. Add gd-pstack to Cursor using `/add-plugin` gd-pstack.
-3. Open the game project folder.
-4. Run `/setup-gd-pstack`. If you are using Godot, it sets things up automatically (writes `.cursor/rules/gd-pstack.mdc` in this project). If you use another engine, just answer its quick questions.
-5. Run `/create-gd-verification-skill`. It ask about the project, writes `.cursor/skills/verify-<game>/`, and test it once to prove it works.
-6. Start with `/poteto-mode`, and give a checkable pass or fail like "Add a double-jump so the player can reach the high ledge". Do not write "make it better" as the check.
-7. Sit back, the main agent and the fresh verifier playtest your game up to 3 times until it feels great!
-
-`/gd-pstack-help` explains the skills and common pitfalls.
 
 ## If your project is Godot
 
