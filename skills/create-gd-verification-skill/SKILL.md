@@ -10,7 +10,7 @@ This skill generates a project-local verification skill at `.cursor/skills/verif
 
 This is not a pstack playbook fork. Formal verification, shipping, and independent review stay pstack's.
 
-Run this in the game project, not in the gd-pstack plugin folder. If `.cursor/rules/gd-pstack.mdc` is missing, tell the user to run `/setup-gd-pstack` first, then stop unless they ask you to run setup now.
+Run this in the game project, not in the gdpstack plugin folder. If `.cursor/rules/gdpstack.mdc` is missing, tell the user to run `/setup-gdpstack` first, then stop unless they ask you to run setup now.
 
 ## Detect again
 
@@ -61,7 +61,7 @@ Add a debug-only driver only when the adapter or the interview supplies a docume
 
 ## 3. Fill the project rule
 
-Once the skill exists, update `.cursor/rules/gd-pstack.mdc` so every `verify-<game>` placeholder is the real skill name. Do not write user-level Cursor rules.
+Once the skill exists, update `.cursor/rules/gdpstack.mdc` so every `verify-<game>` placeholder is the real skill name. Do not write user-level Cursor rules.
 
 ## 4. Prove the generated skill before handing it over
 

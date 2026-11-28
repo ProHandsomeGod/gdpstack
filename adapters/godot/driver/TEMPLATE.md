@@ -22,4 +22,4 @@ The create skill specializes this for the game repo. Do not invent APIs past God
 
 ## Placement
 
-Write the driver under the game project, not inside the gd-pstack plugin folder. Name the files clearly, for example `addons/gd-pstack-driver/` or a debug autoload the generated skill documents. The generated `verify-<game>` skill must say how to enable it and how to invoke it.
+Write the driver under the game project, not inside the gdpstack plugin folder. Name the files clearly, for example `addons/gdpstack-driver/` or a debug autoload the generated skill documents. The generated `verify-<game>` skill must say how to enable it and how to invoke it.

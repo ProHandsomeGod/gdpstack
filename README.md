@@ -1,18 +1,18 @@
-# gd-pstack
+# gdpstack
 
 A companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
 
 ## How to use
 
 1. Add pstack `/add-plugin pstack` -> `/setup-pstack`.
-2. In Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> "https://github.com/ProHandsomeGod/gd-pstack" -> Import. Or clone to `~/.cursor/plugins/local/` and reload Cursor.
+2. In Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import. Or clone to `~/.cursor/plugins/local/` and reload Cursor.
 3. Open the game project folder.
-4. Run `/setup-gd-pstack`. If you are using Godot, it sets things up automatically (writes `.cursor/rules/gd-pstack.mdc` in this project). If you use another engine, just answer its quick questions.
+4. Run `/setup-gdpstack`. If you are using Godot, it sets things up automatically (writes `.cursor/rules/gdpstack.mdc` in this project). If you use another engine, just answer its quick questions.
 5. Run `/create-gd-verification-skill`. It ask about the project, writes `.cursor/skills/verify-<game>/`, and test it once to prove it works.
 6. Start with `/poteto-mode`, and give a checkable pass or fail like "Add a double-jump so the player can reach the high ledge". Do not write "make it better" as the check.
 7. Sit back, the main agent and the fresh verifier playtest your game up to 3 times until it feels great!
 
-`/gd-pstack-help` explains the skills and common pitfalls.
+`/gdpstack-help` explains the skills and common pitfalls.
 
 ## Work flow
 
@@ -20,7 +20,7 @@ A companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for 
 flowchart TD
   A[Goal plus a checkable pass or fail] --> B["/poteto-mode matches a pstack playbook"]
   B --> C[Playbook asks for a control skill]
-  C --> D["gd-pstack: use verify-game, not control-ui or browser"]
+  C --> D["gdpstack: use verify-game, not control-ui or browser"]
   D --> E[Inventory what already exists for reuse]
   E --> F[Do the tasks]
   F --> G["/verify-game: launches the game, plays it, and takes notes"]
@@ -38,7 +38,7 @@ You still start with `/poteto-mode` plus what you want. Then:
 
 1. pstack picks the right recipe (a playbook) - bug fix, new feature, make it faster, etc.
 
-2. Follows the recipe step by step. When the recipe asks for a control skill, gd-pstack uses `verify-<game>` instead of `control-ui`, `control-cli`, or a browser.
+2. Follows the recipe step by step. When the recipe asks for a control skill, gdpstack uses `verify-<game>` instead of `control-ui`, `control-cli`, or a browser.
 
 3. Before any edit, it checks what already exists and reuses or extends it. It does not create a new one until that check shows it is missing.
 
@@ -71,7 +71,7 @@ Feel and fun: May add a standard later without changing this flow.
 
 ## Works on any game project
 
-gd-pstack is a trust loop. Three layers:
+gdpstack is a trust loop. Three layers:
 
 1. Game dev **core rules**, written into this project by setup.
 2. Game's feature map **`verify-<game>`**, a skill generated for this game. This is the bind, the same way pstack's `verify-<app>` binds to a software project.

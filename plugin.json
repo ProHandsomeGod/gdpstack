@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "gd-pstack",
+  "name": "gdpstack",
   "version": "0.4.1",
   "description": "A companion to pstack for any game project. After setup, it becomes the matching control surface and the working rules for the game repo.",
   "author": {
@@ -9,7 +9,6 @@
   },
   "license": "MIT",
   "keywords": [
-    "gd-pstack",
     "gdpstack",
     "gd",
     "pstack",

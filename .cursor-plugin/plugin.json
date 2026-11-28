@@ -1,6 +1,6 @@
 {
-  "name": "gd-pstack",
-  "displayName": "gd-pstack",
+  "name": "gdpstack",
+  "displayName": "gdpstack",
   "version": "0.4.1",
   "description": "A companion to pstack for any game project. After setup, it becomes the matching control surface and the working rules for the game repo.",
   "author": {
@@ -9,7 +9,6 @@
   },
   "license": "MIT",
   "keywords": [
-    "gd-pstack",
     "gdpstack",
     "gd",
     "pstack",
@@ -18,5 +17,6 @@
     "verification"
   ],
   "category": "developer-tools",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "logo": "assets/logo.png"
 }

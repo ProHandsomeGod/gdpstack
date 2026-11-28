@@ -1,6 +1,6 @@
 # Godot adapter
 
-Official gd-pstack adapter for Godot.
+Official gdpstack adapter for Godot.
 
 ## Identity
 

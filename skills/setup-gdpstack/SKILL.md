@@ -1,11 +1,11 @@
 ---
-name: setup-gd-pstack
-description: Write a project-local always-applied gd-pstack rule in a game project after pstack is available. Use for /setup-gd-pstack, or when setting up gd-pstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
+name: setup-gdpstack
+description: Write a project-local always-applied gdpstack rule in a game project after pstack is available. Use for /setup-gdpstack, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
 ---
 
-# Setup gd-pstack
+# Setup gdpstack
 
-Run this in the game project you want to work on, not in the gd-pstack plugin folder.
+Run this in the game project you want to work on, not in the gdpstack plugin folder.
 
 This skill writes a project-local always-applied rule so pstack playbooks use `verify-<game>` instead of `control-ui`, `control-cli`, or a browser. It does not replace `/setup-pstack`. Formal verification, shipping, and independent review stay pstack's.
 
@@ -17,12 +17,12 @@ Official adapters in this version:
 
 If more than one marker matches and you cannot tell which project is open, stop and ask. Do not auto-write.
 
-**Auto-invoke** (the user did not explicitly run `/setup-gd-pstack`):
+**Auto-invoke** (the user did not explicitly run `/setup-gdpstack`):
 
-- If exactly one official adapter matches, and `.cursor/rules/gd-pstack.mdc` does not already exist, continue.
+- If exactly one official adapter matches, and `.cursor/rules/gdpstack.mdc` does not already exist, continue.
 - Otherwise write nothing and stop. Do not ask questions. Do not explain unless the user asks.
 
-**Explicit `/setup-gd-pstack`:**
+**Explicit `/setup-gdpstack`:**
 
 - Continue even if no official adapter matches.
 - If the user says this is not a game project, write nothing and stop.
@@ -33,7 +33,7 @@ Stop and write nothing if a check fails.
 
 1. **pstack is already available.** pstack skills such as `setup-pstack` or `poteto-mode` must be loadable, and `/setup-pstack` should already have been run. If pstack is missing, tell the user to install pstack and run `/setup-pstack` first.
 2. Do not write anything under `~/.cursor/rules/`.
-3. Do not write the rule only inside the gd-pstack plugin folder. The rule belongs in the game project.
+3. Do not write the rule only inside the gdpstack plugin folder. The rule belongs in the game project.
 
 The game project root is the folder that contains the matching marker, or the workspace the user has open if there is no marker.
 
@@ -51,17 +51,17 @@ If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in thi
 
 ## Write the rule
 
-Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gd-pstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none).
+Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none).
 
 If the file already exists, keep any already-filled `verify-<game>` name unless the user asked to reset it. Do not silently overwrite a filled name with the placeholder.
 
 ```markdown
 ---
-description: gd-pstack working rules for this game project
+description: gdpstack working rules for this game project
 alwaysApply: true
 ---
 
-# gd-pstack
+# gdpstack
 
 This is a game project. Use `verify-<game>` as the matching control surface. When a pstack playbook says `control-ui`, `control-cli`, or "control skill", use `verify-<game>` instead. Do not open a browser to drive this game.
 

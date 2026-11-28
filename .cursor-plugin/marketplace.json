@@ -1,16 +1,17 @@
 {
-  "name": "gd-pstack-plugins",
+  "name": "gdpstack-plugins",
   "owner": {
     "name": "macpie"
   },
   "metadata": {
-    "description": "Marketplace for the gd-pstack plugin, a companion to pstack for any game project."
+    "description": "Marketplace for the gdpstack plugin, a companion to pstack for any game project."
   },
   "plugins": [
     {
-      "name": "gd-pstack",
+      "name": "gdpstack",
       "source": ".",
-      "description": "A companion to pstack for any game project."
+      "description": "A companion to pstack for any game project.",
+      "logo": "assets/logo.png"
     }
   ]
 }

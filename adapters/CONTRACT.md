@@ -1,10 +1,10 @@
 # Official adapter contract
 
-An official adapter is optional help for a known engine. It is not what makes gd-pstack work on a game project. The project-local rule and the generated `verify-<game>` skill are.
+An official adapter is optional help for a known engine. It is not what makes gdpstack work on a game project. The project-local rule and the generated `verify-<game>` skill are.
 
 This file is the schema. The Godot pack at `adapters/godot/` is the first instance. Do not invent engine APIs. Only document what that engine's version already documents.
 
-To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it names) and add its marker to the detect list in `skills/setup-gd-pstack/SKILL.md` and `skills/create-gd-verification-skill/SKILL.md`. Those skills run inside the game project, so they must carry the detect list themselves.
+To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it names) and add its marker to the detect list in `skills/setup-gdpstack/SKILL.md` and `skills/create-gd-verification-skill/SKILL.md`. Those skills run inside the game project, so they must carry the detect list themselves.
 
 ## What an ADAPTER.md must declare
 
