@@ -8,6 +8,7 @@ The create skill specializes this for the game repo. Do not invent APIs past God
 
 - Live in-process in the running game, for example as a debug-only autoload or addon.
 - Accept inspect and input in-process only, with `Input.parse_input_event` and `Viewport.push_input`.
+- For a real-time playtest, may set `Engine.time_scale` below 1 when the agent cannot complete a checkable action at normal speed. Restore it to 1 before cleanup finishes. Feel and fun still need a real-time sample, or those judgments are not a pass.
 - Stop the tree with `SceneTree.quit`. Do not call `OS.quit()`.
 - For a visual capture, wait for `await RenderingServer.frame_post_draw`, then use `Viewport.get_texture`. Never do this in headless: it disables all rendering, RenderingServer methods return dummy values, and there are no pixels.
 

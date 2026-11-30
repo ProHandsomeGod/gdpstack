@@ -18,7 +18,7 @@ To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it name
 - Marker paths relative to the project root
 - How to read the engine version, or `unknown` if it cannot be read
 - First matching official adapter wins. If two match, stop and ask. Auto-invoke writes nothing in that case.
-- Unknown means no pack matched, not "this is not a game."
+- Unknown means no pack matched, not "this is not a game." Setup and the create skill still observe the project first and only ask what they cannot observe.
 
 ### Bounds
 
@@ -43,6 +43,7 @@ For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
 - Supported or not
 - The documented inspect/input mechanism only. If the engine has no documented agent-callable inspect/input path, the driver is not supported.
 - Debug-only templates. They must not ship in the player release.
+- If the engine documents a time-scale or slow-mo path, the adapter may allow it as debug bullet-time for real-time playtests. Cleanup must restore normal time. Do not invent one. Feel and fun still need a real-time sample, or those judgments are not a pass.
 - Do not invent a shared driver that claims to work on every engine.
 
 ### Pitfalls

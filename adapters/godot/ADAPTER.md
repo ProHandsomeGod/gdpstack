@@ -56,7 +56,7 @@ Official gdpstack adapter for Godot.
 - Supported: yes
 - Launch: a non-headless or packed playable surface
 - Valid evidence: the playtest plus notes
-- The project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if the feature gate passed. Follow those skills for the eval. In this engine, autoloads, input, the player, save paths, and scene changes are shared primitives that expand `/gdp2-feature-check` to the full map. Evidence is the playtest plus notes. Neither stage may skip this, and neither may pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. Missing evidence is a proof fail, not a feature or feel loop. A missing drive path is not a proof fail by itself; unattended loops stay off. If a gate is not a pass, do not stop `/poteto-mode`. Return to the already-running pstack playbook with the failed result, and make sure the game still works. That return is not a pass. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`.
+- The project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if that gate passed or was unfixable, then `/gdp2-full-check`. Follow those skills for the eval. In this engine, autoloads, input, the player, save paths, and scene changes are shared primitives that expand `/gdp2-feature-check` and `/gdp2-full-check` to the full map. Evidence is the playtest plus notes. Neither stage may skip this, and neither may pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. Cannot playtest is an exit gate, not a feature or feel loop. A missing drive path is not cannot playtest; unattended loops stay off. If a playtest is possible, do it. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed; restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. If a gate is not a pass, do not stop `/poteto-mode`. Return to the already-running pstack playbook when this flow says to, and make sure the game still works. That return is not a pass. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`, then `/gdp2-full-check` on the whole game flow and the full map.
 
 ## Driver
 
@@ -72,7 +72,7 @@ Official gdpstack adapter for Godot.
 
 - Headless is not visual proof. It disables all rendering, and RenderingServer methods return dummy values.
 - Stock packed release has no `--scene` or `--script`.
-- The feature check is a playtest pass or fail, not a compile or unit-test green. `/gdp2-feature-check` includes a blast-radius regression; autoloads, input, the player, save paths, and scene changes expand that set to the full map. Feel and fun are judgments from the playtest, not auto-passes from logs, compile, or unit tests. The agent may not skip the playtest, and may not pass with no evidence. Only both stages passing `/gdp2-feature-check`, then both stages passing `/gdp2-feel-fun`, together are a full eval pass.
+- The feature check is a playtest pass or fail, not a compile or unit-test green. `/gdp2-feature-check` includes a blast-radius regression; autoloads, input, the player, save paths, and scene changes expand that set to the full map. Feel and fun are judgments from the playtest, not auto-passes from logs, compile, or unit tests. The agent may not skip the playtest, and may not pass with no evidence. Only both stages passing `/gdp2-feature-check`, then both stages passing `/gdp2-feel-fun`, then `/gdp2-full-check` with feature, feel, and fun all passing, together are a full eval pass. `Engine.time_scale` may be used as debug bullet-time; restore it to `1` in cleanup, and do not ship it in the player release. Feel and fun still need a real-time sample.
 - Physics is not officially deterministic, even with a fixed timestep and a seeded RNG.
 - Do not teach these as supported unless this repo has already proven them: headless screenshots, `--write-movie` as gameplay evidence, GUT or GdUnit as built-in, `--test` as a project runner, physics replay.
 
@@ -88,7 +88,7 @@ One read-only check: is this instance worth driving? Process up, Godot version a
 
 ### Drive
 
-Use the in-process driver for this repo. Inspect and input are in-process only.
+Use the in-process driver for this repo. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release.
 
 ### Evidence
 
@@ -96,4 +96,4 @@ Capture only what is valid for the surface you launched. Write the files to a na
 
 ### Cleanup
 
-Tear down instances this run started. Never kill by process name; kill what you started. Evidence survives.
+Tear down instances this run started. Never kill by process name; kill what you started. Evidence survives. If `Engine.time_scale` was changed, restore it to `1` before cleanup finishes, and do not leave the game slowed down.

@@ -20,7 +20,7 @@ Use the same official-adapter list as setup. In this version:
 
 If detect disagrees with what setup wrote, say so and follow current detect. You may keep the composition vocabulary already in the project rule unless the interview updates it.
 
-If no official adapter matches, this is an unknown engine. Bind through interview. That is enough for the skill to exist. Automated drive stays off until there is a documented inspect/input path.
+If no official adapter matches, this is an unknown engine. Bind from what you can observe in the project, and only ask what you cannot observe. That is enough for the skill to exist. Automated drive stays off until there is a documented inspect/input path.
 
 ## 1. Interview
 
@@ -32,27 +32,29 @@ If the project does not open or build as-is, fix that first (or report it precis
 
 ### If an official adapter matched
 
-Take surfaces, driver, pitfalls, and skill defaults from that adapter. Ask only which of those surfaces this game actually uses, plus the feature map and any launch paths you cannot observe.
+Take surfaces, driver, pitfalls, and skill defaults from that adapter. Observe which of those surfaces this game actually uses, the feature map, and launch paths. Ask only what you cannot observe.
 
 ### If no official adapter matched
 
-Ask:
+Observe the repo for:
 
 - How to launch each surface this game has: logic or headless, packed or exported playable, visual, and player eval
 - What a passing log or exit looks like, if they have one
-- Whether there is a documented inspect/input path. If the user cannot point at a documented mechanism, the driver is not supported. Do not invent one.
+- Whether there is a documented inspect/input path. If you cannot find a documented mechanism, the driver is not supported. Do not invent one. Do not block generating the skill on that question.
 - What evidence can be captured on each surface
 - Composition vocabulary, if setup did not already record it
 
+Only ask what you cannot observe.
+
 ## 2. Generate the skill, and a driver only when one is documented
 
-Write `.cursor/skills/verify-<game>/SKILL.md` with YAML frontmatter (`name: verify-<game>` and a description that names the game and when to use it — without frontmatter the skill never registers) and these sections, each grounded in what the interview found (no placeholders left):
+Write `.cursor/skills/verify-<game>/SKILL.md` with YAML frontmatter (`name: verify-<game>` and a description that names the game and when to use it — without frontmatter the skill never registers) and these sections, each grounded in what you observed, and in what you had to ask (no placeholders left):
 
 - **Launch:** the exact commands for this project, and how to tell the instance is ready. Include teardown.
 - **Doctor:** one read-only check that answers whether this instance is worth driving — process up, expected engine version if known, project path, log, display name, and any feature flags the interview found.
-- **Drive:** the inspect/input recipe for this repo, or a clear statement that automated drive is not supported.
+- **Drive:** the inspect/input recipe for this repo, or a clear statement that automated drive is not supported. If the game is real-time and a documented bullet-time or time-scale path exists, document how to use it for playtests. Do not invent one. It must not ship in the player release.
 - **Evidence:** what to capture for each surface, and where it goes. Cleanup must not delete it. For playtest, evidence is the playtest plus notes.
-- **Cleanup:** how to tear down instances this run started. Never kill by process name; kill what you started. Evidence survives.
+- **Cleanup:** how to tear down instances this run started. Never kill by process name; kill what you started. Evidence survives. If bullet-time was used, restore normal time before cleanup finishes, and do not leave the game slowed down.
 - **Helpers:** any script the skill ships is executable, and its invocation is shown in the skill body.
 
 Also write a feature map under `.cursor/skills/verify-<game>/` (an index plus one file per seeded feature). Each feature file should say, from the player's point of view, what it is, how to reach it, how to drive it, and what observable end state proves it.
@@ -75,13 +77,13 @@ Fix what fails, and run cleanup after failed iterations too. An untested generat
 
 ## 5. Hand off
 
-Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if the feature gate passed, and that those skills are the source of the eval loop:
+Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if that gate passed or was unfixable, then `/gdp2-full-check`, and that those skills are the source of the eval loop:
 
 - A logic or assertion pass is not a player test.
-- After the work, run `/gdp2-feature-check`, then `/gdp2-feel-fun` if `/gdp2-feature-check` passed. Follow those skills for the gates. If `/gdp2-feature-check` does not pass, or evidence is missing, do not start `/gdp2-feel-fun`, do not stop `/poteto-mode`, return to the already-running pstack playbook, and leave the game working. That is not a verified task.
-- If feel or fun have not passed, return to the playbook and leave the game working. That is not a feel or fun pass.
-- Missing evidence is a proof fail: the eval is not a pass, and do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook with the proof fail, and make sure the game still works. A missing drive path is not a proof fail by itself. An unproved feature is not a pass.
-- The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not checkable oracles. Two runs can disagree. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`.
+- After the work, run `/gdp2-feature-check`, then `/gdp2-feel-fun` if `/gdp2-feature-check` passed or was unfixable, then `/gdp2-full-check`. Follow those skills for the gates. If the run cannot playtest, do not start the later eval skills, do not stop `/poteto-mode`, return to the already-running pstack playbook, and leave the game working. That is not a verified task.
+- If `/gdp2-full-check` hits its cap and only the features pass, return to the playbook and leave the game working. That is not a feel or fun pass, and not a full eval pass.
+- Cannot playtest is an exit gate: the eval is not a pass, and do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook, and make sure the game still works. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip or missing notes is not an exit. An unproved feature is not a pass.
+- The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not checkable oracles. Two runs can disagree. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`, then `/gdp2-full-check` on the whole game flow and the full map.
 - Unattended loops stay off until a documented drive path has been proved once. Player-eval-only proof does not enable unattended loops.
 
 ## If this is Godot
@@ -101,7 +103,7 @@ Choose `<game>` from `config/name` or the project directory.
 
 **Stop.** Use `SceneTree.quit`, or `--quit` / `--quit-after` (iterations, not physics ticks). Do not use `OS.quit()`.
 
-**Inspect and input.** In-process only (`Input.parse_input_event` / `Viewport.push_input`). No DAP or remote-debug as a scene-tree bus. No OS input injection. Do not use `Input.action_press` if the game needs `_input()`. Follow `adapters/godot/driver/TEMPLATE.md` when you add the driver. Enable it in a verify or debug export preset, not in the player release.
+**Inspect and input.** In-process only (`Input.parse_input_event` / `Viewport.push_input`). No DAP or remote-debug as a scene-tree bus. No OS input injection. Do not use `Input.action_press` if the game needs `_input()`. Follow `adapters/godot/driver/TEMPLATE.md` when you add the driver. Enable it in a verify or debug export preset, not in the player release. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed; restore it to `1` before cleanup finishes. Feel and fun still need a real-time sample, or those judgments are not a pass.
 
 **Capture.** Headless disables all rendering; RenderingServer methods return dummy values, and there are no pixels. `Viewport.get_texture` after `await RenderingServer.frame_post_draw` is only valid when a real renderer is present. Compare visual evidence tolerantly; physics and rendering are not deterministic, so a zero pixel diff is not required.
 
