@@ -56,7 +56,7 @@ Official gdpstack adapter for Godot.
 - Supported: yes
 - Launch: a non-headless or packed playable surface
 - Valid evidence: the playtest plus notes
-- The project rule owns the two-stage feel and fun eval. Evidence is the playtest plus notes. Neither stage may skip this, and neither may pass with no evidence. There is no fixed rubric yet. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Only both verdicts together are a pass. If either fails, fix the named issues — one juice pass in that round if fun is weak (make it a lot more fun) — then both stages run again, up to three rounds, with a fresh Stage 2 verifier each round. Missing evidence is a proof fail, not a feel loop. A missing drive path is not a proof fail by itself; unattended loops stay off.
+- The project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if the feature gate passed. Follow those skills for the eval. In this engine, autoloads, input, the player, save paths, and scene changes are shared primitives that expand `/gdp2-feature-check` to the full map. Evidence is the playtest plus notes. Neither stage may skip this, and neither may pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. Missing evidence is a proof fail, not a feature or feel loop. A missing drive path is not a proof fail by itself; unattended loops stay off. If a gate is not a pass, do not stop `/poteto-mode`. Return to the already-running pstack playbook with the failed result, and make sure the game still works. That return is not a pass. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`.
 
 ## Driver
 
@@ -72,7 +72,7 @@ Official gdpstack adapter for Godot.
 
 - Headless is not visual proof. It disables all rendering, and RenderingServer methods return dummy values.
 - Stock packed release has no `--scene` or `--script`.
-- Feel and fun are judgments from the playtest, not auto-passes from logs, compile, or unit tests. The agent may not skip the playtest, and may not pass with no evidence. Only both verdicts together are a pass.
+- The feature check is a playtest pass or fail, not a compile or unit-test green. `/gdp2-feature-check` includes a blast-radius regression; autoloads, input, the player, save paths, and scene changes expand that set to the full map. Feel and fun are judgments from the playtest, not auto-passes from logs, compile, or unit tests. The agent may not skip the playtest, and may not pass with no evidence. Only both stages passing `/gdp2-feature-check`, then both stages passing `/gdp2-feel-fun`, together are a full eval pass.
 - Physics is not officially deterministic, even with a fixed timestep and a seeded RNG.
 - Do not teach these as supported unless this repo has already proven them: headless screenshots, `--write-movie` as gameplay evidence, GUT or GdUnit as built-in, `--test` as a project runner, physics replay.
 

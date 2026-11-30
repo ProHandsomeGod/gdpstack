@@ -1,6 +1,6 @@
 ---
-name: create-gd-verification-skill
-description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /create-gd-verification-skill, or when a game project has no verify-<game> control surface."
+name: gdp1-proj-verify-skills
+description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /gdp1-proj-verify-skills, or when a game project has no verify-<game> control surface."
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ This skill generates a project-local verification skill at `.cursor/skills/verif
 
 This is not a pstack playbook fork. Formal verification, shipping, and independent review stay pstack's.
 
-Run this in the game project, not in the gdpstack plugin folder. If `.cursor/rules/gdpstack.mdc` is missing, tell the user to run `/setup-gdpstack` first, then stop unless they ask you to run setup now.
+Run this in the game project, not in the gdpstack plugin folder. If `.cursor/rules/gdpstack.mdc` is missing, tell the user to run `/gdp1-setup` first, then stop unless they ask you to run setup now.
 
 ## Detect again
 
@@ -71,17 +71,17 @@ Run its own instructions end to end once, as far as this project can go:
 - If automated drive is supported: drive one mapped feature as well.
 - After cleanup, confirm the evidence still exists at the named location.
 
-Fix what fails, and run cleanup after failed iterations too. An untested generated skill is a draft, not a deliverable. Player-eval-only proof does not enable unattended loops. Unattended loops stay off until a documented drive path has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feel and fun eval without a human.
+Fix what fails, and run cleanup after failed iterations too. An untested generated skill is a draft, not a deliverable. Player-eval-only proof does not enable unattended loops. Unattended loops stay off until a documented drive path has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feature, feel, and fun eval without a human.
 
 ## 5. Hand off
 
-Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule is the source of the eval loop:
+Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if the feature gate passed, and that those skills are the source of the eval loop:
 
 - A logic or assertion pass is not a player test.
-- After the work, the main agent playtests and evaluates feel and fun. A fresh verifier then does the same eval, including its own playtest when it can. Give the verifier only the task goal, the playtest evidence, and `verify-<game>`. It must not only re-grade the author's notes.
-- Only both verdicts together are a pass. If either fails, fix the named issues — one juice pass in that round if fun is weak (make it a lot more fun) — then both stages run again, up to three rounds, with a fresh Stage 2 verifier each round.
-- Missing evidence is a proof fail: fail closed, and do not loop it as a feel fail. A missing drive path is not a proof fail by itself.
-- Feel and fun are judgments, not checkable oracles. Two runs can disagree.
+- After the work, run `/gdp2-feature-check`, then `/gdp2-feel-fun` if `/gdp2-feature-check` passed. Follow those skills for the gates. If `/gdp2-feature-check` does not pass, or evidence is missing, do not start `/gdp2-feel-fun`, do not stop `/poteto-mode`, return to the already-running pstack playbook, and leave the game working. That is not a verified task.
+- If feel or fun have not passed, return to the playbook and leave the game working. That is not a feel or fun pass.
+- Missing evidence is a proof fail: the eval is not a pass, and do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook with the proof fail, and make sure the game still works. A missing drive path is not a proof fail by itself. An unproved feature is not a pass.
+- The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not checkable oracles. Two runs can disagree. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`.
 - Unattended loops stay off until a documented drive path has been proved once. Player-eval-only proof does not enable unattended loops.
 
 ## If this is Godot

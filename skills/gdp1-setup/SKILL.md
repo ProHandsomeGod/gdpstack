@@ -1,6 +1,6 @@
 ---
-name: setup-gdpstack
-description: Write a project-local always-applied gdpstack rule in a game project after pstack is available. Use for /setup-gdpstack, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
+name: gdp1-setup
+description: Write a project-local always-applied gdpstack rule in a game project after pstack is available. Use for /gdp1-setup, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
 ---
 
 # Setup gdpstack
@@ -17,12 +17,12 @@ Official adapters in this version:
 
 If more than one marker matches and you cannot tell which project is open, stop and ask. Do not auto-write.
 
-**Auto-invoke** (the user did not explicitly run `/setup-gdpstack`):
+**Auto-invoke** (the user did not explicitly run `/gdp1-setup`):
 
 - If exactly one official adapter matches, and `.cursor/rules/gdpstack.mdc` does not already exist, continue.
 - Otherwise write nothing and stop. Do not ask questions. Do not explain unless the user asks.
 
-**Explicit `/setup-gdpstack`:**
+**Explicit `/gdp1-setup`:**
 
 - Continue even if no official adapter matches.
 - If the user says this is not a game project, write nothing and stop.
@@ -47,7 +47,7 @@ If no official adapter matched (explicit setup only):
 2. Ask what to inventory, or use a short list you can see in the repo, for example objects, scenes, prefabs, assets, or scripts.
 3. Ask whether the project has a place-and-tune document (a scene, prefab, blueprint, or similar) and what a reusable instance is called. If it has none, record none.
 
-If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in this project, use that skill's real name in place of `verify-<game>` everywhere in the rule. Otherwise leave the literal placeholder `verify-<game>`, and tell the user that `/create-gd-verification-skill` will fill it in.
+If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in this project, use that skill's real name in place of `verify-<game>` everywhere in the rule. Otherwise leave the literal placeholder `verify-<game>`, and tell the user that `/gdp1-proj-verify-skills` will fill it in.
 
 ## Write the rule
 
@@ -81,25 +81,23 @@ Do not use on-screen text when a visual, audio, or spatial alternative can say t
 
 ## After the task
 
-Playtest on a playable surface. Evaluate continuous feel (visual, response, and the rest) and evaluate fun. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. There is no fixed rubric yet; judge from the playtest.
+Playtest on a playable surface. Run `/gdp2-feature-check` first. Do not start `/gdp2-feel-fun` until `/gdp2-feature-check` has passed. Follow those skills for how each gate runs. Do not inline a different procedure. Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence.
 
-Then a fresh verifier that did not do this work must run the same feel and fun eval, including its own playtest when a playable surface can be launched. Give it only the task goal, the playtest evidence, and `verify-<game>`. It may use `verify-<game>` to playtest; it must not only re-grade the author's notes. Do not give it this conversation, your memories, or your self-justification. When you can pick a model, use a different model family.
+If `/gdp2-feature-check` is not a pass, do not start `/gdp2-feel-fun`. Do not stop `/poteto-mode`. Return to the already-running pstack playbook with the failed result, at the next step; do not restart `/poteto-mode` or the playbook from the first step. Before returning, make sure the game still works: it launches and is playable. If the loop left it broken, fix that first. That is not a verified task.
 
-In each round, both stages run, even if Stage 1's feel or fun verdict is a fail. Both verdicts must pass. A pass from only one side is not a pass.
+If `/gdp2-feature-check` has passed, run `/gdp2-feel-fun`. If feel and fun are not a pass, do not stop `/poteto-mode`. Return to the already-running pstack playbook with the failed result, at the next step; do not restart `/poteto-mode` or the playbook from the first step. Before returning, make sure the game still works: it launches and is playable. If the loop left it broken, fix that first. The feature gate has already passed; do not throw that away, and do not treat feel or fun as a pass.
 
-If either verdict fails, fix the named feel or fun issues — one juice pass in that round if fun is weak (make it a lot more fun). That fix starts the next round. Playtest again, and both stages run again, with a fresh Stage 2 verifier — do not resume the previous one. Cap the loop at three rounds. If both have not passed by then, fail closed and stop. Do not start a fourth round.
+If the failure is missing evidence, that is a proof fail. The eval is not a pass. Do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook with the proof fail, at the next step. Before returning, make sure the game still works: it launches and is playable.
 
-If the failure is missing evidence, that is a proof fail. Fail closed. Do not loop it as a feel fail, and do not run Stage 2. A missing drive path is not a proof fail by itself: unattended loops stay off, and the playtest can still run with a human or on a playable surface the agent can observe. Do not claim an unattended playtest pass when there is no proved drive path.
-
-A logic or assertion pass is not a player test. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests.
+A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests.
 
 ## Proof
 
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feel and fun eval without a human. Player-eval-only proof does not enable unattended loops. Only both verdicts together are a pass.
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp2-feature-check`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feature, feel, and fun eval without a human. Player-eval-only proof does not enable unattended loops. Only both stages passing `/gdp2-feature-check`, then both stages passing `/gdp2-feel-fun`, together are a full eval pass. A failed eval is still not a pass, but it does not stop `/poteto-mode`. Return to the already-running pstack playbook, and leave the game working. A return after a failed `/gdp2-feature-check` is not a verified task. Before you release the game, run `/gdp3-ultimate-check`.
 ```
 
 For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance.
 
 ## After the rule is written
 
-Tell the user the path you wrote, that the rule is project-local, and which adapter matched, or that the engine is unknown and was bound by interview. Offer `/create-gd-verification-skill` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.
+Tell the user the path you wrote, that the rule is project-local, and which adapter matched, or that the engine is unknown and was bound by interview. Offer `/gdp1-proj-verify-skills` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.
