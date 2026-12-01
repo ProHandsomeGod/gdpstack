@@ -2,7 +2,7 @@
 
 `/gdp6-eval-edit-ultimate`, you may declare loop cap when calling.
 
-the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun, and the full game.
+the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun, and the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md).
 
 ```mermaid
 flowchart TD
@@ -35,7 +35,9 @@ flowchart TD
     S3 -->|all sections passed| OK["passed"]
 ```
 
-since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage. that last stage is `/gdp5-playtest-eval-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest. see [full test](3-full-test.md). called skills' default 3-round caps are off on ultimate. there is no default outer cap.
+since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
+
+that last stage is `/gdp5-playtest-eval-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills' default 3-round caps are off on ultimate.
 
 the release check passes only if every section passed: inventory eval, systems eval, and all playtest sections.
 

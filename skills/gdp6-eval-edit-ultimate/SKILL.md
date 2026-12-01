@@ -13,14 +13,16 @@ The flow, in this order:
 2. Update the feature map, the inventory, and the systems map.
 3. Playtest-and-edit features, systems, fun, then the full game flow.
 
-## Preconditions
+After each edit section that changed something (a revamp, a named fix, or `/gdp4-more-fun`), call `/gdp2-what-happened` before you continue. If that section did not edit, skip it or let that skill say nothing was edited and stop. Do not change section order.
+
+## preconditions
 
 Stop and write nothing if a check fails.
 
 1. `.cursor/rules/gdpstack.mdc` exists. If not, tell the user to run `/gdp1-setup` first.
 2. A generated `.cursor/skills/verify-*/SKILL.md` exists and has been proved once. If not, run `/gdp1-setup-proj-verify` first.
 
-## What to check
+## what to check
 
 Use `verify-<game>` on every playable surface that skill already documents, including a packed or exported surface when one is documented. Do not invent a surface, a store checklist, a legal check, or an engine API that the skill or an official adapter does not already document.
 
@@ -36,26 +38,24 @@ On those surfaces:
    - Call `/gdp5-playtest-feature` on the full map, not a blast radius. Follow that skill for the feature gate, including feature map completeness. Systems architecture consistency is `/gdp5-eval-system`. On fail, fix named issues and retry. Loop until the feature gate passes.
    - Call `/gdp5-playtest-system` on all playable, visible, hearable, and otherwise observable systems, full map, not a blast radius. Follow that skill. On fail, fix named issues and retry. Loop until the systems playtest passes. Start this skill even if `/gdp5-playtest-feature` was unfixable or hit a declared cap; that is not a feature pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
    - Fun: call `/gdp5-playtest-feel-fun`. Follow that skill for the feel and fun eval. On fail, use `/gdp4-more-fun` and named feel or fun fixes, then retry. Loop until feel and fun pass. Start this skill even if `/gdp5-playtest-system` was unfixable or hit a declared cap; that is not a systems playtest pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
-   - Call `/gdp5-playtest-eval-full` as the final full test, on the full map, same scope as a direct call of that skill, not a blast radius. Follow that skill: it evals inventory and systems, then playtests feature, system, and feel-fun together, and includes every current gdp5 eval and playtest. That skill's default three-round cap is off here. On fail, fix named issues and retry. Loop until that skill's full pass. Start this skill even if `/gdp5-playtest-feel-fun` was unfixable or hit a declared cap; that is not a feel or fun pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
+   - Call `/gdp5-playtest-eval-full` as the final full test, on the full map, same scope as a direct call of that skill, not a blast radius. Follow that skill: it evals inventory and systems, then playtests feature, system, feel-fun, and perf together, and includes every current gdp5 eval and playtest. That skill's default three-round cap is off here. On fail, fix named issues and retry. Loop until that skill's full pass. Start this skill even if `/gdp5-playtest-feel-fun` was unfixable or hit a declared cap; that is not a feel or fun pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
 
 Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a release pass. Inconclusive is not a pass.
 
-## Each round
+## each round
 
-Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the main agent check plus a new sub-agent check. Do not skip a skill or a stage. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
+Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the author play pass, then `playtester`. Follow `docs/skills-info/verify-playtest.md`. Do not skip a skill or a stage. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
 
 When you call those skills from this check, they loop until their gate passes. They do not apply their three-round caps, and they do not return to the pstack playbook. There is no default cap. If the user declared a cap when they called this command, this skill owns that cap.
 
-## Loop until all pass
+## loop until all pass
 
-If any check fails, that skill or section fixes the named issues — for fun, `/gdp4-more-fun` and named feel or fun fixes — and continues its loop. After a fix, do not shrink the set to a blast radius. For a release check, unfixable is not a pass: go to the next step, and do not call it a release pass.
+If any check fails, that skill or section fixes the named issues (for fun, `/gdp4-more-fun` and named feel or fun fixes) and continues its loop. After a fix, do not shrink the set to a blast radius. For a release check, unfixable is not a pass: go to the next step, and do not call it a release pass.
 
-If the failure is cannot playtest, that is an exit gate. Do not loop it as a feel, feature, or systems fail, and do not run the sub-agent stage. The game is not ready to release. That is not a soft pass. Leave the game working if you can. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip, missing notes, missing drive path, incomplete map, or consistency fail is not cannot playtest.
+If the failure is cannot playtest, that is an exit gate. Follow `docs/skills-info/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. The game is not ready to release. That is not a soft pass. Leave the game working if you can. Do not claim an unattended release pass when there is no proved drive path, or when any shipped feature was unproved.
 
 Loop until all checks pass. There is no default cap. If the user declared a cap when they called this command, each section counts its own attempts against that cap. When a section hits the cap, stop looping that section and go to the next step. Hitting the cap is not a pass for that section. After the last skill, the release check passes only if every section passed: the inventory eval, the systems eval, and all playtest sections (feature, systems, feel and fun, and full). If any section was unfixable or hit the cap, the game is not ready to release, even if later sections passed. That is not a soft pass. Report what still failed. Leave the game working: it launches and is playable.
 
-A missing drive path is not cannot playtest: unattended loops stay off, and a playtest can still run with a human. Do not claim an unattended release pass when there is no proved drive path, or when any shipped feature was unproved.
-
-## After the check
+## after the check
 
 Tell the user whether the release check passed, which surfaces you used, the inventory eval and systems eval verdicts, which features and systems passed, which were unproved, the inventory, feature map, and systems map completeness and consistency verdicts, and the feel and fun verdicts, including `/gdp5-playtest-eval-full`. If it did not pass, list what is left and that the game is not ready to release.

@@ -1,6 +1,6 @@
 # systems map
 
-the systems map lists every system in the project. enter it at `.cursor/gdpstack/systems-map.md`.
+the systems map lists every system in the project. enter it at `.cursor/gdpstack/systems-map/systems-map.md`.
 - a new system is added there before it is written.
 - edit a system in one place, and everyone who uses it gets the change.
 ---

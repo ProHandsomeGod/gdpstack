@@ -1,6 +1,6 @@
 # inventory
 
-the inventory lists every reusable object in the project (in Godot: node scenes). enter it at `.cursor/gdpstack/inventory.md`. storing shape, budgets, and how to read are in [map storage](2-map-storage.md).
+the inventory lists every reusable object in the project (in Godot: node scenes). enter it at `.cursor/gdpstack/inventory/inventory.md`. storing shape, budgets, and how to read are in [map storage](2-map-storage.md).
 
 - `/gdp2-view-inventory` reads the index and tells you how to open a branch.
 - `/gdp3-update-inventory` scans the project and refreshes it so every reusable object is listed, and splits or merges files as needed.
@@ -27,6 +27,9 @@ flowchart TD
     I -->|ok| K[continue]
 ```
 
-the inventory lists reusable objects (Godot: node scenes / placeable reusable objects), not every file under `assets/`. `inventory/unused.md` is not a root type and must not be chunked. do not split the tree into have-user / no-user copies of the same types.
+the inventory lists reusable objects (Godot: node scenes / placeable reusable objects), not every file under `assets/`. `unused.md` stays in the inventory top folder, not in `leaves/`. it is not a root type and must not be chunked.
 
+unused objects may be `/gdp4-trash-clean` uncertain candidates only if they also fail the future-use test (no planned or upcoming note in the maps). they wait for the user and are not auto-deleted after a passing test.
+
+see [trash clean](4-trash-clean.md).
 see [map storage](2-map-storage.md).

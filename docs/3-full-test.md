@@ -2,7 +2,7 @@
 
 `/gdp5-playtest-eval-full` playtests and evals everything: every current gdp5 eval and playtest, and every future gdp5 eval and playtest will be included here when added.
 
-the flow: [eval inventory, system loop] → [playtest feature, system, feel fun at the same time loop].
+the flow: [eval inventory, system loop] → [playtest feature, system, feel fun, and perf at the same time loop].
 
 ```mermaid
 flowchart TD
@@ -13,14 +13,15 @@ flowchart TD
     I -->|cap, not a pass| S
     S -->|revamp or fail, <3 rounds| SR["fix, including /gdp4-revamp-system"]
     SR --> S
-    S -->|passed| P["playtest feature, system, and feel fun at the same time"]
+    S -->|passed| P["playtest feature, system, feel fun, and perf at the same time"]
     S -->|cap, not a pass| P
     subgraph play["one playtest round"]
         P --> PF["/gdp5-playtest-feature"]
         P --> PS["/gdp5-playtest-system"]
         P --> FUN["/gdp5-playtest-feel-fun"]
+        P --> PERF["/gdp5-playtest-perf"]
     end
-    PF & PS & FUN --> R{all three passed?}
+    PF & PS & FUN & PERF --> R{all four passed?}
     R -->|no, <3 rounds| FIX["fix named issues, including /gdp4-more-fun if feel or fun failed"]
     FIX --> P
     R -->|cannot playtest| CPT["go on as cannot playtest, not a pass"]
@@ -38,7 +39,9 @@ rounds and go on:
 - when `/gdp6-eval-edit-ultimate` calls this skill, that cap is off.
 - cannot playtest is not a thing in the eval stage. an incomplete map is a named fail, then `/gdp3-update-*`, not cannot playtest.
 - go on to the next step only if `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or cannot playtest happened in a playtest stage.
-- feel and fun are part of the simultaneous playtest loop, and a full skill pass needs them too. if they have not passed after the cap, but inventory, system, and feature eval and playtest have, go on as not a full pass.
+- feel, fun, and perf are part of the simultaneous playtest loop, and a full skill pass needs them too. if they have not passed after the cap, but inventory, system, and feature eval and playtest have, go on as not a full pass.
 - after 3 rounds without the required passes and without cannot playtest: not a pass. the main thread still returns to the already-running pstack playbook so work does not hang, and leaves the game working.
 
 the main thread only runs this skill for the post-task eval and playtest. it does not also auto-run the individual gdp5 skills as sibling steps. those skills stay callable on their own.
+
+`/gdp5-playtest-perf` measures frame time, hitches, and load spikes. procedure is in that skill. evidence is notes plus an in-engine timing log, not video. play, take evidence, then eval; playtester call, verdict, and that flow are in [verify playtest](3-verify-playtest.md).
