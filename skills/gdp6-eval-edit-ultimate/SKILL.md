@@ -1,0 +1,61 @@
+---
+name: gdp6-eval-edit-ultimate
+description: Run a full pre-release eval and edit on a game project; inventory and systems eval-revamp, updated maps, then playtest of features, systems, feel, fun, and the whole game flow. Use for /gdp6-eval-edit-ultimate, "ready to release", "before shipping the game", or a full-map check. Loop on edits until all pass, or stop as not ready to release.
+---
+
+# eval edit ultimate
+
+Run this in the game project, not in the gdpstack plugin folder. This is the pre-release check and edit. It is not the per-task eval. It does not replace pstack's Shipping playbook. Do not use a blast radius here.
+
+The flow, in this order:
+
+1. Eval-revamp inventory, then systems.
+2. Update the feature map, the inventory, and the systems map.
+3. Playtest-and-edit features, systems, fun, then the full game flow.
+
+## Preconditions
+
+Stop and write nothing if a check fails.
+
+1. `.cursor/rules/gdpstack.mdc` exists. If not, tell the user to run `/gdp1-setup` first.
+2. A generated `.cursor/skills/verify-*/SKILL.md` exists and has been proved once. If not, run `/gdp1-setup-proj-verify` first.
+
+## What to check
+
+Use `verify-<game>` on every playable surface that skill already documents, including a packed or exported surface when one is documented. Do not invent a surface, a store checklist, a legal check, or an engine API that the skill or an official adapter does not already document.
+
+On those surfaces:
+
+1. **Doctor.** The instance is worth driving.
+2. **Eval-revamp inventory, then systems.** Sequential loops, inventory first, then systems.
+   - Inventory: call `/gdp5-eval-inventory`. If it says revamp, call `/gdp4-revamp-inventory`, then eval again. Loop until the inventory eval passes, or it is unfixable, or it hits a declared cap.
+   - Systems: call `/gdp5-eval-system`. If it says revamp, call `/gdp4-revamp-system`, then eval again. Loop until the systems eval passes, or it is unfixable, or it hits a declared cap.
+   Start the systems loop even if the inventory section was unfixable or hit a declared cap; that is not an inventory pass, and not a release pass. After a revamp, leave the game working: it launches and is playable. An incomplete inventory or systems map during these evals is a named fail, not cannot playtest: the eval skills complete the index, then continue.
+3. **Update the maps.** After the eval-revamp loops, even if a section was unfixable or hit a declared cap, call `/gdp3-update-feature-map`, `/gdp3-update-inventory`, and `/gdp3-update-system-map` so all three indexes list every item in the project. Then continue.
+4. **Playtest-and-edit features, systems, fun, then full.** Then the playtest-and-edit loops, in this order:
+   - Call `/gdp5-playtest-feature` on the full map, not a blast radius. Follow that skill for the feature gate, including systems map and inventory completeness and consistency, and feature map completeness. On fail, fix named issues and retry. Loop until the feature gate passes.
+   - Call `/gdp5-playtest-system` on all playable, visible, hearable, and otherwise observable systems, full map, not a blast radius. Follow that skill. On fail, fix named issues and retry. Loop until the systems playtest passes. Start this skill even if `/gdp5-playtest-feature` was unfixable or hit a declared cap; that is not a feature pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
+   - Fun: call `/gdp5-playtest-feel-fun`. Follow that skill for the feel and fun eval. On fail, use `/gdp4-more-fun` and named feel or fun fixes, then retry. Loop until feel and fun pass. Start this skill even if `/gdp5-playtest-system` was unfixable or hit a declared cap; that is not a systems playtest pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
+   - Call `/gdp5-playtest-eval-full` on the whole game flow and the full feature map. Follow that skill, including completeness and consistency for the inventory, the feature map, and the systems map, on the full map. On fail, fix named issues and retry. Loop until feature, feel, and fun all pass. Start this skill even if `/gdp5-playtest-feel-fun` was unfixable or hit a declared cap; that is not a feel or fun pass, and not a release pass. Do not start it if this run already exited for cannot playtest.
+
+Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a release pass. Inconclusive is not a pass.
+
+## Each round
+
+Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the main agent check plus a new sub-agent check. Do not skip a skill or a stage. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
+
+When you call those skills from this check, they loop until their gate passes. They do not apply their three-round caps, and they do not return to the pstack playbook. There is no default cap. If the user declared a cap when they called this command, this skill owns that cap.
+
+## Loop until all pass
+
+If any check fails, that skill or section fixes the named issues — for fun, `/gdp4-more-fun` and named feel or fun fixes — and continues its loop. After a fix, do not shrink the set to a blast radius. For a release check, unfixable is not a pass: go to the next step, and do not call it a release pass.
+
+If the failure is cannot playtest, that is an exit gate. Do not loop it as a feel, feature, or systems fail, and do not run the sub-agent stage. The game is not ready to release. That is not a soft pass. Leave the game working if you can. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip, missing notes, missing drive path, incomplete map, or consistency fail is not cannot playtest.
+
+Loop until all checks pass. There is no default cap. If the user declared a cap when they called this command, each section counts its own attempts against that cap. When a section hits the cap, stop looping that section and go to the next step. Hitting the cap is not a pass for that section. After the last skill, the release check passes only if every section passed: the inventory eval, the systems eval, and all playtest sections (feature, systems, feel and fun, and full). If any section was unfixable or hit the cap, the game is not ready to release, even if later sections passed. That is not a soft pass. Report what still failed. Leave the game working: it launches and is playable.
+
+A missing drive path is not cannot playtest: unattended loops stay off, and a playtest can still run with a human. Do not claim an unattended release pass when there is no proved drive path, or when any shipped feature was unproved.
+
+## After the check
+
+Tell the user whether the release check passed, which surfaces you used, the inventory eval and systems eval verdicts, which features and systems passed, which were unproved, the inventory, feature map, and systems map completeness and consistency verdicts, and the feel and fun verdicts, including `/gdp5-playtest-eval-full`. If it did not pass, list what is left and that the game is not ready to release.

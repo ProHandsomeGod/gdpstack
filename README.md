@@ -1,126 +1,80 @@
 # gdpstack
 
-A companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
+a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
 
-## How to use
+## how to use
 
-### One time setup
-1. Add pstack `/add-plugin pstack` -> `/setup-pstack`.
-2. In Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import.
-    - If can't import: clone repo to `~/.cursor/plugins/local/` -> reload cursor.
-### Per project setup
-3. Open the game project folder.
-4. Run `/gdp1-setup`. It writes `.cursor/rules/gdpstack.mdc` in this project.
-5. Run `/gdp1-proj-verify-skills`. It writes `.cursor/skills/verify-<game>/`, and test it once.
-### To use
+### one time setup
+1. add pstack `/add-plugin pstack` -> `/setup-pstack`.
+2. in Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import.
+    - if can't import: clone repo to `~/.cursor/plugins/local/` -> reload cursor.
+### per project setup
+3. open the game project folder.
+4. run `/gdp1-setup`. it writes `.cursor/rules/gdpstack.mdc` in this project, a systems map that lists every system, and an inventory that lists every reusable object.
+5. run `/gdp1-setup-proj-verify`. it writes `.cursor/skills/verify-<game>/`, and test it once.
+### to use
 6. `/poteto-mode`, give a checkable pass or fail like "Add a double jump so the player can reach the high ledge".
-7. `/gdp3-ultimate-check` for heavy gameplay checking and editing.
+7. `/gdp6-eval-edit-ultimate` for heavy gameplay checking and editing.
 
-- After you update gdpstack, re-run `Per project setup` in the game project.
+- after you updated gdpstack, re-run `per project setup` in the game project and reload Cursor.
 
-## Skills
+## work flow
 
-- `/gdp1-setup` for initial setup (for each project).
-- `/gdp1-proj-verify-skills` for advanced setup (for each project).
-- `/gdp1-help` to seek help.
----
-- `/gdp2-feature-check` to playtest existing features.
-- `/gdp2-feel-fun` to playtest feel & fun.
-- `/gdp2-full-check` to playtest everything.
----
-- `/gdp3-ultimate-check` to call `/gdp2-feature-check`, `/gdp2-feel-fun`, and `/gdp2-full-check`, on playable `verify-<game>`. It loops on edits until all pass as default.
-
-## Work flow
-
-Start with `/poteto-mode` + what you want:
+start with `/poteto-mode` + what you want:
 
 ```mermaid
 flowchart TD
-    A["/poteto-mode"] --> B["matches a pstack playbook"]
-    B --> C[Asks for control skills]
-    C --> D["Project .mdc"]
+    A["/poteto-mode, matches a pstack playbook"] --> B["rebinds controls to verify-game"]
     subgraph gdpstack["gdpstack"]
-        D --> D1["Rebinds control-ui, control-cli to verify-game"]
-        D --> D2[Check what exists for reuse/extend]
-        D --> D3[etc.]
-        D1 & D2 & D3 --> F["Do the tasks"]
-        F --> FG1["/gdp2-feature-check: within blast radius"]
-        subgraph verify-game["verify-game: playtests"]
-            FG1 -->|Failed, <3 rounds| FFIX[Fix named issues]
-            FFIX --> FG1
-            FG1 -->|"Passed || >=3 rounds"| S1["/gdp2-feel-fun"]
-            S1 -->|Failed, <3 rounds| FIX["Fix named issues"]
-            FIX --> S1
-            S1 -->|"Passed || >=3 rounds"| S3["/gdp2-full-check"]
-            S3 -->|Failed, <3 rounds| S3FIX[Fix named issues]
-            S3FIX --> S3
-        end
+        B --> C["[1] pre task docs"]
+        C --> D["[2] do the tasks"]
+        D --> E{"[3] playtest evals"}
+        E -->|failed| F[fix named issues]
+        F --> E
     end
-    FG1 -->|Cannot playtest| REV["Return to the pstack playbook"]
-    S3 -->|"Passed || >=3 rounds"| REV
+    E -->|cannot playtest| G["return to the pstack playbook"]
+    E -->|"passed"| G
 ```
 
-- During the work:
-    - if something can be placed or tuned in the engine's scene, not generate from code.
-    - An object used more than once becomes a reusable object.
-    - It does not use text when a visual, audio, or alternative can say the same thing.
+this is simplified flow. for more details, read files in /docs:
+- [detailed work flow](docs/1-work-flow.md).
+- [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
+- [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
+- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
+- [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling. distinct from main flow.
 
-- During the eval:
-    - The main agent and a fresh verifier both playtest. Only both passing is a pass.
-    - For real-time games, agents may slow the game so it can finish an action, then set speed back.
-    - Feel and fun have no fixed rubric.
+## skills (19)
 
-### Verify playtest
-
-Game's feature map **`verify-<game>`**, a skill generated for this game. This is the bind, the same way pstack's `verify-<app>` binds to a software project. The flow:
-
-```mermaid
-flowchart TD
-  A["verify-game starts (for playtest)"] --> B{What kind of test is this?}
-  B -->|Logic| C[Launch the invisible brain-test mode]
-  B -->|Final exported game| D[Launch the game]
-  B -->|Visual| E[Launch a visible game window]
-  C --> F[Doctor: Is the game ready to play?]
-  D --> F
-  E --> F
-  F -->|Not ready| X[Fail closed.]
-  F -->|Ready| G{Agent know how to play the game?}
-  G -->|Yes, and proved| H[Play and get evidence]
-  G -->|No| I[Waits for a human to play]
-  H --> J[Close the game, save evidences]
-  I --> J
-```
-
-### Ultimate check & edit
-
-`/gdp3-ultimate-check`, you may declare loop cap when calling.
-
-```mermaid
-flowchart TD
-    A["/gdp3-ultimate-check"] --> FG1["/gdp2-feature-check: full map"]
-    subgraph verify-game["verify-game: playtests"]
-        FG1 -->|Failed| FFIX[Fix named issues]
-        FFIX --> FG1
-        FG1 -->|"Passed || unfixable || >declared cap"| S1["/gdp2-feel-fun"]
-        S1 -->|Failed| FIX[Fix named issues]
-        FIX --> S1
-        S1 -->|"Passed || unfixable || >declared cap"| S3["/gdp2-full-check: whole game flow, full map"]
-        S3 -->|Failed| S3FIX[Fix named issues]
-        S3FIX --> S3
-    end
-    FG1 -->|Cannot playtest| NR["Failed"]
-    S3 -->|"Unfixable || >declared cap"| NR
-    S3 -->|All sections passed| OK["Passed"]
-```
-
-Since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
+### initial (3)
+- `/gdp1-setup` for initial setup (for each project).
+- `/gdp1-setup-proj-verify` for agent gameplay setup (for each project).
+- `/gdp1-help` to know more about gdpstack.
+### view (3)
+- `/gdp2-view-inventory` to read the reusable-object inventory.
+- `/gdp2-view-feature-map` to read the feature map.
+- `/gdp2-view-system-map` to read the systems map.
+### index (3)
+- `/gdp3-update-inventory` to scan the project and refresh the inventory (reusable objects).
+- `/gdp3-update-feature-map` to scan the project and refresh the feature map (how to play).
+- `/gdp3-update-system-map` to scan the project and refresh the systems map.
+### edit (3)
+- `/gdp4-revamp-inventory` to revamp reusable objects in the game.
+- `/gdp4-revamp-system` to revamp systems in the game so each system is written once and every related one uses it.
+- `/gdp4-more-fun` to make the game a lot more fun.
+### eval || playtest (6)
+- `/gdp5-eval-inventory` to eval whether objects should be reusable, and whether they are flexible enough.
+- `/gdp5-eval-system` to eval whether any system should be revamped.
+- `/gdp5-playtest-feature` to playtest existing features.
+- `/gdp5-playtest-system` to playtest all playable, visible, and hearable systems.
+- `/gdp5-playtest-feel-fun` to playtest feel & fun.
+- `/gdp5-playtest-eval-full` to playtest everything.
+### heavy eval edit (1)
+- `/gdp6-eval-edit-ultimate` to eval and revamp inventory and systems, update the maps, then playtest and edit features, systems, fun, and the full game, on playable `verify-<game>`. it loops on edits until all pass as default.
 
 ## Godot
 
-This plugin was made and tested with Godot (with mcp).
-
-Adapter details in `adapters/godot/`.
+this plugin was made and tested with Godot (with mcp). adapter in `adapters/godot/`.
 
 ---
 
-This plugin is free to use under the MIT license.
+this plugin is free to use under the MIT license.

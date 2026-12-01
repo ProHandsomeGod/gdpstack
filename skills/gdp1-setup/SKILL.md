@@ -13,7 +13,7 @@ This skill writes a project-local always-applied rule so pstack playbooks use `v
 
 Official adapters in this version:
 
-- **Godot** — marker file: `project.godot`. If you find one, that directory is the Godot project root. Use the Godot vocabulary: inventory "nodes, scenes, and scripts"; place-and-tune document "scene"; reusable instance "instance".
+- **Godot** — marker file: `project.godot`. If you find one, that directory is the Godot project root. Use the Godot vocabulary: inventory "nodes, scenes, and scripts"; place-and-tune document "scene"; reusable instance "instance". Reusable objects in the inventory file are nodes and scenes.
 
 If more than one marker matches and you cannot tell which project is open, stop and ask. Do not auto-write.
 
@@ -49,11 +49,11 @@ If no official adapter matched (explicit setup only):
 2. Infer what to inventory from what is in the repo, for example objects, scenes, prefabs, assets, or scripts. Only ask if you cannot tell.
 3. Infer whether the project has a place-and-tune document (a scene, prefab, blueprint, or similar) and what a reusable instance is called. If it has none, record none. Only ask if you cannot tell.
 
-If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in this project, use that skill's real name in place of `verify-<game>` everywhere in the rule. Otherwise leave the literal placeholder `verify-<game>`, and tell the user that `/gdp1-proj-verify-skills` will fill it in.
+If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in this project, use that skill's real name in place of `verify-<game>` everywhere in the rule. Otherwise leave the literal placeholder `verify-<game>`, and tell the user that `/gdp1-setup-proj-verify` will fill it in.
 
 ## Write the rule
 
-Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none).
+Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none). Then write the systems map and the inventory as the next sections say.
 
 If the file already exists, keep any already-filled `verify-<game>` name unless the user asked to reset it. Do not silently overwrite a filled name with the placeholder.
 
@@ -69,7 +69,9 @@ This is a game project. Use `verify-<game>` as the matching control surface. Whe
 
 ## Before any edit
 
-Inventory what already exists, including <inventory_objects>. Reuse or extend it. Do not create a new one until that inventory shows it is missing.
+Inventory what already exists, including <inventory_objects>. Reuse or extend it. Do not create a new one until that inventory shows it is missing. Call `/gdp2-view-inventory` to read the inventory at `.cursor/gdpstack/inventory.md`. The inventory must list every reusable object in the project. If you find a reusable object that is not on it, add it before you edit.
+
+Call `/gdp2-view-system-map` to read the systems map at `.cursor/gdpstack/systems-map.md`. The map must list every system in the project. If you find a system in the project that is not on the map, add it before you edit. If this change is a distinct feature, it is a system: find it on the map and reuse or extend it, or add a new entry first, then implement it once. An object script wires systems; it does not own them. Do not write a second, similar system.
 
 ## Composition
 
@@ -77,31 +79,95 @@ If the project has a place-and-tune document: if something can be placed or tune
 
 If it has none: do not invent one, and do not duplicate the same structure in two places.
 
+A distinct feature (dodge, walk, attack, buffs, death, or anything that may be used by more than one object) is a system from the first write, even if it has only one user so far. Put it in its own system, not in a script tied to one object. Everyone related uses that one system. When you edit, add, or remove behavior in a system, all of its users change. Variants are data on the system, not a copied script. A true exception must be documented on the map. You should be able to edit a system without opening other systems.
+
 ## Presentation
 
 Do not use on-screen text when a visual, audio, or spatial alternative can say the same thing.
 
 ## After the task
 
-Playtest on a playable surface. Run `/gdp2-feature-check` first. If that gate cannot playtest, do not start the later eval skills. If it passed, or if it was unfixable, run `/gdp2-feel-fun`. After `/gdp2-feel-fun` finishes, run `/gdp2-full-check`. Follow those skills for how each gate runs. Do not inline a different procedure. Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence.
+Call `/gdp3-update-inventory` and `/gdp3-update-system-map` so both still list every reusable object and every system in the project, including every one added in this task. A new system that is not on the map is not done. If this task adds or changes a feature, write or update that feature map entry in `verify-<game>` and its observable end state before the feature can pass. If the feature map is missing or incomplete, call `/gdp3-update-feature-map`.
+
+Playtest on a playable surface. Run `/gdp5-playtest-feature` first. If that gate cannot playtest, do not start the later eval skills. If it passed, or if it was unfixable, run `/gdp5-playtest-feel-fun`. After `/gdp5-playtest-feel-fun` finishes, run `/gdp5-playtest-eval-full`. Follow those skills for how each gate runs. Do not inline a different procedure. Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence.
 
 Cannot playtest is an exit gate: no playable surface can be launched or observed, so you cannot judge. The eval is not a pass. Do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step; do not restart `/poteto-mode` or the playbook from the first step. Before returning, make sure the game still works: it launches and is playable. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip or missing notes is not an exit.
 
-If `/gdp2-feature-check` is unfixable, that is not a feature pass. Continue to `/gdp2-feel-fun`, then `/gdp2-full-check`. Unfixable means a named leftover after the feature cap, or something outside the task that cannot be fixed without a scope change.
+If `/gdp5-playtest-feature` is unfixable, that is not a feature pass. Continue to `/gdp5-playtest-feel-fun`, then `/gdp5-playtest-eval-full`. Unfixable means a named leftover after the feature cap, or something outside the task that cannot be fixed without a scope change.
 
-If `/gdp2-feel-fun` is not a pass, still run `/gdp2-full-check`. Do not treat feel or fun as a pass.
+If `/gdp5-playtest-feel-fun` is not a pass, still run `/gdp5-playtest-eval-full`. Do not treat feel or fun as a pass.
 
-`/gdp2-full-check` recomputes the blast radius after the feel and fun edits and checks those features, plus feel and fun. If feature, feel, and fun all pass, that is a full eval pass. If it hits its cap and only the features pass, return to the already-running pstack playbook, and leave the game working: it launches and is playable. That is not a feel or fun pass, and not a full eval pass. If the loop left the game broken, fix that first. Do not stop `/poteto-mode`. Return at the next step; do not restart `/poteto-mode` or the playbook from the first step.
+`/gdp5-playtest-eval-full` recomputes the blast radius after the feel and fun edits and checks those features, plus feel and fun. If feature, feel, and fun all pass, that is a full eval pass. If it hits its cap and only the features pass, return to the already-running pstack playbook, and leave the game working: it launches and is playable. That is not a feel or fun pass, and not a full eval pass. If the loop left the game broken, fix that first. Do not stop `/poteto-mode`. Return at the next step; do not restart `/poteto-mode` or the playbook from the first step.
 
 A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests.
 
 ## Proof
 
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp2-feature-check`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feature, feel, and fun eval without a human. Player-eval-only proof does not enable unattended loops. Only both stages passing `/gdp2-feature-check`, then both stages passing `/gdp2-feel-fun`, then `/gdp2-full-check` with feature, feel, and fun all passing, together are a full eval pass. A failed or unfixable eval is still not a pass, but it does not stop `/poteto-mode`. Return to the already-running pstack playbook, and leave the game working, except when the next eval skill in this flow should still run. A return after a failed `/gdp2-feature-check` that was not unfixable, or after cannot playtest, is not a verified task. Before you release the game, run `/gdp3-ultimate-check`.
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and the fresh verifier may run the playtest and the feature, feel, and fun eval without a human. Player-eval-only proof does not enable unattended loops. Only both stages passing `/gdp5-playtest-feature`, then both stages passing `/gdp5-playtest-feel-fun`, then `/gdp5-playtest-eval-full` with feature, feel, and fun all passing, together are a full eval pass. A failed or unfixable eval is still not a pass, but it does not stop `/poteto-mode`. Return to the already-running pstack playbook, and leave the game working, except when the next eval skill in this flow should still run. A return after a failed `/gdp5-playtest-feature` that was not unfixable, or after cannot playtest, is not a verified task. Before you release the game, run `/gdp6-eval-edit-ultimate`.
 ```
 
-For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance.
+For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance. The inventory file lists reusable nodes and scenes.
 
-## After the rule is written
+## Write the systems map
 
-Tell the user the path you wrote, that the rule is project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say if you had to ask anything. Offer `/gdp1-proj-verify-skills` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.
+Create `.cursor/gdpstack/` in the game project if needed. Write or update `.cursor/gdpstack/systems-map.md`.
+
+Walk the whole project carefully. List every distinct system that already exists, not a sample, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user. Still list it.
+
+If the file already exists, do not wipe it. Keep existing entries, and add any system you find in the project that is missing. Fill or correct Where, Interface, Users, Variants, and Exceptions from what you observe.
+
+Use this shape:
+
+```markdown
+# Systems map
+
+Every system in this project must appear in the index below. Add a new system here before you implement it. If you find a system in the project that is not listed, add it.
+
+## Index
+
+- SystemName
+
+## SystemName
+
+- Where:
+- Interface:
+- Users:
+- Variants:
+- Exceptions:
+```
+
+An incomplete map is not done. Do not finish setup until the index includes every system you found.
+
+## Write the inventory
+
+Write or update `.cursor/gdpstack/inventory.md`.
+
+Walk the whole project carefully. List every reusable object that already exists, not a sample, and not only the ones already extracted or already shared. In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
+
+If the file already exists, do not wipe it. Keep existing entries, and add any reusable object you find in the project that is missing. Fill or correct Where, What it is, Users, Variants, and Exceptions or notes from what you observe.
+
+Use this shape:
+
+```markdown
+# Inventory
+
+Every reusable object in this project must appear in the index below. Add a new reusable object here when you create it. If you find a reusable object in the project that is not listed, add it.
+
+## Index
+
+- ObjectName
+
+## ObjectName
+
+- Where:
+- What it is:
+- Users:
+- Variants:
+- Exceptions:
+```
+
+An incomplete inventory is not done. Do not finish setup until the index includes every reusable object you found.
+
+## After the rule, map, and inventory are written
+
+Tell the user the path of the rule, the path of the systems map, and the path of the inventory, that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.

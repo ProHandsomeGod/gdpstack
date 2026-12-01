@@ -1,6 +1,6 @@
 ---
-name: gdp1-proj-verify-skills
-description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /gdp1-proj-verify-skills, or when a game project has no verify-<game> control surface."
+name: gdp1-setup-proj-verify
+description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /gdp1-setup-proj-verify, or when a game project has no verify-<game> control surface."
 disable-model-invocation: true
 ---
 
@@ -61,6 +61,8 @@ Also write a feature map under `.cursor/skills/verify-<game>/` (an index plus on
 
 Add a debug-only driver only when the adapter or the interview supplies a documented inspect/input path. Enable it in a verify or debug configuration, not in the player release.
 
+Also reconcile `.cursor/gdpstack/systems-map.md` and `.cursor/gdpstack/inventory.md`. If either is missing, write it using the same shape as `/gdp1-setup`. Walk the project carefully and add every distinct system and every reusable object that is not already listed, not a sample. Do not wipe an existing map or inventory. Do not treat the feature map as the systems map, and do not treat the inventory as either map. The systems map must list every system in the project. The inventory must list every reusable object (in Godot: nodes and scenes).
+
 ## 3. Fill the project rule
 
 Once the skill exists, update `.cursor/rules/gdpstack.mdc` so every `verify-<game>` placeholder is the real skill name. Do not write user-level Cursor rules.
@@ -77,13 +79,13 @@ Fix what fails, and run cleanup after failed iterations too. An untested generat
 
 ## 5. Hand off
 
-Tell the user the skill path, whether a driver was added and how to enable it, what you proved, and where the evidence is. Remind them that the project rule calls `/gdp2-feature-check`, then `/gdp2-feel-fun` if that gate passed or was unfixable, then `/gdp2-full-check`, and that those skills are the source of the eval loop:
+Tell the user the skill path, whether a driver was added and how to enable it, what you proved, where the evidence is, and that the systems map at `.cursor/gdpstack/systems-map.md` must list every system and the inventory at `.cursor/gdpstack/inventory.md` must list every reusable object, including any added during this run. Remind them that `/gdp2-view-system-map`, `/gdp2-view-inventory`, and `/gdp2-view-feature-map` read the current indexes, that `/gdp3-update-system-map`, `/gdp3-update-inventory`, and `/gdp3-update-feature-map` refresh them, and that the project rule calls `/gdp5-playtest-feature`, then `/gdp5-playtest-feel-fun` if that gate passed or was unfixable, then `/gdp5-playtest-eval-full`, and that those skills are the source of the eval loop:
 
 - A logic or assertion pass is not a player test.
-- After the work, run `/gdp2-feature-check`, then `/gdp2-feel-fun` if `/gdp2-feature-check` passed or was unfixable, then `/gdp2-full-check`. Follow those skills for the gates. If the run cannot playtest, do not start the later eval skills, do not stop `/poteto-mode`, return to the already-running pstack playbook, and leave the game working. That is not a verified task.
-- If `/gdp2-full-check` hits its cap and only the features pass, return to the playbook and leave the game working. That is not a feel or fun pass, and not a full eval pass.
+- After the work, run `/gdp5-playtest-feature`, then `/gdp5-playtest-feel-fun` if `/gdp5-playtest-feature` passed or was unfixable, then `/gdp5-playtest-eval-full`. Follow those skills for the gates. If the run cannot playtest, do not start the later eval skills, do not stop `/poteto-mode`, return to the already-running pstack playbook, and leave the game working. That is not a verified task.
+- If `/gdp5-playtest-eval-full` hits its cap and only the features pass, return to the playbook and leave the game working. That is not a feel or fun pass, and not a full eval pass.
 - Cannot playtest is an exit gate: the eval is not a pass, and do not loop it as a feature or feel fail. Do not stop `/poteto-mode`. Return to the already-running pstack playbook, and make sure the game still works. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip or missing notes is not an exit. An unproved feature is not a pass.
-- The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not checkable oracles. Two runs can disagree. Before release, run `/gdp3-ultimate-check`, which calls `/gdp2-feature-check` on the full map, then `/gdp2-feel-fun`, then `/gdp2-full-check` on the whole game flow and the full map.
+- The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not checkable oracles. Two runs can disagree. Before release, run `/gdp6-eval-edit-ultimate`, which evals and revamps inventory and systems, updates the maps, then calls `/gdp5-playtest-feature` on the full map, `/gdp5-playtest-system` on all observable systems, `/gdp5-playtest-feel-fun` (with `/gdp4-more-fun` on fail), then `/gdp5-playtest-eval-full` on the whole game flow and the full map.
 - Unattended loops stay off until a documented drive path has been proved once. Player-eval-only proof does not enable unattended loops.
 
 ## If this is Godot
@@ -96,6 +98,7 @@ Use this official adapter. It matches `adapters/godot/ADAPTER.md`.
 - Export presets: which presets exist, whether a debug or verify preset already exists, and which features they enable
 - How the game starts, and any existing harnesses, headless scripts, or verify scenes
 - User-facing features from scenes, menus, and docs, enough to seed a feature map
+- Reusable nodes and scenes, enough to reconcile the inventory
 
 Choose `<game>` from `config/name` or the project directory.
 

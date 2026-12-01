@@ -4,7 +4,7 @@ An official adapter is optional help for a known engine. It is not what makes gd
 
 This file is the schema. The Godot pack at `adapters/godot/` is the first instance. Do not invent engine APIs. Only document what that engine's version already documents.
 
-To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it names) and add its marker to the detect list in `skills/gdp1-setup/SKILL.md` and `skills/gdp1-proj-verify-skills/SKILL.md`. Those skills run inside the game project, so they must carry the detect list themselves.
+To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it names) and add its marker to the detect list in `skills/gdp1-setup/SKILL.md` and `skills/gdp1-setup-proj-verify/SKILL.md`. Those skills run inside the game project, so they must carry the detect list themselves.
 
 ## What an ADAPTER.md must declare
 
@@ -18,7 +18,7 @@ To add an adapter, create `adapters/<id>/ADAPTER.md` (plus any templates it name
 - Marker paths relative to the project root
 - How to read the engine version, or `unknown` if it cannot be read
 - First matching official adapter wins. If two match, stop and ask. Auto-invoke writes nothing in that case.
-- Unknown means no pack matched, not "this is not a game." Setup and the create skill still observe the project first and only ask what they cannot observe.
+- Unknown means no pack matched, not "this is not a game." Setup and `/gdp1-setup-proj-verify` still observe the project first and only ask what they cannot observe.
 
 ### Bounds
 
@@ -52,12 +52,12 @@ For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
 
 ### Skill defaults
 
-- Starter Launch, Doctor, Drive, Evidence, and Cleanup text that the create skill can specialize
+- Starter Launch, Doctor, Drive, Evidence, and Cleanup text that `/gdp1-setup-proj-verify` can specialize
 
 ## Ownership
 
 - Adapter packs live in this plugin.
 - The project rule and `verify-<game>` live in the game repo.
 - Setup writes the rule.
-- The create skill writes `verify-<game>` and patches the skill name into the rule.
+- `/gdp1-setup-proj-verify` writes `verify-<game>` and patches the skill name into the rule.
 - Agents doing work only see that rule and that skill. Playbooks never see adapters.

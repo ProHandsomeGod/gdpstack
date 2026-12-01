@@ -2,7 +2,7 @@
 
 This is test infrastructure for `verify-<game>`. Add it only to a verify or debug export preset, not to the player release.
 
-The create skill specializes this for the game repo. Do not invent APIs past Godot 4.7 / 4.7.2-stable docs.
+`/gdp1-setup-proj-verify` specializes this for the game repo. Do not invent APIs past Godot 4.7 / 4.7.2-stable docs.
 
 ## What it must do
 
