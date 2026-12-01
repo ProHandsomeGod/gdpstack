@@ -7,7 +7,7 @@ description: Read and present the project's feature map in verify-<game> without
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current feature map. Do not modify the project, and do not modify the feature map.
 
-The feature map lives under `.cursor/skills/verify-<game>/`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. Layout, split, and read rules are in `docs/skills-info/map-storage.md`.
+The feature map lives under `.cursor/skills/verify-<game>/`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. Layout, split, and read rules are in `docs/for-agent/map-storage.md`.
 
 `/gdp1-setup-proj-verify` writes an index plus one file per feature, with those feature files in `leaves/`. A feature stays its own file. Understand both the single-file and the type-tree shapes. Do not invent an unused tree.
 

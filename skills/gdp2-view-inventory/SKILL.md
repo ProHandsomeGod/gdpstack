@@ -7,7 +7,7 @@ description: Read and present the project's reusable-object inventory without ch
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current inventory. Do not modify the project, and do not modify the inventory (the entry file, mid-indexes, `leaves/`, or `unused.md` under `.cursor/gdpstack/inventory/`).
 
-The inventory is entered at `.cursor/gdpstack/inventory/inventory.md`. It must list every reusable object in the project, not a sample. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. On other engines, use the equivalent reusable objects. Layout, split, and read rules are in `docs/skills-info/map-storage.md`.
+The inventory is entered at `.cursor/gdpstack/inventory/inventory.md`. It must list every reusable object in the project, not a sample. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. On other engines, use the equivalent reusable objects. Layout, split, and read rules are in `docs/for-agent/map-storage.md`.
 
 Understand both the single-file and the type-tree shapes. Unused, if present, is `unused.md` in the inventory top folder, not in `leaves/`.
 

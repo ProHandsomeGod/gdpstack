@@ -11,9 +11,9 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is a
 
 Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. This skill may then read the whole tree including `leaves/` when reconciling or checking completeness. Also walk the project for distinct systems, including behavior that still lives in one object script.
 
-The systems map must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/skills-info/map-storage.md`. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
+The systems map must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/for-agent/map-storage.md`. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
 
-Also check the layout against `docs/skills-info/map-storage.md`, including its named fails. "30 objects" here means systems. Do not invent an unused tree. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete and repair the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
+Also check the layout against `docs/for-agent/map-storage.md`, including its named fails. "30 objects" here means systems. Do not invent an unused tree. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete and repair the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
 
 When `/gdp5-playtest-eval-full` calls this skill on the main thread, only eval the blast radius that caller named. Items outside the radius stay unevaled this run: name them, and do not treat them as passes. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate`), eval the whole project.
 

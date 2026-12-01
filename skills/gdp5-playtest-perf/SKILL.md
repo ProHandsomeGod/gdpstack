@@ -24,11 +24,11 @@ Measure frame time, hitches, and load spikes in real time. Capture an in-engine 
 
 ## each round: two stages
 
-The main agent measures: play and write notes first, and capture an in-engine timing log (no video). Then eval from the notes and the log. Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/skills-info/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Frame time, hitches, and load spikes still need a real renderer and real time.
+The main agent measures: play and write notes first, and capture an in-engine timing log (no video). Then eval from the notes and the log. Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Frame time, hitches, and load spikes still need a real renderer and real time.
 
 If the perf gate fails and this skill owns the loop (run alone), fix the named issues. That fix starts the next round. Measure again, and both stages run again, with a new `playtester`. When the caller is `/gdp5-playtest-eval-full`, do not loop here; return the verdict so that caller can fix and re-run the playtest group together.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/skills-info/verify-playtest.md`. For this skill, no playable surface with a real renderer can be launched or observed, so you cannot judge. The perf gate is not a pass. Do not loop it as a perf fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` called this skill, return that exit to that caller.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. For this skill, no playable surface with a real renderer can be launched or observed, so you cannot judge. The perf gate is not a pass. Do not loop it as a perf fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` called this skill, return that exit to that caller.
 
 ## bullet-time
 

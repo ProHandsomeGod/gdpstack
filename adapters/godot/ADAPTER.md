@@ -25,7 +25,7 @@ Official gdpstack adapter for Godot.
 - `inventory_objects`: nodes, scenes, and scripts
 - `place_and_tune_document`: scene
 - `reusable_instance`: instance
-- The project inventory at `.cursor/gdpstack/inventory/inventory.md` lists every reusable object: nodes and scenes. Layout is in `docs/skills-info/map-storage.md` (indexes in that folder, leaves in `leaves/`).
+- The project inventory at `.cursor/gdpstack/inventory/inventory.md` lists every reusable object: nodes and scenes. Layout is in `docs/for-agent/map-storage.md` (indexes in that folder, leaves in `leaves/`).
 - A distinct feature is a system from the first write. Prefer a shared script, component, or resource that every user instances or references. Per-user differences are data on that system (a resource or exported properties), not a copied script. Do not put dodge, walk, attack, buffs, or death only on one object's script.
 
 ## surfaces
@@ -58,7 +58,7 @@ Official gdpstack adapter for Godot.
 - Supported: yes
 - Launch: a non-headless or packed playable surface
 - Valid evidence: the playtest plus notes
-- The project rule calls only `/gdp5-playtest-eval-full` after a task, on the blast radius. Follow that skill for the eval. In this engine, autoloads, input, the player, save paths, and scene changes expand a blast-radius `/gdp5-playtest-eval-full` and `/gdp5-playtest-feature` to the full map. You may not skip this, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. Follow `docs/skills-info/verify-playtest.md` for the evidence flow, cannot playtest, and `playtester`. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-eval-edit-ultimate`.
+- The project rule calls only `/gdp5-playtest-eval-full` after a task, on the blast radius. Follow that skill for the eval. In this engine, autoloads, input, the player, save paths, and scene changes expand a blast-radius `/gdp5-playtest-eval-full` and `/gdp5-playtest-feature` to the full map. You may not skip this, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, cannot playtest, and `playtester`. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-eval-edit-ultimate`.
 
 ## driver
 
@@ -90,11 +90,11 @@ One read-only check: is this instance worth driving? Process up, Godot version a
 
 ### drive
 
-Use the in-process driver for this repo (`Input.parse_input_event` / `Viewport.push_input`). Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that driver, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/skills-info/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
+Use the in-process driver for this repo (`Input.parse_input_event` / `Viewport.push_input`). Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that driver, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
 
 ### evidence
 
-Capture only what is valid for the surface you launched. Write the files to a named location. Cleanup must not delete them, except temporary playtest videos and timing logs, which follow `docs/skills-info/verify-playtest.md` (delete after the verdict unless the user requested them as evidence). For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
+Capture only what is valid for the surface you launched. Write the files to a named location. Cleanup must not delete them, except temporary playtest videos and timing logs, which follow `docs/for-agent/verify-playtest.md` (delete after the verdict unless the user requested them as evidence). For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
 
 ### cleanup
 

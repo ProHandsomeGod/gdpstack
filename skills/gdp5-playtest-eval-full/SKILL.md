@@ -32,7 +32,7 @@ Cannot playtest is not a thing in the eval stage. An incomplete inventory, featu
 
 ### 2. playtest feature, system, feel fun, and perf at the same time (simultaneous loop)
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on this skill's scope: the same round, not sequential "feature must pass before system starts." Each called playtest skill runs one author play pass, then spawns `playtester`, and returns its verdict. Follow `docs/skills-info/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate the agent's rules or that flow. Do not let a called skill apply its own three-round cap or start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on this skill's scope: the same round, not sequential "feature must pass before system starts." Each called playtest skill runs one author play pass, then spawns `playtester`, and returns its verdict. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate the agent's rules or that flow. Do not let a called skill apply its own three-round cap or start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
 Collect named issues from all four, fix them (including `/gdp4-more-fun` when feel or fun fails), then re-run the four together. Recalculate the blast radius if a fix changed the game and this run is on the main thread. The playtest phase passes only when all four pass.
 
@@ -57,7 +57,7 @@ A failed or unfixable section is not a pass. If a loop left the game broken, fix
 
 ## cannot playtest
 
-Cannot playtest is an exit gate in a playtest stage only. Follow `docs/skills-info/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Leave the game working if you can. Go on as cannot playtest, not as a pass, as the go-on rules above say. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
+Cannot playtest is an exit gate in a playtest stage only. Follow `docs/for-agent/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Leave the game working if you can. Go on as cannot playtest, not as a pass, as the go-on rules above say. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
 
 ## bullet-time
 

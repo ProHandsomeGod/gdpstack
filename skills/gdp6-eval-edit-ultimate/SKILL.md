@@ -44,7 +44,7 @@ Evidence is the playtest plus notes. You may not skip a check, and you may not p
 
 ## each round
 
-Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the author play pass, then `playtester`. Follow `docs/skills-info/verify-playtest.md`. Do not skip a skill or a stage. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
+Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the author play pass, then `playtester`. Follow `docs/for-agent/verify-playtest.md`. Do not skip a skill or a stage. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
 
 When you call those skills from this check, they loop until their gate passes. They do not apply their three-round caps, and they do not return to the pstack playbook. There is no default cap. If the user declared a cap when they called this command, this skill owns that cap.
 
@@ -52,7 +52,7 @@ When you call those skills from this check, they loop until their gate passes. T
 
 If any check fails, that skill or section fixes the named issues (for fun, `/gdp4-more-fun` and named feel or fun fixes) and continues its loop. After a fix, do not shrink the set to a blast radius. For a release check, unfixable is not a pass: go to the next step, and do not call it a release pass.
 
-If the failure is cannot playtest, that is an exit gate. Follow `docs/skills-info/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. The game is not ready to release. That is not a soft pass. Leave the game working if you can. Do not claim an unattended release pass when there is no proved drive path, or when any shipped feature was unproved.
+If the failure is cannot playtest, that is an exit gate. Follow `docs/for-agent/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. The game is not ready to release. That is not a soft pass. Leave the game working if you can. Do not claim an unattended release pass when there is no proved drive path, or when any shipped feature was unproved.
 
 Loop until all checks pass. There is no default cap. If the user declared a cap when they called this command, each section counts its own attempts against that cap. When a section hits the cap, stop looping that section and go to the next step. Hitting the cap is not a pass for that section. After the last skill, the release check passes only if every section passed: the inventory eval, the systems eval, and all playtest sections (feature, systems, feel and fun, and full). If any section was unfixable or hit the cap, the game is not ready to release, even if later sections passed. That is not a soft pass. Report what still failed. Leave the game working: it launches and is playable.
 

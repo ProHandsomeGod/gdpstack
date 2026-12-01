@@ -11,7 +11,7 @@ Leave the game working. It launches and is playable. This is not a feature, feel
 
 ## before you edit
 
-Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes in `docs/skills-info/map-storage.md`. If you need a specific system, start at the root index and open only the needed path (the leaf in `leaves/`). If it is missing or incomplete, call `/gdp3-update-system-map` first so you are working from a complete index. Call `/gdp2-view-inventory` if object composition is involved.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes in `docs/for-agent/map-storage.md`. If you need a specific system, start at the root index and open only the needed path (the leaf in `leaves/`). If it is missing or incomplete, call `/gdp3-update-system-map` first so you are working from a complete index. Call `/gdp2-view-inventory` if object composition is involved.
 
 A new system must be added to the systems map before it is written. If the map is split, add it to the right leaf in `leaves/` and to the index; `/gdp3-update-system-map` will split or merge as needed.
 

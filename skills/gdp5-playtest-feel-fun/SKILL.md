@@ -19,11 +19,11 @@ Evaluate continuous feel (visual, response, and the rest) and evaluate fun. Feel
 
 ## each round: two stages
 
-The main agent runs the feel and fun eval: play and write notes first, then eval from the notes and the video(s). Hands and feel go in the notes. Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/skills-info/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Feel and fun still need a real-time sample, or those judgments are not a pass.
+The main agent runs the feel and fun eval: play and write notes first, then eval from the notes and the video(s). Hands and feel go in the notes. Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Feel and fun still need a real-time sample, or those judgments are not a pass.
 
 If either check fails and this skill owns the loop (run alone), fix the named feel or fun issues. One juice pass in that round if fun is weak (make it a lot more fun). That fix starts the next round. Playtest again, and both stages run again, with a new `playtester`. When the caller is `/gdp6-eval-edit-ultimate` in the playtest-edit stage, use `/gdp4-more-fun` and named feel or fun fixes, then retry. When the caller is `/gdp5-playtest-eval-full`, do not loop or auto-run `/gdp4-more-fun` here; return the verdict so that caller can fix and re-run the playtest group together.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/skills-info/verify-playtest.md`. Feel and fun are not a pass. Do not loop it as a feel fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. Feel and fun are not a pass. Do not loop it as a feel fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller.
 
 ## bullet-time
 

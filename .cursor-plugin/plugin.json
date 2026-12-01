@@ -19,5 +19,5 @@
   "category": "developer-tools",
   "skills": "./skills/",
   "agents": "./agents/",
-  "logo": "assets/logo.png"
+  "logo": ".cursor-plugin/logo.png"
 }

@@ -19,7 +19,7 @@ The systems playtest is a playtest pass or fail, not a compile or unit-test gree
 
 ## scope
 
-Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Start at the index; open only the path you need in this scope (mid-indexes in that folder, then leaves in `leaves/`). A full-map playtest or a completeness repair may read the whole tree including `leaves/`. Layout is in `docs/skills-info/map-storage.md`. The systems map must list every system in the project, not a sample. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Start at the index; open only the path you need in this scope (mid-indexes in that folder, then leaves in `leaves/`). A full-map playtest or a completeness repair may read the whole tree including `leaves/`. Layout is in `docs/for-agent/map-storage.md`. The systems map must list every system in the project, not a sample. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
 
 Playtest every system in this skill's scope that is playable, visible, hearable, or otherwise observable. On a full map, that is every such system. On a blast radius, that is every such system in the radius; systems outside the radius stay untested this run: name them, and do not treat them as passes. Use `verify-<game>` to launch and drive. Re-drive each of those systems that has a proved drive path, and check that it behaves as the map and the game say it should, including that a shared system change would be visible on its users.
 
@@ -29,11 +29,11 @@ If this playtest also touches feel or fun, those judgments still need a real-tim
 
 ## each round: two stages
 
-The main agent runs the systems playtest: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/skills-info/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Skipping an observable system is still not a pass.
+The main agent runs the systems playtest: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Skipping an observable system is still not a pass.
 
 If the systems playtest fails and this skill owns the loop (run alone), fix the named issues. That fix starts the next round. Playtest again, and both stages run again, with a new `playtester`.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/skills-info/verify-playtest.md`. The systems playtest is not a pass. Do not loop it as a systems fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The systems playtest is not a pass. Do not loop it as a systems fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
 
 ## bullet-time
 

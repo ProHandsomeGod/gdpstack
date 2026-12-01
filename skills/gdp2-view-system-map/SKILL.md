@@ -7,7 +7,7 @@ description: Read and present the project's systems map without changing it. Use
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current systems map. Do not modify the project, and do not modify the systems map (the entry file, mid-indexes, or `leaves/` under `.cursor/gdpstack/systems-map/`).
 
-The systems map is entered at `.cursor/gdpstack/systems-map/systems-map.md`. It must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/skills-info/map-storage.md`.
+The systems map is entered at `.cursor/gdpstack/systems-map/systems-map.md`. It must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/for-agent/map-storage.md`.
 
 Understand both the single-file and the type-tree shapes. Do not invent an unused tree.
 

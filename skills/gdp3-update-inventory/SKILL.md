@@ -5,11 +5,11 @@ description: Scan the game project and refresh the reusable-object inventory so 
 
 # update inventory
 
-Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the inventory entered at `.cursor/gdpstack/inventory/inventory.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `docs/skills-info/map-storage.md`.
+Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the inventory entered at `.cursor/gdpstack/inventory/inventory.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`.
 
 The inventory must include every reusable object in the project, not a sample, and not only the ones already extracted or already shared. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
 
-Understand both the single-file and the type-tree shapes. This update builds or migrates to the walkable type tree in `docs/skills-info/map-storage.md`. Move a root left at the old location (`.cursor/gdpstack/inventory.md` beside the folder) into `.cursor/gdpstack/inventory/inventory.md`, then finish the rest of that migration.
+Understand both the single-file and the type-tree shapes. This update builds or migrates to the walkable type tree in `docs/for-agent/map-storage.md`. Move a root left at the old location (`.cursor/gdpstack/inventory.md` beside the folder) into `.cursor/gdpstack/inventory/inventory.md`, then finish the rest of that migration.
 
 ## update
 
@@ -36,7 +36,7 @@ Every reusable object in this project must appear in the index below. Add a new 
 ```
 
 4. An incomplete inventory is not done. Do not finish until every reusable object you found is in exactly one type leaf, or in the single file if that allowed shape is in use. Do not list objects in a typed root.
-5. After reconciling, apply the split and merge rules in `docs/skills-info/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/inventory/inventory.md`, indexes stay in that folder, files that list objects are in `leaves/`, there is no leftover root beside the folder and no nested type directories, and a previous flat all-files-in-the-top-folder layout has been moved into that shape. Keep `unused.md` in that top folder as pointers only, not a root type, and not in `leaves/`.
+5. After reconciling, apply the split and merge rules in `docs/for-agent/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/inventory/inventory.md`, indexes stay in that folder, files that list objects are in `leaves/`, there is no leftover root beside the folder and no nested type directories, and a previous flat all-files-in-the-top-folder layout has been moved into that shape. Keep `unused.md` in that top folder as pointers only, not a root type, and not in `leaves/`.
 
 ## after writing
 
