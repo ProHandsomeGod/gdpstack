@@ -15,6 +15,7 @@ a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for 
 ### to use
 6. `/poteto-mode`, give a checkable pass or fail like "Add a double jump so the player can reach the high ledge".
 7. `/gdp6-eval-edit-ultimate` for heavy gameplay checking and editing.
+8. scroll down for more skills to call.
 
 - after you updated gdpstack, re-run `per project setup` in the game project and reload Cursor.
 
