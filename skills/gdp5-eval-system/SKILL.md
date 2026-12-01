@@ -9,9 +9,11 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is a
 
 ## Read first
 
-Call `/gdp2-view-system-map` to read the current systems map at `.cursor/gdpstack/systems-map.md`. Also walk the project for distinct systems, including behavior that still lives in one object script.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map.md`. Understand both the single-file and the split-folder shapes. This skill may then read the whole tree when reconciling or checking completeness. Also walk the project for distinct systems, including behavior that still lives in one object script.
 
-The systems map must list every distinct system in the project, not a sample. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
+The systems map must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/2-map-storage.md` in this plugin. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
+
+Also check the layout against `docs/2-map-storage.md`: every system is in exactly one leaf (or the single file); the index matches the leaves (no dangling pointers, no orphans); split/merge budgets are respected; existing completeness and consistency rules still hold. Do not invent an unused tree. A layout fail is a named fail: point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete and repair the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
 
 When `/gdp5-playtest-eval-full` calls this skill on the main thread, only eval the blast radius that caller named. Items outside the radius stay unevaled this run: name them, and do not treat them as passes. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate`), eval the whole project.
 
@@ -33,6 +35,6 @@ Evaluate whether any system should be revamped. Judge against these systems goal
 
 Report what should be revamped: named systems, why, and the fork, object-tied, or inconsistent evidence. A consistency or structure fail is a named fail, not cannot playtest.
 
-If nothing needs a revamp and the systems map is complete, this eval passes.
+If nothing needs a revamp, the systems map is complete, and the layout checks hold, this eval passes.
 
 When this skill is run alone, do not start `/gdp4-revamp-system` unless the user asks. When `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-system` and loop. This skill does not apply a three-round cap; that caller owns the cap.

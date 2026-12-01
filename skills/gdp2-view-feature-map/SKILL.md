@@ -7,18 +7,20 @@ description: Read and present the project's feature map in verify-<game> without
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current feature map. Do not modify the project, and do not modify the feature map.
 
-The feature map lives under `.cursor/skills/verify-<game>/` (an index plus one file per feature, as `/gdp1-setup-proj-verify` writes it). Do not invent a second feature-map file.
+The feature map lives under `.cursor/skills/verify-<game>/`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. Layout, split, and read rules are in `docs/2-map-storage.md` in this plugin.
+
+`/gdp1-setup-proj-verify` writes an index plus one file per feature. If they are already one-file-per-feature and still small, keep that shape. When the index is large, it is a thin index only, and feature files may live in typed subfolders. Understand both shapes. Do not invent an unused tree.
 
 ## Read and present
 
-1. Find the generated `verify-<game>` skill in this project and read its feature map.
-2. Present the current feature map to the user: the index, and for each feature, what it is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
+1. Find the generated `verify-<game>` skill in this project. Always start at its feature-map index if it exists. Open only the feature file on the path you need. Do not read every feature file.
+2. Present the current feature map to the user as the index (tree, counts, paths), not every feature body. Tell the caller how to open a branch. If the map is still a single index with entries in it, present the index, then what each feature is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
 3. Do not invent features or end states in the reply to make the map look complete.
 
 ## If it is missing or incomplete
 
 If `verify-<game>` or its feature map is missing, say so clearly, and point the user to `/gdp3-update-feature-map` (and to `/gdp1-setup-proj-verify` if the skill has not been generated yet). Do not write the skill or the map from this skill.
 
-If the feature map exists but looks incomplete (missing features you already know the project has, or a feature without an observable end state), say so clearly and point to `/gdp3-update-feature-map`. Do not silently invent a complete feature map in the reply.
+If the feature map exists but looks incomplete (missing features you already know the project has, dangling pointers, or a feature without an observable end state), say so clearly and point to `/gdp3-update-feature-map`. Do not silently invent a complete feature map in the reply.
 
 Do not start `/gdp3-update-feature-map` unless the user asks.

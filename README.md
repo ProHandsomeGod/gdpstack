@@ -41,6 +41,8 @@ this is simplified flow. after the task, the main thread only runs `/gdp5-playte
 - [detailed work flow](docs/1-work-flow.md).
 - [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
 - [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
+- [[1, 2] feature map](docs/2-feature-map.md): lives under `verify-<game>`.
+- [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
 - [[3] full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory and systems, then playtest feature, system, and feel fun together.
 - [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling. distinct from main flow.

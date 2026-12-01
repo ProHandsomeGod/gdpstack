@@ -1,6 +1,6 @@
 # verify playtest
 
-game's feature map **`verify-<game>`**, a skill generated for this game.
+game's feature map **`verify-<game>`**, a skill generated for this game. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
 
 this is the bind, the same way pstack's `verify-<app>` binds to a software project. the flow:
 
@@ -22,4 +22,4 @@ flowchart TD
   H --> J[close the game, save evidences]
 ```
 
-if the agent does not know how to play, it figures it out. if it cannot, fail closed. do not wait for a human to play.
+if the agent does not know how to play, it figures it out. if it cannot, fail closed.

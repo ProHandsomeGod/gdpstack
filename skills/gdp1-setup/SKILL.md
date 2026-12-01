@@ -69,9 +69,9 @@ This is a game project. Use `verify-<game>` as the matching control surface. Whe
 
 ## Before any edit
 
-Inventory what already exists, including <inventory_objects>. Reuse or extend it. Do not create a new one until that inventory shows it is missing. Call `/gdp2-view-inventory` to read the inventory at `.cursor/gdpstack/inventory.md`. The inventory must list every reusable object in the project. If you find a reusable object that is not on it, add it before you edit.
+Inventory what already exists, including <inventory_objects>. Reuse or extend it. Do not create a new one until that inventory shows it is missing. Call `/gdp2-view-inventory` to read the inventory at `.cursor/gdpstack/inventory.md`. Start there; if that file is only an index, open only the leaf you need under `.cursor/gdpstack/inventory/`. The inventory must list every reusable object in the project. If you find a reusable object that is not on it, add it before you edit.
 
-Call `/gdp2-view-system-map` to read the systems map at `.cursor/gdpstack/systems-map.md`. The map must list every system in the project. If you find a system in the project that is not on the map, add it before you edit. If this change is a distinct feature, it is a system: find it on the map and reuse or extend it, or add a new entry first, then implement it once. An object script wires systems; it does not own them. Do not write a second, similar system.
+Call `/gdp2-view-system-map` to read the systems map at `.cursor/gdpstack/systems-map.md`. Start there; if that file is only an index, open only the leaf you need under `.cursor/gdpstack/systems-map/`. The map must list every system in the project. If you find a system in the project that is not on the map, add it before you edit. If this change is a distinct feature, it is a system: find it on the map and reuse or extend it, or add a new entry first, then implement it once. An object script wires systems; it does not own them. Do not write a second, similar system.
 
 ## Composition
 
@@ -106,7 +106,7 @@ For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tu
 
 ## Write the systems map
 
-Create `.cursor/gdpstack/` in the game project if needed. Write or update `.cursor/gdpstack/systems-map.md`.
+Create `.cursor/gdpstack/` in the game project if needed. Write or update `.cursor/gdpstack/systems-map.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/systems-map/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-system-map` owns that, including a stale single file that is over budget.
 
 Walk the whole project carefully. List every distinct system that already exists, not a sample, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user. Still list it.
 
@@ -136,7 +136,7 @@ An incomplete map is not done. Do not finish setup until the index includes ever
 
 ## Write the inventory
 
-Write or update `.cursor/gdpstack/inventory.md`.
+Write or update `.cursor/gdpstack/inventory.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/inventory/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-inventory` owns that, including a stale single file that is over budget.
 
 Walk the whole project carefully. List every reusable object that already exists, not a sample, and not only the ones already extracted or already shared. In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
 
@@ -166,4 +166,4 @@ An incomplete inventory is not done. Do not finish setup until the index include
 
 ## After the rule, map, and inventory are written
 
-Tell the user the path of the rule, the path of the systems map, and the path of the inventory, that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.
+Tell the user the path of the rule, the path of the systems map, and the path of the inventory, that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory.md`, and that a large inventory later splits under `.cursor/gdpstack/inventory/`. Say that the systems map is entered at `.cursor/gdpstack/systems-map.md`, and that a large systems map later splits under `.cursor/gdpstack/systems-map/`. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.

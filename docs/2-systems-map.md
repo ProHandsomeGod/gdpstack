@@ -1,12 +1,12 @@
 # systems map
 
-the systems map (`.cursor/gdpstack/systems-map.md`) lists every system in the project.
+the systems map lists every system in the project. enter it at `.cursor/gdpstack/systems-map.md`.
 - a new system is added there before it is written.
 - edit a system in one place, and everyone who uses it gets the change.
 ---
-- `/gdp2-view-system-map` reads it.
-- `/gdp3-update-system-map` scans the project and refreshes it so every system is listed.
-- `/gdp5-eval-system` evals whether any system should be revamped.
+- `/gdp2-view-system-map` reads the index and tells you how to open a branch.
+- `/gdp3-update-system-map` scans the project and refreshes it so every system is listed, and splits or merges files as needed.
+- `/gdp5-eval-system` evals whether any system should be revamped. it also checks the index and the split layout.
 - `/gdp4-revamp-system` does that revamp.
 
 ```mermaid
@@ -31,4 +31,8 @@ flowchart TD
     PF -->|cannot playtest| CPT
 ```
 
-a missing system on the map, a second similar system, or a change that does not apply to all users, fails `/gdp5-eval-system`. after the map update, the gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. a fail on any of them fails this flow (a named fail, not cannot playtest, except a real cannot playtest during a playtest stage).
+a missing system on the map, a second similar system, or a change that does not apply to all users, fails `/gdp5-eval-system`.
+
+after the map update, the gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. a fail on any of them fails this flow.
+
+storing shape, budgets, and how to read are in [map storage](2-map-storage.md).

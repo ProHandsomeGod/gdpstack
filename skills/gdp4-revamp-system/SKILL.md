@@ -11,9 +11,9 @@ Leave the game working: it launches and is playable. This is not a feature, feel
 
 ## Before you edit
 
-Call `/gdp2-view-system-map` to read the current systems map at `.cursor/gdpstack/systems-map.md`. If it is missing or incomplete, call `/gdp3-update-system-map` first so you are working from a complete index. Call `/gdp2-view-inventory` if object composition is involved.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map.md`. Understand both the single-file and the split-folder shapes. If you need a specific system, open only that leaf. If it is missing or incomplete, call `/gdp3-update-system-map` first so you are working from a complete index. Call `/gdp2-view-inventory` if object composition is involved.
 
-A new system must be added to the systems map before it is written.
+A new system must be added to the systems map before it is written. If the map is split, add it on the type path and to the index; `/gdp3-update-system-map` will split or merge as needed.
 
 ## Goals
 
@@ -40,4 +40,4 @@ Refactor the game toward these systems goals:
 
 Call `/gdp3-update-system-map` so the systems map still lists every system, including every new one. If the edit also created or extracted reusable objects, call `/gdp3-update-inventory` so the inventory still lists every reusable object.
 
-Show the updated systems map in your reply (the update skill already lists it). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp5-playtest-eval-full`.
+Show the updated systems map in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp5-playtest-eval-full`.

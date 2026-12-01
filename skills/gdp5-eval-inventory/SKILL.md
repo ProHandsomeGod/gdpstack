@@ -9,9 +9,11 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is a
 
 ## Read first
 
-Call `/gdp2-view-inventory` to read the current inventory at `.cursor/gdpstack/inventory.md`. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
+Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory.md`. Understand both the single-file and the split-folder shapes. This skill may then read the whole tree when reconciling or checking completeness. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
 
-The inventory must list every reusable object in the project, not a sample. In Godot, reusable objects are nodes and scenes. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete the inventory with the same procedure as `/gdp3-update-inventory`, then continue this eval.
+The inventory must list every reusable object in the project, not a sample. In Godot, reusable objects are nodes and scenes. Layout, split, and read rules are in `docs/2-map-storage.md` in this plugin. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass.
+
+Also check the layout against `docs/2-map-storage.md`: every reusable object is in exactly one leaf (or the single file); the index matches the leaves (no dangling pointers, no orphans); unused pointers are accurate; split/merge budgets are respected; existing completeness and consistency rules still hold. A layout fail is a named fail: point to `/gdp3-update-inventory`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete and repair the inventory with the same procedure as `/gdp3-update-inventory`, then continue this eval.
 
 When `/gdp5-playtest-eval-full` calls this skill on the main thread, only eval the blast radius that caller named. Items outside the radius stay unevaled this run: name them, and do not treat them as passes. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate`), eval the whole project.
 
@@ -28,6 +30,6 @@ Evaluate whether anything should be made a reusable object, and whether current 
 
 Report what should be revamped: named objects, why, and the duplication, fork, or inflexible evidence. A composition fail is a named fail, not cannot playtest.
 
-If nothing needs a revamp and the inventory is complete, this eval passes.
+If nothing needs a revamp, the inventory is complete, and the layout checks hold, this eval passes.
 
 When this skill is run alone, do not start `/gdp4-revamp-inventory` unless the user asks. When `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-inventory` and loop. This skill does not apply a three-round cap; that caller owns the cap.

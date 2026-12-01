@@ -19,7 +19,7 @@ The systems playtest is a playtest pass or fail, not a compile or unit-test gree
 
 ## Scope
 
-Call `/gdp2-view-system-map` to read the current systems map at `.cursor/gdpstack/systems-map.md`. The systems map must list every system in the project, not a sample. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map.md`. Understand both the single-file and the split-folder shapes. Start at the index; open only the leaves in this scope. A full-map playtest or a completeness repair may read the whole tree. The systems map must list every system in the project, not a sample. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
 
 Playtest every system in this skill's scope that is playable, visible, hearable, or otherwise observable. On a full map, that is every such system. On a blast radius, that is every such system in the radius; systems outside the radius stay untested this run: name them, and do not treat them as passes. Use `verify-<game>` to launch and drive. Re-drive each of those systems that has a proved drive path, and check that it behaves as the map and the game say it should, including that a shared system change would be visible on its users.
 

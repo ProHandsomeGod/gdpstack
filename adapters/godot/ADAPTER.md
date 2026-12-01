@@ -25,7 +25,7 @@ Official gdpstack adapter for Godot.
 - `inventory_objects`: nodes, scenes, and scripts
 - `place_and_tune_document`: scene
 - `reusable_instance`: instance
-- The project inventory at `.cursor/gdpstack/inventory.md` lists every reusable object: nodes and scenes.
+- The project inventory at `.cursor/gdpstack/inventory.md` lists every reusable object: nodes and scenes. A large inventory splits under `.cursor/gdpstack/inventory/` and is entered through that file.
 - A distinct feature is a system from the first write. Prefer a shared script, component, or resource that every user instances or references. Per-user differences are data on that system (a resource or exported properties), not a copied script. Do not put dodge, walk, attack, buffs, or death only on one object's script.
 
 ## Surfaces
