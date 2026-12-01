@@ -2,7 +2,7 @@
 
 `/gdp5-playtest-eval-full` playtests and evals everything: every current gdp5 eval and playtest, and every future gdp5 eval and playtest will be included here when added.
 
-the flow: [eval inventory, system loop] → [playtest feature, system, feel fun, and perf at the same time loop].
+the flow: [eval inventory, system loop] -> [playtest feature, system, feel fun, and perf at the same time loop].
 
 ```mermaid
 flowchart TD
