@@ -27,6 +27,6 @@ flowchart TD
     I -->|ok| K[continue]
 ```
 
-each entry records users (or no user). the index shows in-use vs unused counts. a short `inventory/unused.md` lists unused items as pointers into the same type files. do not split the tree into have-user / no-user copies of the same types.
+the inventory lists reusable objects (Godot: node scenes / placeable reusable objects), not every file under `assets/`. `inventory/unused.md` is not a root type and must not be chunked. do not split the tree into have-user / no-user copies of the same types.
 
 see [map storage](2-map-storage.md).

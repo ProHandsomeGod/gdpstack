@@ -9,7 +9,7 @@ Run this in the game project, not in the gdpstack plugin folder. This skill read
 
 The feature map lives under `.cursor/skills/verify-<game>/`. It must include every feature in the project, not a sample, and each feature must have an observable end state from the player's point of view.
 
-Understand both shapes. If a stale index is over budget, this update splits it into typed subfolders. A feature stays its own file: do not merge distinct features into one file just to hit a line count. Do not invent an unused tree.
+Understand both shapes. This update builds or migrates to the walkable type tree in `docs/2-map-storage.md`, including repairing numbered chunks, catch-all buckets, and features dumped in a typed root. A feature stays its own file: do not merge distinct features just to hit a count. Do not invent an unused tree.
 
 ## Preconditions
 
@@ -23,8 +23,8 @@ If no generated `.cursor/skills/verify-*/SKILL.md` exists, tell the user to run 
 2. Update the feature map in place under `verify-<game>`. If it already exists, do not wipe it. Keep existing feature files and any typed subfolders, and add any feature you find that is missing. Fill or correct, from the player's point of view, what it is, how to reach it, how to drive it, and what observable end state proves it.
 3. If the map is missing but `verify-<game>` exists, write the map in the same shape `/gdp1-setup-proj-verify` uses: an index plus one file per feature, each with those fields.
 4. An incomplete feature map is not done. Do not finish until every feature you found is listed, and each has an observable end state. Every feature belongs in exactly one file, or in the single index if that allowed shape is in use.
-5. After reconciling, apply the split and merge rules in `docs/2-map-storage.md`. A feature stays its own file: do not merge distinct features into one file just to hit a line count. If they are already one-file-per-feature and still small, keep that shape.
+5. After reconciling, apply the split and merge rules in `docs/2-map-storage.md` (100-object leaf cap, 40-object hysteresis, meaningful type names). A feature stays its own file: do not merge distinct features just to hit a count. If they are already one-file-per-feature and still under 100, keep that shape. A leaf group over 100 feature files gets a subtype layer.
 
 ## After writing
 
-List the updated map in your reply so the user can see it: the complete index tree (every feature named as a pointer, or category + count when the index itself would exceed 100 lines of names). Do not paste every feature body into the chat. If the map is still a single index with entries under the 100-line budget, you may list the index, then each feature and its observable end state, as before.
+List the updated map in your reply so the user can see it: the type index tree, not pasted feature bodies. If the map is still a single index with entries, or an index of features with no type split yet, you may list the index, then each feature and its observable end state, as before.

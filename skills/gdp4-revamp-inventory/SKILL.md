@@ -11,7 +11,7 @@ Leave the game working: it launches and is playable. This is not a feature, feel
 
 ## Before you edit
 
-Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory.md`. Understand both the single-file and the split-folder shapes. If you need a specific object, open only that leaf. If the inventory is missing or incomplete, call `/gdp3-update-inventory` first so you are working from a complete index. Call `/gdp2-view-system-map` if you need to see which systems objects wire, but do not start a systems refactor from this skill; that is `/gdp4-revamp-system`.
+Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory.md`. Understand both the single-file and the type-tree shapes in `docs/2-map-storage.md`. If you need a specific object, start at the root index and open only that leaf. If the inventory is missing or incomplete, call `/gdp3-update-inventory` first so you are working from a complete index. Call `/gdp2-view-system-map` if you need to see which systems objects wire, but do not start a systems refactor from this skill; that is `/gdp4-revamp-system`.
 
 In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. An object used more than once becomes a reusable object.
 

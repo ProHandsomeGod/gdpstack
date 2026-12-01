@@ -1,103 +1,104 @@
 # map storage
 
-inventory, the systems map, and the feature map share one storing shape, each at its existing home. the goal is to spend tokens only on the path you need, not the whole map.
+inventory, the systems map, and the feature map share one storing shape, each at its existing home. the point of the maps is a walkable type tree with meaningful type names. the goal is to spend tokens only on the path you need: find the holy great sword model by opening `inventory.md` → tools → swords, and never opening characters, unused, or assets.
 
 for how each map is used, see [inventory](2-inventory.md), [systems map](2-systems-map.md), and [feature map](2-feature-map.md).
 
 ## shape
 
-`<entry>.md` is the always-read entry point. it is the full map (index and entries together) while under 100 lines; a thin index only (tree, counts, one-line pointers / links) once split. leaf entries live in a same-named folder.
-
 the three homes:
 
 - inventory: `.cursor/gdpstack/inventory.md` + `inventory/`
 - systems map: `.cursor/gdpstack/systems-map.md` + `systems-map/`
-- feature map: stays under `.cursor/skills/verify-<game>/`.
+- feature map: stays under `.cursor/skills/verify-<game>/`. do not move it to `.cursor/gdpstack/feature-map/`
 
-example after a split:
+`<entry>.md` is the always-read root index. indexes (the root and every mid-level folder) list child types with paths. indexes have no cap. they list types only, not object entries.
+
+a leaf lists objects and caps at 100 objects, not 100 lines. if a leaf would go over 100, it becomes another index of subtypes. never split into numbered chunks: `swords-01.md`, `unused-01.md`, `campaign-01.md` are forbidden.
+
+the root lists types only, not objects. exception: if the whole map is under 100 objects and there is no useful type split yet, a single entry file (index and entries together) is still allowed. setup of a new project still starts as a single file.
+
+example after a type split:
 
 ```
-.cursor/gdpstack/inventory.md              # thin index
+.cursor/gdpstack/inventory.md              # types only: characters, tools, ...
 .cursor/gdpstack/inventory/
   characters/
-    mobs/
-      skeleton.md
-  unused.md                                # pointers only; inventory-specific
+    ...
+  tools/
+    swords.md                              # leaf: holy great sword, ...
+  unused.md                                # pointers only; not a root type
 
-.cursor/gdpstack/systems-map.md            # thin index
+.cursor/gdpstack/systems-map.md            # types only
 .cursor/gdpstack/systems-map/
   combat/
     attack.md
 
 .cursor/skills/verify-<game>/
-  (the existing index)                     # thin index
+  (the existing index)                     # types only, once split
   combat/
     attack.md
 ```
 
-setup of a new project starts inventory and the systems map as a single file. the feature map starts as an index plus one file per feature, as `/gdp1-setup-proj-verify` writes it.
+setup of a new project starts inventory and the systems map as a single file. the feature map starts as an index plus one file per feature, as `/gdp1-setup-proj-verify` writes it. if a type tree already exists, do not wipe it. setup does not split or merge; the update skills own migration, including a stale single file that needs a type split, numbered chunks, unused as a root type, catch-all buckets, or objects dumped in the root.
 
-if a split tree already exists, do not wipe it. setup does not split or merge; the update skills own that, including a stale single file that is over budget.
+## type names
+
+type names must be meaningful domain names: characters, castles, tools, clothes, hammers, swords. not catch-all buckets (`assets`, `tmp`, `scratch`) and not numbered slices.
+
+prefer the project's existing folder or taxonomy when those names are meaningful. if a folder name is not a meaningful type (for example `assets/`), do not use it as a type layer — group by what the objects actually are.
+
+add a layer only when the 100-object cap is hit. there is no max depth.
+
+inventory lists reusable objects (Godot: node scenes / placeable reusable objects), not every file under `assets/`. a holy great sword model belongs under tools → swords, not in an assets bucket.
+
+systems use the same walkable type tree at the systems-map home, by distinct system, then a meaningful grouping the project already has if a leaf would go over 100 systems.
+
+features stay one file per feature. do not merge distinct features just to hit a count. the feature index is a type tree with meaningful names. a leaf group over 100 feature files gets a subtype layer.
+
+unused is a facet on the object in its type leaf, or one side `unused.md` of pointers into those leaves. it is not a root type and must not be chunked into `unused/unused-01.md` trees. do not invent an unused tree for systems or features. every system and every feature still belongs on the map.
+
+folder and file names are filesystem-safe and follow the type names (lowercase kebab if you must sanitize).
 
 ## budgets
 
-- split a file when it exceeds 100 lines (whole file).
-- merge a leaf back into its parent when that leaf falls below 40 lines.
-- if the whole map fits under 40 lines in one file, collapse the folder back into a single entry file and remove emptied split files.
+use 40-object hysteresis so files do not flap: split a leaf when it goes over 100 objects; merge a subtype layer when the objects under it fall below 40, so they fit in one leaf. if the whole map falls below 40 objects, collapse back to a single entry file.
 
-inventory collapse → `inventory.md`. systems collapse → `systems-map.md`. for the feature map, a single index file with entries in it is allowed if the whole map fits under 40 lines; if they are already one-file-per-feature and still small, keep that shape.
-
-do not merge distinct features into one file just to hit a line count. grouping is only for the index/tree when there are many features.
-
-## taxonomy
-
-use a grouping the project already has. do not invent a taxonomy. never split by arbitrary line chunks. max depth 4 under the same-named folder (for the feature map, under `verify-<game>/`). 
-
-folder and file names are filesystem-safe and follow the project's names (lowercase kebab).
-
-- inventory: by object type (Godot: node scenes / existing scene folders). first split is by top-level type. if a type file still exceeds 100 lines, split by the next existing subtype. last resort: a stable key (for example alphabetical ranges).
-- systems: by distinct system, then a grouping the project already has if one system file is still over budget.
-- features: stay one file per feature, with typed subfolders when the index (or a group) exceeds 100 lines.
-
-unused.md pointers are inventory-only: each inventory entry still records users (or no user); the index shows in-use vs unused counts;
-- `inventory/unused.md` is pointers into the same type files, not a second copy of entries. do not invent an unused tree for systems or features. every system and every feature still belongs on the map.
+for the feature map, collapse only the type layer. a feature stays its own file.
 
 ## how to read
 
-- always start at the index. open only the leaf on the path you need (for example character → mobs → skeleton).
-
+- always start at the root index. open only the path you need.
 - do not read the whole leaf folder unless you are the matching update or eval skill (for the feature map, `/gdp5-playtest-feature` when checking completeness) reconciling or checking completeness.
+- view presents the current index (types and paths), not every leaf body, and tells the caller how to open a branch. if the map is still a single entry file, the index and the per-entry fields may be listed as before.
+- update walks the project, reconciles without wiping, covers every entry, and builds or migrates to this tree (including repairing numbered chunks, unused as a root type, catch-all buckets, and objects dumped in the root). "list the updated map" means show the type index tree, not pasted leaf bodies.
+- eval (and a full update) may read the whole tree. it also checks: every entry is in exactly one leaf (or in the single file if that allowed shape is in use); the index matches the leaves (no dangling pointers, no orphans); unused pointers are accurate when the inventory uses them; budgets are respected, without merging distinct features; existing completeness and consistency rules still hold.
 
-- view presents the index (tree, counts, paths), not every leaf body. tell the caller how to open a branch. if the map is still a single file under the 100-line budget, the index and the per-entry fields may be listed as before.
-
-- update still walks the project, reconciles without wiping, covers every entry, splits or merges as needed, and lists the updated map. "list the updated map" means show the complete index tree (every item named as a pointer, or category + count when the index itself would exceed 100 lines of names). do not paste every leaf body into the chat.
-
-- eval (and a full update) may read the whole tree. it also checks: every entry is in exactly one leaf (or the single file, or, for features, the single index if that allowed shape is in use); the index matches the leaves (no dangling pointers, no orphans); unused pointers are accurate when the inventory uses them; split/merge budgets are respected, without merging distinct features; existing completeness and consistency rules still hold.
+named fails, not cannot playtest: numbered chunks; objects listed in a typed root; unused as a root type; catch-all or meaningless type names; a leaf over 100 objects; inventory that treats raw asset files as reusable objects. point to the matching `/gdp3-update-*`.
 
 ## writers
 
-`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map`. view, eval, revamp, setup, help, and playtest understand both the single-file and the split-folder shapes. if a stale single file or index is over budget, the next update splits it.
+`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes. if a stale tree still uses the old shape, the next update repairs it.
 
 ```mermaid
 flowchart LR
-    subgraph read["read"]
-        A[need an entry] --> B[start at the index]
-        B --> C{small or large map?}
-        C -->|small| D[index and entries are in that file]
-        C -->|large| E[follow the type path]
-        E --> F[open only that one leaf]
+    subgraph walk["read example"]
+        A[need the holy great sword] --> B["start at inventory.md"]
+        B --> C[open tools]
+        C --> D[open swords]
+        D --> E[read that leaf]
+        B -.-> F["do not open characters, castles, clothes, etc."]
+        C -.-> G["do not open bows, hammers, etc."]
     end
-    subgraph update["update"]
-        U["/gdp3-update-*"] --> V[reconcile without wiping]
-        V --> W{a file exceeds 100 lines?}
-        W -->|yes| X[split by the next existing type]
-        W -->|no| Y{a leaf is under 40 lines?}
-        Y -->|yes| Z[merge it into its parent]
-        Y -->|no| K[keep the current shape]
-        X --> H{whole map fits under 40 lines?}
+    subgraph split["write: split and merge"]
+        U["/gdp3-update-*"] --> V[view without wiping]
+        V --> W{a leaf is over 100 objects?}
+        W -->|yes| X[that leaf becomes an index of meaningful subtypes]
+        W -->|no| Y{objects under a subtype layer are under 40?}
+        Y -->|yes| Z[collapse that layer into one leaf]
+        Y -->|no| K[keep the current tree]
+        X --> H[never numbered chunks or catch-all buckets]
         Z --> H
         K --> H
-        H -->|yes| I[collapse back to one entry file]
-        H -->|no| J[keep the split tree]
     end
 ```

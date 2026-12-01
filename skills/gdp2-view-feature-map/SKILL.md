@@ -9,12 +9,12 @@ Run this in the game project, not in the gdpstack plugin folder. This skill only
 
 The feature map lives under `.cursor/skills/verify-<game>/`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. Layout, split, and read rules are in `docs/2-map-storage.md` in this plugin.
 
-`/gdp1-setup-proj-verify` writes an index plus one file per feature. If they are already one-file-per-feature and still small, keep that shape. When the index is large, it is a thin index only, and feature files may live in typed subfolders. Understand both shapes. Do not invent an unused tree.
+`/gdp1-setup-proj-verify` writes an index plus one file per feature. A feature stays its own file. The index is a type tree with meaningful names. If they are already one-file-per-feature and still under 100, keep that shape. A leaf group over 100 feature files gets a subtype layer. Understand both shapes. Do not invent an unused tree.
 
 ## Read and present
 
 1. Find the generated `verify-<game>` skill in this project. Always start at its feature-map index if it exists. Open only the feature file on the path you need. Do not read every feature file.
-2. Present the current feature map to the user as the index (tree, counts, paths), not every feature body. Tell the caller how to open a branch. If the map is still a single index with entries in it, present the index, then what each feature is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
+2. Present the current index (types and paths), not every feature body. Tell the caller how to open a branch. If the map is still a single index with entries in it, or an index of features with no type split yet, present the index, then what each feature is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
 3. Do not invent features or end states in the reply to make the map look complete.
 
 ## If it is missing or incomplete

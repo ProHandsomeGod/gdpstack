@@ -9,12 +9,12 @@ Run this in the game project, not in the gdpstack plugin folder. This skill only
 
 The systems map is entered at `.cursor/gdpstack/systems-map.md`. It must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/2-map-storage.md` in this plugin.
 
-A small map keeps the index and entries in that one file. A large map uses that file as a thin index only; leaf entries live under `.cursor/gdpstack/systems-map/`. Understand both shapes. Do not invent an unused tree.
+The root lists types only, except when the whole map is still a single entry file (under 100 systems and no useful type split yet). Indexes list child types with paths. Leaf entries live under `.cursor/gdpstack/systems-map/`. Understand both shapes. Do not invent an unused tree.
 
 ## Read and present
 
 1. Always start at `.cursor/gdpstack/systems-map.md` if it exists. Open only the leaf on the path you need. Do not read the whole `systems-map/` folder.
-2. Present the current systems map to the user as the index (tree, counts, paths), not every leaf body. Tell the caller how to open a branch. If the map is still a single file, present the index, then the per-system entries (Where, Interface, Users, Variants, Exceptions).
+2. Present the current index (types and paths), not every leaf body. Tell the caller how to open a branch. If the map is still a single entry file, present the index, then the per-system entries (Where, Interface, Users, Variants, Exceptions).
 3. Do not invent entries in the reply to make the map look complete.
 
 ## If it is missing or incomplete

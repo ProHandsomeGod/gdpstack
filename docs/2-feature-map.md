@@ -22,4 +22,4 @@ flowchart TD
     E -->|cannot playtest| H[cannot playtest]
 ```
 
- storing shape, budgets, and how to read are in [map storage](2-map-storage.md).
+the index is a type tree with meaningful names. a feature stays its own file. do not move the map to `.cursor/gdpstack/feature-map/`. storing shape, budgets, and how to read are in [map storage](2-map-storage.md).

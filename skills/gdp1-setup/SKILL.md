@@ -106,7 +106,7 @@ For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tu
 
 ## Write the systems map
 
-Create `.cursor/gdpstack/` in the game project if needed. Write or update `.cursor/gdpstack/systems-map.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/systems-map/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-system-map` owns that, including a stale single file that is over budget.
+Create `.cursor/gdpstack/` in the game project if needed. Write or update `.cursor/gdpstack/systems-map.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/systems-map/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-system-map` owns migration to the type tree, including a stale single file that needs a type split.
 
 Walk the whole project carefully. List every distinct system that already exists, not a sample, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user. Still list it.
 
@@ -136,7 +136,7 @@ An incomplete map is not done. Do not finish setup until the index includes ever
 
 ## Write the inventory
 
-Write or update `.cursor/gdpstack/inventory.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/inventory/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-inventory` owns that, including a stale single file that is over budget.
+Write or update `.cursor/gdpstack/inventory.md`. Setup of a new project starts as a single file (index and entries together). If a split tree already exists under `.cursor/gdpstack/inventory/`, do not wipe it; keep that shape and add missing entries there. Do not split or merge during setup; `/gdp3-update-inventory` owns migration to the type tree, including a stale single file that needs a type split.
 
 Walk the whole project carefully. List every reusable object that already exists, not a sample, and not only the ones already extracted or already shared. In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
 
