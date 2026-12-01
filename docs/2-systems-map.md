@@ -20,9 +20,15 @@ flowchart TD
     E --> G
     F --> G
     G --> H["/gdp3-update-system-map, confirm map lists every system"]
-    H --> I{"/gdp5-playtest-feature: completeness and consistency"}
+    H --> I{"/gdp5-eval-system"}
     I -->|missing, fork, or object-tied| J[fail]
-    I -->|complete and consistent| K[continue the playtest]
+    I -->|complete and consistent| PS{"/gdp5-playtest-system"}
+    PS -->|fail| J
+    PS -->|pass| PF{"/gdp5-playtest-feature"}
+    PF -->|fail| J
+    PF -->|pass| K[continue]
+    PS -->|cannot playtest| CPT[cannot playtest]
+    PF -->|cannot playtest| CPT
 ```
 
-a missing system on the map, a second similar system, or a change that does not apply to all users, fails `/gdp5-playtest-feature`.
+a missing system on the map, a second similar system, or a change that does not apply to all users, fails `/gdp5-eval-system`. after the map update, the gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. a fail on any of them fails this flow (a named fail, not cannot playtest, except a real cannot playtest during a playtest stage).

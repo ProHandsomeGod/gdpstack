@@ -28,7 +28,7 @@ flowchart TD
     subgraph gdpstack["gdpstack"]
         B --> C["[1] pre task docs"]
         C --> D["[2] do the tasks"]
-        D --> E{"[3] playtest evals"}
+        D --> E{"[3] playtest evals: /gdp5-playtest-eval-full"}
         E -->|failed| F[fix named issues]
         F --> E
     end
@@ -36,11 +36,12 @@ flowchart TD
     E -->|"passed"| G
 ```
 
-this is simplified flow. for more details, read files in /docs:
+this is simplified flow. after the task, the main thread only runs `/gdp5-playtest-eval-full` on the blast radius. for more details, read files in /docs:
 - [detailed work flow](docs/1-work-flow.md).
 - [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
 - [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
+- [[3] full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory and systems, then playtest feature, system, and feel fun together.
 - [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling. distinct from main flow.
 
 ## skills (19)
@@ -67,7 +68,7 @@ this is simplified flow. for more details, read files in /docs:
 - `/gdp5-playtest-feature` to playtest existing features.
 - `/gdp5-playtest-system` to playtest all playable, visible, and hearable systems.
 - `/gdp5-playtest-feel-fun` to playtest feel & fun.
-- `/gdp5-playtest-eval-full` to playtest everything.
+- `/gdp5-playtest-eval-full` to eval and playtest everything (every gdp5 eval and playtest).
 ### heavy eval edit (1)
 - `/gdp6-eval-edit-ultimate` to eval and revamp inventory and systems, update the maps, then playtest and edit features, systems, fun, and the full game, on playable `verify-<game>`. it loops on edits until all pass as default.
 

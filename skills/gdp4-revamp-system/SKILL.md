@@ -7,7 +7,7 @@ description: Revamp the current game so systems are distinct, written once, and 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game toward consistent, isolated systems. It is not only an edit of the systems-map markdown.
 
-Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-playtest-feature`, then the rest of the playtest flow (`/gdp5-playtest-feel-fun`, `/gdp5-playtest-eval-full`). Do not invent a new eval command.
+Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, the systems-map gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. Or point to `/gdp5-playtest-eval-full` when the post-task or full test should run the evals and playtests together. Do not invent a new eval command.
 
 ## Before you edit
 
@@ -40,4 +40,4 @@ Refactor the game toward these systems goals:
 
 Call `/gdp3-update-system-map` so the systems map still lists every system, including every new one. If the edit also created or extracted reusable objects, call `/gdp3-update-inventory` so the inventory still lists every reusable object.
 
-Show the updated systems map in your reply (the update skill already lists it). Say what you changed in the game. If a playtest is needed, point to `/gdp5-playtest-feature`.
+Show the updated systems map in your reply (the update skill already lists it). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp5-playtest-eval-full`.

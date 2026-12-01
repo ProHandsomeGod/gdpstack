@@ -1,6 +1,6 @@
 ---
 name: gdp4-more-fun
-description: Revamp the current game to make it a lot more fun. Use for /gdp4-more-fun, when the game is not fun enough yet, or when /gdp6-eval-edit-ultimate needs a fun pass after /gdp5-playtest-feel-fun failed.
+description: Revamp the current game to make it a lot more fun. Use for /gdp4-more-fun, when the game is not fun enough yet, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate needs a fun pass after /gdp5-playtest-feel-fun failed.
 ---
 
 # more fun
@@ -9,7 +9,7 @@ Run this in the game project, not in the gdpstack plugin folder. This skill reva
 
 The brief is: "This game isn't fun enough yet. Make it a LOT more fun."
 
-Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun` (and the rest of the playtest flow if needed: `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-eval-full`). Do not invent a new eval command.
+Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp5-playtest-eval-full` when the post-task or full test should run the evals and playtests together. Do not invent a new eval command.
 
 ## Before you edit
 

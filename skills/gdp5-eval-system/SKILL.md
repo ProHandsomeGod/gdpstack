@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-system
-description: Read the game project and evaluate whether any system should be revamped so systems are distinct, written once, and used by everyone related. Use for /gdp5-eval-system, or when /gdp6-eval-edit-ultimate calls this skill. Architecture eval, not a playtest.
+description: Read the game project and evaluate whether any system should be revamped so systems are distinct, written once, and used by everyone related. Use for /gdp5-eval-system, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate calls this skill. Architecture eval, not a playtest.
 ---
 
 # eval system
@@ -11,7 +11,11 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is a
 
 Call `/gdp2-view-system-map` to read the current systems map at `.cursor/gdpstack/systems-map.md`. Also walk the project for distinct systems, including behavior that still lives in one object script.
 
-The systems map must list every distinct system in the project, not a sample. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp6-eval-edit-ultimate` called this skill, complete the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
+The systems map must list every distinct system in the project, not a sample. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
+
+When `/gdp5-playtest-eval-full` calls this skill on the main thread, only eval the blast radius that caller named. Items outside the radius stay unevaled this run: name them, and do not treat them as passes. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate`), eval the whole project.
+
+Completeness and consistency — a missing system, a second similar system, a system tied to one object, or a change that does not apply to all users — is this skill's job. `/gdp5-playtest-system` playtests whether systems work in play. `/gdp5-playtest-feature` playtests features and observable end states, and may fail if the feature map is incomplete; it is not the systems architecture consistency gate.
 
 ## Judge
 
@@ -31,4 +35,4 @@ Report what should be revamped: named systems, why, and the fork, object-tied, o
 
 If nothing needs a revamp and the systems map is complete, this eval passes.
 
-When this skill is run alone, do not start `/gdp4-revamp-system` unless the user asks. When `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-system` and loop. This skill does not apply a three-round cap; that caller owns any declared cap.
+When this skill is run alone, do not start `/gdp4-revamp-system` unless the user asks. When `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-system` and loop. This skill does not apply a three-round cap; that caller owns the cap.

@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-inventory
-description: Read the game project and evaluate whether anything should be a reusable object, and whether current reusable objects are flexible enough for variable edits. Use for /gdp5-eval-inventory, or when /gdp6-eval-edit-ultimate calls this skill. Architecture eval, not a playtest.
+description: Read the game project and evaluate whether anything should be a reusable object, and whether current reusable objects are flexible enough for variable edits. Use for /gdp5-eval-inventory, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate calls this skill. Architecture eval, not a playtest.
 ---
 
 # eval inventory
@@ -11,7 +11,9 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is a
 
 Call `/gdp2-view-inventory` to read the current inventory at `.cursor/gdpstack/inventory.md`. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
 
-The inventory must list every reusable object in the project, not a sample. In Godot, reusable objects are nodes and scenes. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass. If `/gdp6-eval-edit-ultimate` called this skill, complete the inventory with the same procedure as `/gdp3-update-inventory`, then continue this eval.
+The inventory must list every reusable object in the project, not a sample. In Godot, reusable objects are nodes and scenes. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, complete the inventory with the same procedure as `/gdp3-update-inventory`, then continue this eval.
+
+When `/gdp5-playtest-eval-full` calls this skill on the main thread, only eval the blast radius that caller named. Items outside the radius stay unevaled this run: name them, and do not treat them as passes. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate`), eval the whole project.
 
 ## Judge
 
@@ -28,4 +30,4 @@ Report what should be revamped: named objects, why, and the duplication, fork, o
 
 If nothing needs a revamp and the inventory is complete, this eval passes.
 
-When this skill is run alone, do not start `/gdp4-revamp-inventory` unless the user asks. When `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-inventory` and loop. This skill does not apply a three-round cap; that caller owns any declared cap.
+When this skill is run alone, do not start `/gdp4-revamp-inventory` unless the user asks. When `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` calls this skill, return the verdict so that caller can run `/gdp4-revamp-inventory` and loop. This skill does not apply a three-round cap; that caller owns the cap.

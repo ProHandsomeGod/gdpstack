@@ -23,7 +23,7 @@ flowchart TD
         PS -->|"passed || unfixable || declared cap"| S1{"/gdp5-playtest-feel-fun"}
         S1 -->|failed| FUN["/gdp4-more-fun, and named feel/fun fixes"]
         FUN --> S1
-        S1 -->|"passed || unfixable || declared cap"| S3{"/gdp5-playtest-eval-full: whole game flow, full map"}
+        S1 -->|"passed || unfixable || declared cap"| S3{"/gdp5-playtest-eval-full: full test, full map"}
         S3 -->|failed| S3FIX[fix named issues]
         S3FIX --> S3
     end
@@ -35,7 +35,7 @@ flowchart TD
     S3 -->|all sections passed| OK["passed"]
 ```
 
-since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
+since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage. that last stage is `/gdp5-playtest-eval-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest. see [full test](3-full-test.md). called skills' default 3-round caps are off on ultimate. there is no default outer cap.
 
 the release check passes only if every section passed: inventory eval, systems eval, and all playtest sections.
 

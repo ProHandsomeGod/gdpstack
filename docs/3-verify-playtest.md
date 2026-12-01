@@ -16,7 +16,10 @@ flowchart TD
   F -->|not ready| X[fail closed]
   F -->|ready| G{agent know how to play the game?}
   G -->|yes| H[play and get evidence]
-  G -->|no| I[waits for a human to play]
+  G -->|no| I[figure out how to play]
+  I -->|figured out| H
+  I -->|can't| X
   H --> J[close the game, save evidences]
-  I --> J
 ```
+
+if the agent does not know how to play, it figures it out. if it cannot, fail closed. do not wait for a human to play.

@@ -2,9 +2,9 @@
 
 start with `/poteto-mode` + what you want.
 
-this is the default per-task playtest flow, not a revamp loop. it does not auto-run `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, or `/gdp4-more-fun`.
+this is the default per-task flow. after the task, the project rule only runs `/gdp5-playtest-eval-full` on the blast radius. it does not also auto-run the individual gdp5 skills as sibling steps. those skills stay callable on their own.
 
-those skills, and `/gdp5-eval-inventory`, `/gdp5-eval-system`, and `/gdp5-playtest-system`, are available to call. the heavy eval edit is in [ultimate.md](4-ultimate.md).
+`/gdp5-playtest-eval-full` does [eval inventory, system loop] → [playtest feature, system, feel fun at the same time loop] (and every future gdp5 eval and playtest will be included). see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
 
 ```mermaid
 flowchart TD
@@ -16,21 +16,17 @@ flowchart TD
         D --> D2[check what exists for reuse/extend]
         D --> D3[etc.]
         D1 & D2 & D3 --> F["do the tasks"]
-        F --> FG1{"/gdp5-playtest-feature: within blast radius"}
+        F --> S3{"/gdp5-playtest-eval-full: blast radius"}
         subgraph verify-game["verify-game: playtests"]
-            FG1 -->|failed, <3 rounds| FFIX[fix named issues]
-            FFIX --> FG1
-            FG1 -->|"passed || >=3 rounds"| S1{"/gdp5-playtest-feel-fun"}
-            S1 -->|failed, <3 rounds| FIX["fix named issues"]
-            FIX --> S1
-            S1 -->|"passed || >=3 rounds"| S3{"/gdp5-playtest-eval-full"}
             S3 -->|failed, <3 rounds| S3FIX[fix named issues]
             S3FIX --> S3
         end
     end
-    FG1 -->|cannot playtest| REV["return to the pstack playbook"]
-    S3 -->|"passed || >=3 rounds"| REV
+    S3 -->|cannot playtest| REV["return to the pstack playbook"]
+    S3 -->|done| REV
 ```
+
+go on to the next step only if inventory eval, system eval, and feature eval and playtest all passed, or cannot playtest in a playtest stage. a cap without those passes is not a pass; the main thread still returns so work does not hang. details in [full test](3-full-test.md).
 
 - during the work:
     - if something can be placed or tuned in the engine's scene, not generate from code.
@@ -42,6 +38,7 @@ flowchart TD
     - it does not use text when a visual, audio, or alternative can say the same thing.
 
 - during the eval:
+    - the main thread only evals and playtests the blast radius.
     - the main agent and a fresh verifier both playtest. only both passing is a pass.
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun have no fixed rubric.

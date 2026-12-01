@@ -7,7 +7,7 @@ description: Revamp reusable-object composition in the current game project, the
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to improve reusable-object composition. It is not only an edit of the inventory markdown.
 
-Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-playtest-feature`, then the rest of the playtest flow (`/gdp5-playtest-feel-fun`, `/gdp5-playtest-eval-full`). Do not invent a new eval command.
+Leave the game working: it launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-eval-inventory`, or to `/gdp5-playtest-eval-full` when the post-task or full test should run the evals and playtests together. Do not invent a new eval command.
 
 ## Before you edit
 
@@ -30,4 +30,4 @@ Do not require a specific ECS framework. Leave behavior systems alone unless a c
 
 Call `/gdp3-update-inventory` so the inventory still lists every reusable object, including every new one. If the edit also added or moved a system, add a new system to the systems map before it is written, and call `/gdp3-update-system-map` so the systems map still lists every system.
 
-Show the updated inventory in your reply (the update skill already lists it). Say what you changed in the game. If a playtest is needed, point to `/gdp5-playtest-feature`.
+Show the updated inventory in your reply (the update skill already lists it). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-inventory`, or `/gdp5-playtest-eval-full`.
