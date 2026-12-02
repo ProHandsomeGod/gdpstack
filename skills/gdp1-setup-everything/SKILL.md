@@ -1,6 +1,6 @@
 ---
 name: gdp1-setup-everything
-description: In a game project, run plugin setup or update at the current version: /gdp1-setup, /gdp1-setup-proj-verify, then each /gdp3-update-* only if that map still needs the update skill's job. Use for /gdp1-setup-everything, or a one-shot setup or update of gdpstack in a game repo.
+description: "In a game project, run plugin setup or update at the current version: /gdp1-setup, /gdp1-setup-proj-verify, then each /gdp3-update-* only if that map still needs the update skill's job. Use for /gdp1-setup-everything, or a one-shot setup or update of gdpstack in a game repo."
 disable-model-invocation: true
 ---
 
