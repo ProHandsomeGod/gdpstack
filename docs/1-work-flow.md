@@ -2,11 +2,11 @@
 
 start with `/poteto-mode` + what you want.
 
-this is the default per-task flow. after edits, call `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout), then the project rule runs `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on the blast radius.
+this is the default per-task flow. after edits, call `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout). the post-task hook then follows [settings](1-settings.md): light stops there; medium runs the shared playtest set on the blast radius; full runs `/gdp6-evalp-full`; ultimate runs `/gdp6-evalp-ultimate`. feel-fun is in those hooks only when that setting is on.
 
-it does not auto-run `/gdp5-playtest-eval-full`, `/gdp5-eval-inventory`, or `/gdp5-eval-system`. those skills stay callable on their own. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
+`/gdp5-eval-inventory` and `/gdp5-eval-system` stay callable on their own, and are not on the medium hook. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
 
-the main-thread playtests run all criteria at once from one shared play; see [verify playtest](3-verify-playtest.md). `/gdp5-playtest-eval-full` is a callable full eval (inventory and systems eval, then that same playtest group). see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
+the medium playtests run all criteria in the set at once from one shared play; see [verify playtest](3-verify-playtest.md). `/gdp6-evalp-medium` is that same playtest group as a callable skill (full map on a direct call). `/gdp6-evalp-full` is a callable full eval (inventory and systems eval, then that same playtest group). see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
 
 ```mermaid
 flowchart TD
@@ -20,19 +20,25 @@ flowchart TD
         D1 & D2 & D3 --> F["do the tasks"]
         F --> WH["/gdp2-what-happened"]
         WH --> UM["patch affected map entries"]
-        UM --> S3{"playtests: feature, system, feel-fun, perf"}
+        UM --> HOOK{"post-task hook by main thread effort"}
         subgraph verify-game["verify-game: playtests"]
+        HOOK -->|medium| S3{"playtest set"}
+        HOOK -->|full| FULL["/gdp6-evalp-full"]
+        HOOK -->|ultimate| ULT["/gdp6-evalp-ultimate"]
             S3 -->|failed| S3FIX[fix named issues]
             S3FIX --> S3
         end
     end
-    S3 -->|cannot playtest| REV["return to the pstack playbook"]
+    HOOK -->|light| REV["return to the pstack playbook"]
+    S3 -->|cannot playtest| REV
     S3 -->|done| REV
+    FULL --> REV
+    ULT --> REV
 ```
 
-go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of this playtest set also needs feel, fun, and perf. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs perf, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
 
-there is no default cap. the main thread still returns so work does not hang. details in [verify playtest](3-verify-playtest.md).
+there is no default cap. the main thread still returns so work does not hang. details in [verify playtest](3-verify-playtest.md). effort and the feel-fun flag are in [settings](1-settings.md).
 
 - during the work:
     - if something can be placed or tuned in the engine's scene, not generate from code.
@@ -45,7 +51,7 @@ there is no default cap. the main thread still returns so work does not hang. de
     - before a mutating edit, the agent checkpoints and may roll back if the game breaks. see [edit checkpoint](1-edit-checkpoint.md).
 
 - during the eval:
-    - the main thread only playtests the blast radius (feature, system, feel-fun, and perf). it does not auto-run inventory or systems eval.
+    - at medium, the main thread only playtests the blast radius (feature, system, and perf; plus feel-fun if that setting is on). it does not auto-run inventory or systems eval.
     - the main agent and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun: see [feel and fun](3-feel-fun.md).

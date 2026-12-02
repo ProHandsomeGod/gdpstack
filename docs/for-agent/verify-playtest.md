@@ -29,13 +29,13 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 ## playtester
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp5-playtest-eval-full` and `/gdp6-eval-edit-ultimate` (via those skills), and the main-thread playtest set, use `playtester` after the author play. spawn `Task` with `subagent_type: "playtester"`. this agent is not a user-facing command.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), and the main-thread playtest set when that hook runs, use `playtester` after the author play. spawn `Task` with `subagent_type: "playtester"`. this agent is not a user-facing command.
 
 pass the test plan, launch and controls from `verify-<game>`, and the blast radius or full map. do not pass the author's verdict. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
 when feel-fun is in scope, also pass the scope, the game-type N/A list, and the oracle and lens catalog from `/gdp5-playtest-feel-fun` in the brief.
 
-when a playtest skill is run alone, it does its own play plus one `playtester` for that one criterion. when the four playtests run as one set (the main thread, and the simultaneous playtest group inside `/gdp5-playtest-eval-full` or ultimate's full test), spawn one `playtester` for the whole set, not one per criterion. if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester`.
+when a playtest skill is run alone, it does its own play plus one `playtester` for that one criterion. when the shared playtest set runs (the main thread at medium, `/gdp6-evalp-medium`, and the simultaneous playtest group inside `/gdp6-evalp-full` or ultimate's full test), spawn one `playtester` for the whole set, not one per criterion. the set is `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-perf`, plus `/gdp5-playtest-feel-fun` only when the feel-fun setting is true; follow [settings](settings.md). if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester`. the main-thread hook follows [settings](settings.md): light has no post-task playtest; medium uses this set on the blast radius; full and ultimate call those skills.
 
 both the author verdict and the `playtester` verdict must pass. only both verdicts together are a pass, per criterion. if the author already cannot playtest, do not spawn `playtester`. return that exit. if the author returns a named fail, still spawn `playtester`. fixes stay in the calling skill; playtester never patches and retries on its own. playtester must not pass because the author passed.
 
@@ -62,7 +62,7 @@ do not fill gaps in a video, log, or notes with assumptions. if the checkable en
 
 ## shared play
 
-when the four playtests run as one set (the main thread, and the simultaneous playtest group inside `/gdp5-playtest-eval-full` or ultimate's full test):
+when the shared playtest set runs (the main thread at medium, `/gdp6-evalp-medium`, and the simultaneous playtest group inside `/gdp6-evalp-full` or ultimate's full test):
 
 1. play once (driver always; also real-time control if an MCP or the engine actually allows it; if unavailable, driver-only and say so).
 2. from that same play, capture the required artifacts: video for feature, system, and feel-fun; an in-engine timing log for perf (no video for perf). notes are observations, not a verdict.
@@ -78,7 +78,7 @@ the evidence rules above still apply. a missing required artifact or missing not
 
 eval and playtest skills, in every calling situation, have no default cap. honor a cap only if the user declared one on that call, or the outer caller that owns a declared cap. still exit on unfixable or cannot playtest. "tried three times" is not unfixable. unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall.
 
-the owner of the loop (the skill when run alone, the project rule for the main-thread playtest set, `/gdp5-playtest-eval-full` for its sections, `/gdp6-eval-edit-ultimate` for its sections) loops until pass, unfixable, cannot playtest, or a declared cap. on the main thread, and for skills on the main thread, return to the already-running pstack playbook on those exits, or after a completed pass. leave the game working. do not stop `/poteto-mode`.
+the owner of the loop (the skill when run alone, the project rule for the main-thread hook, `/gdp6-evalp-medium` for its set, `/gdp6-evalp-full` for its sections, `/gdp6-evalp-ultimate` for its sections) loops until pass, unfixable, cannot playtest, or a declared cap. on the main thread, and for skills on the main thread, return to the already-running pstack playbook on those exits, or after a completed pass, including after light, which has no post-task playtest. leave the game working. do not stop `/poteto-mode`.
 
 ## cannot playtest
 

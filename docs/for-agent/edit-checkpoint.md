@@ -56,6 +56,6 @@ roll back only if that attempt broke playability: the game will not boot, crashe
 
 split: "we broke a game that used to play" versus "it was never playable." only the first rolls back. if it was never playable at the checkpoint, cannot playtest is still the exit; do not invent a rollback.
 
-after rollback, the worktree and the map files in the snapshot must match. keep the diagnosis of what broke, and retry the same step with a different approach. the cap is 3 restore-and-retry cycles for that attempt (the same idea as trash-clean's isolate or restore cap; this is not an eval or playtest cap). if the cap is hit, stay on the last working tree, report, and do not call that cannot playtest if the game works again. after a successful restore, cannot playtest is not the exit. do not restart the whole main thread or `/gdp6-eval-edit-ultimate` from scratch.
+after rollback, the worktree and the map files in the snapshot must match. keep the diagnosis of what broke, and retry the same step with a different approach. the cap is 3 restore-and-retry cycles for that attempt (the same idea as trash-clean's isolate or restore cap; this is not an eval or playtest cap). if the cap is hit, stay on the last working tree, report, and do not call that cannot playtest if the game works again. after a successful restore, cannot playtest is not the exit. do not restart the whole main thread or `/gdp6-evalp-ultimate` from scratch.
 
 call `/gdp2-what-happened` only for changes that remain after the final tree is settled. do not report rolled-back edits as if they shipped.

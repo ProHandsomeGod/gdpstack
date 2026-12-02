@@ -23,7 +23,7 @@ flowchart TD
 
 - blast radius, when the main thread runs feel-fun after a task.
 - one named system, feature, or slice, when you name it.
-- the whole game, on a direct whole-game call, `/gdp5-playtest-eval-full`, or ultimate's full test.
+- the whole game, on a direct whole-game call, `/gdp6-evalp-full`, `/gdp6-evalp-medium`, or ultimate's full test.
 
 the run stays inside that scope. a deep pass on a jump or a combat system may change that play a lot. it must not invent a new meta-progression, companion, or economy layer just to apply more psychology.
 
@@ -41,7 +41,7 @@ it always returns a diagnosis: game type, N/A list, strengths to protect, named 
 
 `/gdp4-more-fun` is a maximize pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone). improve is two waves: suitable psychology- and HCI-informed lever changes, then a creative "make it a LOT more fun" pass in the same scope. both waves protect listed strengths, and skip N/A and the do-not-use list.
 
-on the main thread, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further maximize after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
+in a containing flow, and only when feel-fun is in that flow, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further maximize after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
 
 ## lenses
 
@@ -53,4 +53,4 @@ maximizing from a psychological perspective means deepening feel, mastery, autho
 
 ## in the default flow
 
-the main thread still runs `/gdp5-playtest-feel-fun` with feature, system, and perf on the blast radius. go-on rules are in [work flow](1-work-flow.md). a full-map run is in [full test](3-full-test.md) and [ultimate](4-ultimate.md).
+containing flows include this skill only when the feel-fun setting is on. a direct call still runs. see [settings](1-settings.md). go-on rules are in [work flow](1-work-flow.md). a full-map run is in [full test](3-full-test.md) and [ultimate](4-ultimate.md).

@@ -2,9 +2,9 @@
 
 `/gdp2-what-happened` runs after a stage that edited the game or its maps. it does not edit. it only presents a table and stops.
 
-call it at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-eval-edit-ultimate` after each edit section that changed something.
+call it at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-evalp-ultimate` after each edit section that changed something.
 
-on the main thread, call it after edits and before the playtest set (feature, system, feel-fun, and perf). you can also run it anytime after an edit.
+on the main thread, call it after edits and before the post-task hook (playtest or eval, if that effort has one). you can also run it anytime after an edit.
 
 ```mermaid
 flowchart TD

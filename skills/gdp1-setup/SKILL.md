@@ -53,9 +53,9 @@ If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in thi
 
 ## write the rule
 
-Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none). Then write the systems map and the inventory as the next sections say.
+Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none). Then write the systems map, the inventory, and the settings file as the next sections say.
 
-If the file already exists, keep any already-filled `verify-<game>` name unless the user asked to reset it. Do not silently overwrite a filled name with the placeholder. Re-run `/gdp1-setup` when this rule template changes so existing projects pick up the After the task hook for `/gdp2-what-happened`.
+If the file already exists, keep any already-filled `verify-<game>` name unless the user asked to reset it. Do not silently overwrite a filled name with the placeholder. Re-run `/gdp1-setup` when this rule template changes so existing projects pick up the settings read and the post-task hook by main-thread effort.
 
 ```markdown
 ---
@@ -95,19 +95,24 @@ If this task edited the game or its maps, call `/gdp2-what-happened`. Follow tha
 
 If the affected inventory, systems, or feature entries were already patched in this task, skip a full update of that map. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout (old root, flat top folder, typed subfolders). If this task adds or changes a feature and that entry is not yet patched, write or update that feature map entry in `verify-<game>` and its observable end state before the feature can pass.
 
-Playtest on a playable surface. Run all `/gdp5-playtest-*` except `/gdp5-playtest-eval-full`: `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf`. All criteria at once, on the blast radius. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, caps, and `playtester`. Do not auto-run `/gdp5-playtest-eval-full`, `/gdp5-eval-inventory`, or `/gdp5-eval-system`. Those skills remain callable on their own. Recompute the radius from the original task changes plus edits made during this hook. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes. Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence.
+Read `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: medium) and say so.
 
-Cannot playtest is an exit gate in a playtest stage: no playable surface can be launched or observed, so you cannot judge. The playtest is not a pass. Do not loop it as a feature, feel, or perf fail. Follow `docs/for-agent/verify-playtest.md` for when not to spawn `playtester`. If the agent does not know how to play, figure it out; if you cannot, fail closed. Do not wait for a human to play. A missing drive path is not cannot playtest. If a playtest is possible, do it. A skip or missing notes is not an exit.
+Then the post-task hook, by main thread effort. Do not auto-run `/gdp6-evalp-full`, `/gdp6-evalp-ultimate`, `/gdp5-eval-inventory`, or `/gdp5-eval-system` except as this hook says. Those skills remain callable on their own. Include `/gdp5-playtest-feel-fun` and `/gdp4-more-fun` in a containing flow only when the feel-fun setting is true. A direct call of those skills still runs.
 
-There is no default cap. Honor a cap only if the user declared one. Loop until this playtest set passes, or until unfixable, cannot playtest, or a declared cap. Unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall. "Tried three times" is not unfixable.
+- light: stop after the change table and the map patch. Do not run an eval or playtest hook. Checkpoints and in-task rules still apply.
+- medium: playtest on a playable surface. Run the `/gdp6-evalp-medium` set on the blast radius. Follow that skill and `docs/for-agent/verify-playtest.md` for the shared play, evidence, caps, `playtester`, cannot playtest, go-on, and map patches during the loop. Recompute the radius from the original task changes plus edits made during this hook. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes. Evidence is the playtest plus notes. You may not skip a check, and you may not pass with no evidence.
+- full: run `/gdp6-evalp-full`. Follow that skill.
+- ultimate: run `/gdp6-evalp-ultimate`. Follow that skill.
 
-Go on to the next step (return to the already-running pstack playbook, at the next step; do not restart `/poteto-mode` or the playbook from the first step) if `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or if cannot playtest happened in a playtest stage. A full pass of this playtest set also needs feel, fun, and perf. If feature and system playtest passed but feel, fun, or perf did not, go on as not a full pass only when the exit is unfixable or a declared cap; still return to the playbook, and leave the game working: it launches and is playable. If the loop left the game broken, fix that first. Do not stop `/poteto-mode`.
+Cannot playtest is an exit gate in a playtest stage: no playable surface can be launched or observed, so you cannot judge. The playtest is not a pass. Follow `docs/for-agent/verify-playtest.md`. A missing drive path is not cannot playtest. If a playtest is possible, do it. There is no default cap. Honor a cap only if the user declared one.
+
+If a playtest or eval hook ran, follow that hook skill's go-on rules. Do not stop `/poteto-mode`. Return to the already-running pstack playbook, at the next step, and leave the game working: it launches and is playable. If a loop left the game broken, fix that first.
 
 A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests.
 
 ## proof
 
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A full pass of the main-thread playtest set is when `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` all passed. Only `/gdp5-playtest-eval-full` with `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` all passing is a full eval pass. A failed or unfixable check is still not a pass, but it does not stop `/poteto-mode`. Return to the already-running pstack playbook, and leave the game working, following the go-on rules above. A return after cannot playtest, or after the main-thread playtest set without a full pass of that set, is not a verified task. Before you release the game, run `/gdp6-eval-edit-ultimate`.
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A full pass of the medium playtest set is when every skill in that set passed. Only `/gdp6-evalp-full` with every skill it includes passing is a full eval pass. Feel-fun is in those passes only when the feel-fun setting is true. A failed or unfixable check is still not a pass, but it does not stop `/poteto-mode`. If a playtest or eval hook ran, return to the already-running pstack playbook, and leave the game working, following that hook's go-on rules. A return after cannot playtest, or after a hook without a full pass of that hook, is not a verified task. Before you release the game, run `/gdp6-evalp-ultimate`.
 ```
 
 For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance. The inventory file lists reusable nodes and scenes.
@@ -172,6 +177,19 @@ Every reusable object in this project must appear in the index below. Add a new 
 
 An incomplete inventory is not done. Do not finish setup until the index includes every reusable object you found.
 
-## after the rule, map, and inventory are written
+## write the settings file
 
-Tell the user the path of the rule, the path of the systems map, and the path of the inventory, that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.
+Create `.cursor/gdpstack/` if needed. If `.cursor/gdpstack/settings.md` is missing, write it with the defaults from `docs/for-agent/settings.md`:
+
+```
+# gdpstack settings
+
+feel-fun eval and edits: false
+main thread effort: medium
+```
+
+If the file already exists, leave it. Never overwrite existing settings. Do not migrate anything else.
+
+## after the rule, map, inventory, and settings are written
+
+Tell the user the path of the rule, the path of the systems map, the path of the inventory, and the path of the settings file, that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Say whether you wrote `.cursor/gdpstack/settings.md` with defaults, or left an existing settings file unchanged. Point them to `/gdp1-settings` to change those settings, and to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path.

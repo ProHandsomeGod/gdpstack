@@ -18,7 +18,7 @@ Follow the called skills. Do not copy their bodies. Do not repeat a procedure a 
 
 ## skip
 
-`/gdp1-setup` writes the rule and the initial inventory and systems maps. It does not split, merge, or migrate. `/gdp1-setup-proj-verify` writes `verify-<game>`, seeds the feature map, and may reconcile inventory and systems. It also does not migrate or split. The update skills own the completeness scan, migration, split, and merge.
+`/gdp1-setup` writes the rule, the initial inventory and systems maps, and `.cursor/gdpstack/settings.md` with defaults only if that file is missing. It never overwrites existing settings. It does not split, merge, or migrate. `/gdp1-setup-proj-verify` writes `verify-<game>`, seeds the feature map, and may reconcile inventory and systems. It also does not migrate or split. The update skills own the completeness scan, migration, split, and merge.
 
 - If this run just wrote or fully reconciled a map that is already in the current allowed layout (a single file, or current indexes at the root plus a `leaves/` tree), skip that update.
 - If setup or proj-verify left an existing map alone, or the layout is still old (old root beside the folder, flat all-files-in-the-top-folder, typed subfolders), run that update.

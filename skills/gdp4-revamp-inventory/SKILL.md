@@ -7,7 +7,7 @@ description: Revamp reusable-object composition in the current game project, the
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to improve reusable-object composition. It is not only an edit of the inventory markdown.
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-eval-inventory`, or to `/gdp5-playtest-eval-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-eval-inventory`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 ## before you edit
 
@@ -32,4 +32,4 @@ Do not require a specific ECS framework. Leave behavior systems alone unless a c
 
 Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then patch affected inventory entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-inventory` only when the inventory is missing, known-incomplete, or still on an old layout. If the edit also added or moved a system, add a new system to the systems map before it is written, and patch that systems entry the same way; call a full `/gdp3-update-system-map` only when that map is missing, known-incomplete, or still on an old layout.
 
-Show the updated inventory in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-inventory`, or `/gdp5-playtest-eval-full`.
+Show the updated inventory in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-inventory`, or `/gdp6-evalp-full`.

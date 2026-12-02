@@ -1,13 +1,13 @@
 ---
 name: gdp4-more-fun
-description: Maximize feel and fun in a named scope by changing real play, starting from a /gdp5-playtest-feel-fun diagnosis when one exists. Use for /gdp4-more-fun, when the game is not fun enough yet, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate needs a fun pass after /gdp5-playtest-feel-fun failed. Scope may be the blast radius, one system or slice, or the whole game.
+description: Maximize feel and fun in a named scope by changing real play, starting from a /gdp5-playtest-feel-fun diagnosis when one exists. Use for /gdp4-more-fun, when the game is not fun enough yet, or when a containing flow needs a fun pass after /gdp5-playtest-feel-fun failed. Containing flows include this skill only when the feel-fun setting is true; a direct call still runs. Scope may be the blast radius, one system or slice, or the whole game.
 ---
 
 # more fun
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to make it a lot more fun. It is a maximize pass on the named scope, not one juice change. A run has two sequenced waves, may take longer, and should when the diagnosis has several fitting levers.
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp5-playtest-eval-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 ## scope
 
@@ -21,7 +21,7 @@ If `/gdp5-playtest-feel-fun` returned a diagnosis, start from it. If this skill 
 
 If `/gdp5-playtest-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
 
-If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked.
+If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true; follow `docs/for-agent/settings.md`. A direct call still runs.
 
 ## revamp the game
 

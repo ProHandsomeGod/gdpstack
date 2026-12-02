@@ -7,7 +7,7 @@ description: After a stage that edited the game or its maps, present a table of 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only presents what the current stage changed. Do not modify the project, and do not modify the inventory, systems map, or feature map.
 
-Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-eval-edit-ultimate` after each edit section that changed something, and on the main-thread `.mdc` / work flow after edits and before the main-thread playtest set. A user can also run it anytime after an edit.
+Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` after each edit section that changed something, and on the main-thread `.mdc` / work flow after edits and before the post-task hook (playtest or eval, if that effort has one). A user can also run it anytime after an edit.
 
 ## present the table
 
