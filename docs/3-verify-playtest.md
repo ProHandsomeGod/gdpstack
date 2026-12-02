@@ -29,7 +29,9 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 ## playtester
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp5-playtest-eval-full` and `/gdp6-eval-edit-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`. this agent is not a user-facing command.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp5-playtest-eval-full` and `/gdp6-eval-edit-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`.
+
+when the four run as one set (the main thread, or the playtest group inside `/gdp5-playtest-eval-full`), play once and spawn one `playtester` for the set, not one per criterion. this agent is not a user-facing command.
 
 pass the test plan, launch and controls from `verify-<game>`. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 

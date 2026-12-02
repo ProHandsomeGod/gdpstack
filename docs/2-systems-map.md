@@ -19,7 +19,7 @@ flowchart TD
     D --> G[all users get the change]
     E --> G
     F --> G
-    G --> H["/gdp3-update-system-map, confirm map lists every system"]
+    G --> H["patch affected systems-map entries"]
     H --> I{"/gdp5-eval-system"}
     I -->|missing, fork, or object-tied| J[fail]
     I -->|complete and consistent| PS{"/gdp5-playtest-system"}

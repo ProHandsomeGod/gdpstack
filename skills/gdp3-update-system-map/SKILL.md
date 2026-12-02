@@ -5,7 +5,7 @@ description: Scan the game project and refresh the systems map so it lists every
 
 # update system map
 
-Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the systems map entered at `.cursor/gdpstack/systems-map/systems-map.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`.
+Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the systems map entered at `.cursor/gdpstack/systems-map/systems-map.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`. Mid-task and after-edit writes use the incremental patch in that file, not this skill, unless this map is missing, known-incomplete, or still on an old layout.
 
 The systems map must include every distinct system in the project, not a sample, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user. Still list it.
 

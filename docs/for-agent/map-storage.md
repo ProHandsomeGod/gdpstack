@@ -90,9 +90,17 @@ for the feature map, collapse only the type layer. never merge distinct features
 
 named fails, not cannot playtest: numbered chunks; objects listed in a typed root; unused as a root type; catch-all or meaningless type names; a leaf over 30 objects; inventory that treats raw asset files as reusable objects; nested type folders when the map should be flat; a root index left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder); depth-numbered or unprefixed colliding names; a leaf sitting in the top folder (except the unsplit root); an index sitting in `leaves/`. point to the matching `/gdp3-update-*`.
 
+## incremental patch
+
+after each edit that creates, changes, moves, or removes a reusable object, system, or feature, patch only those entries and their index path. apply a local 30/15 split or merge of that leaf, same rules as above. leave unrelated maps and leaves alone. open only the path you need; do not scan the rest of the map or the whole project for this patch.
+
+adding a new system to the map before it is written, a new reusable object when you make it, or a feature map entry and its observable end state before that feature can pass, is this same patch, not a second procedure.
+
+`/gdp3-update-*` stays the completeness, migration, and repair tool: a full project scan. do not invent a slash command for the patch. call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout (old root beside the folder, flat all-files-in-the-top-folder, typed subfolders). if the affected entries were already patched and that map is already in the current allowed layout (a single file, or indexes at the root plus a `leaves/` tree), skip the full update.
+
 ## writers
 
-`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes.
+`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration, completeness scan, and repair. mid-task and after-edit writes use the incremental patch above, not a full update by default. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes.
 
 update migrates a stale tree, including: moving a root left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder); flattening nested type directories; renaming to path-prefixed siblings; moving files that list objects into `leaves/` and keeping indexes in the top folder; a stale single file that needs a type split; numbered chunks; unused as a root type; catch-all buckets; objects dumped in the root (except the unsplit single-file root); old 100/40 or any other caps; and the previous flat all-files-in-the-top-folder layout. if a stale tree still uses any of that old shape, the next update repairs it.
 
@@ -114,7 +122,7 @@ flowchart LR
         T --> TB["leaves/tools-bows.md"]
     end
     subgraph split["write: split and merge"]
-        U["/gdp3-update-*"] --> V[view without wiping]
+        U["/gdp3-update-*, or a local patch of that leaf"] --> V[view without wiping]
         V --> W{a leaf is over 30 objects?}
         W -->|yes| X[that leaf becomes an index of meaningful subtypes]
         W -->|no| Y{objects under a subtype layer are under 15?}

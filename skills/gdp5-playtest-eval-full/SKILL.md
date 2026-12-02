@@ -1,19 +1,16 @@
 ---
 name: gdp5-playtest-eval-full
-description: Eval and playtest everything in a game project; every current gdp5 eval and playtest, and every future one when added. Use for /gdp5-playtest-eval-full, when the gdpstack project rule runs the post-task eval, or when /gdp6-eval-edit-ultimate runs the final full test.
+description: Eval and playtest everything in a game project; every current gdp5 eval and playtest, and every future one when added. Use for /gdp5-playtest-eval-full, or when /gdp6-eval-edit-ultimate runs the final full test. The project rule no longer calls this after a task.
 ---
 
 # playtest eval full
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything: every current gdp5 eval and playtest skill, and every future gdp5 eval and playtest will be included here when added. The project rule calls only this skill after a `/poteto-mode` task. `/gdp6-eval-edit-ultimate` calls it as the final full test. A user can also run it alone.
-
-Do not also auto-run the individual gdp5 skills as sibling steps on the main thread; this skill calls them. Those skills remain callable on their own.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything: every current gdp5 eval and playtest skill, and every future gdp5 eval and playtest will be included here when added. The project rule does not call this after a `/poteto-mode` task. `/gdp6-eval-edit-ultimate` calls it as the final full test. A user can also run it alone.
 
 The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet; judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. The inventory and systems evals are architecture evals, not playtests. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
 
 ## callers and scope
 
-- **Main thread (the project `.mdc`, after a `/poteto-mode` task).** Unlike a direct call, only eval and playtest on the **blast radius**. Recompute the radius from the original task changes plus any edits made during this skill. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes.
 - **Direct call (the user invokes this skill).** **Full map** / whole game, not a blast radius.
 - **`/gdp6-eval-edit-ultimate` (final full test).** **Full map**, same as a direct call, on every playable surface that caller already named. After a fix, do not shrink the set to a blast radius.
 
@@ -27,31 +24,29 @@ Run these two phases, in this order. When a new gdp5 eval or playtest is added, 
 
 Cannot playtest is not a thing in the eval stage. An incomplete inventory, feature map, or systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-inventory`, `/gdp3-update-feature-map`, or `/gdp3-update-system-map`, then continue the eval.
 
-1. Call `/gdp5-eval-inventory` first, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-inventory` when that is the remedy, then re-eval that section. Loop until the inventory eval passes, or the round budget below applies.
-2. Then call `/gdp5-eval-system`, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-system` when that is the remedy, then re-eval that section. Loop until the systems eval passes, or the round budget below applies. Start the systems eval even if the inventory eval did not pass; that is not an inventory pass, and not a full eval pass.
+1. Call `/gdp5-eval-inventory` first, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-inventory` when that is the remedy, then re-eval that section. Loop until the inventory eval passes, or until unfixable or a declared cap.
+2. Then call `/gdp5-eval-system`, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-system` when that is the remedy, then re-eval that section. Loop until the systems eval passes, or until unfixable or a declared cap. Start the systems eval even if the inventory eval did not pass; that is not an inventory pass, and not a full eval pass.
 
 ### 2. playtest feature, system, feel fun, and perf at the same time (simultaneous loop)
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on this skill's scope: the same round, not sequential "feature must pass before system starts." Each called playtest skill runs one author play pass, then spawns `playtester`, and returns its verdict. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate the agent's rules or that flow. Do not let a called skill apply its own three-round cap or start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on this skill's scope: the same round, not sequential "feature must pass before system starts." Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
-Collect named issues from all four, fix them (including `/gdp4-more-fun` when feel or fun fails), then re-run the four together. Recalculate the blast radius if a fix changed the game and this run is on the main thread. The playtest phase passes only when all four pass.
+Collect named issues from all four, fix them (including `/gdp4-more-fun` when feel or fun fails), then re-run the four together. The playtest phase passes only when all four pass.
 
 If this task or a fix adds or changes a feature, write or update that feature map entry and its observable end state before the feature playtest can pass. Call `/gdp2-view-inventory`, `/gdp2-view-feature-map`, and `/gdp2-view-system-map` to read the current indexes when needed.
 
 ## rounds and when you may go on
 
-Default cap is three rounds per section (the inventory eval loop, the systems eval loop, and the simultaneous playtest loop). If not all required parts have passed, run at least / up to 3 times, then stop looping that section. Do not start a fourth round of that section.
-
-This cap is off when `/gdp6-eval-edit-ultimate` calls this skill. Then loop until the gates pass. There is no default cap. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict; that is not a pass, and not a release pass.
+There is no default cap. Honor a cap only if the user declared one on this call, or if `/gdp6-eval-edit-ultimate` called this skill and owns a declared cap. Loop until the gates pass, or until unfixable, cannot playtest, or that declared cap. "Tried three times" is not unfixable. Unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall. Caps are in `docs/for-agent/verify-playtest.md`.
 
 **A full eval pass** is only when `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` all passed (and any future gdp5 eval or playtest this skill includes also passed).
 
-**Go on to the next step** (on the main thread: return to the already-running pstack playbook, at the next step; do not restart `/poteto-mode` or the playbook from the first step) only if:
+**Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/gdp6-eval-edit-ultimate` called this skill: return the verdict to that caller, and do not return to the pstack playbook from here) only if:
 
 - `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or
 - cannot playtest happened in a playtest stage.
 
-Feel-fun and perf are part of the simultaneous playtest loop, and a full eval pass must include them. If they have not passed after the cap but inventory, system, and feature eval and playtest have, do not treat this skill as a full pass; still go on as not a pass, and leave the game working. If cannot playtest happens in a playtest stage, go on as cannot playtest, not as a pass. After 3 rounds without all required passes and without cannot playtest: not a pass; on the main thread still return to the already-running pstack playbook so work does not hang, leave the game working, not a feature or full pass. Do not stop `/poteto-mode`. If this skill was run alone, report the same verdicts and leave the game working. If `/gdp6-eval-edit-ultimate` called this skill, return the verdict to that caller; do not return to the pstack playbook from here.
+Feel-fun and perf are part of the simultaneous playtest loop, and a full eval pass must include them. If they have not passed but inventory, system, and feature eval and playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If cannot playtest happens in a playtest stage, go on as cannot playtest, not as a pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 A failed or unfixable section is not a pass. If a loop left the game broken, fix that first so it launches and is playable.
 

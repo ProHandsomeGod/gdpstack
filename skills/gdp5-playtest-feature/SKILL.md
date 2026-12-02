@@ -1,19 +1,22 @@
 ---
 name: gdp5-playtest-feature
-description: Run the feature gate on a game project; the checkable goal plus a blast-radius regression, or the full feature map when asked or required. Use for /gdp5-playtest-feature, a feature-only check, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate calls this skill.
+description: Run the feature gate on a game project; the checkable goal plus a blast-radius regression, or the full feature map when asked or required. Use for /gdp5-playtest-feature, a feature-only check, or when the main-thread playtest set, /gdp5-playtest-eval-full, or /gdp6-eval-edit-ultimate calls this skill.
 ---
 
 # playtest feature
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the feature gate. The project rule does not auto-run this after every task; `/gdp5-playtest-eval-full` calls it. `/gdp6-eval-edit-ultimate` also calls it in the playtest-edit stage, then later playtest skills, then `/gdp5-playtest-eval-full` as the full test. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the feature gate. The project rule runs this as part of the main-thread playtest set (all `/gdp5-playtest-*` except `/gdp5-playtest-eval-full`), together, on the blast radius. `/gdp5-playtest-eval-full` and `/gdp6-eval-edit-ultimate` also call it. A user can also run it alone.
 
 The feature check is a playtest pass or fail, not a compile or unit-test green. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass.
 
 ## callers
 
-- **When run alone.** Use the blast-radius scope below, unless a rule there expands it to the full map. If there is no current task goal, check the features the user named; if they named none, use the full map. Loop until the feature gate passes. Cap this loop at three rounds. Do not start a fourth feature round. If it has not passed by then, name the leftovers. That is unfixable for this run, not a feature pass, and not a soft pass. Unfixable also means something outside the task that cannot be fixed without a scope change: name it, and do not stall the checkable goal. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp5-playtest-feel-fun` or `/gdp5-playtest-eval-full` from this skill.
-- **`/gdp5-playtest-eval-full`.** Run one two-stage round on the scope that caller named (blast radius on the main thread; full map on a direct call or when ultimate uses this skill as part of the full test). Do not apply this skill's three-round cap, and do not start the other playtest skills. Return the verdict so that caller can collect issues from the simultaneous playtest round and re-run the playtest group together. If cannot playtest, return that exit to that caller.
-- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until the feature gate passes. Do not apply the three-round cap, and do not return to the pstack playbook. There is no default cap. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so the next skill can start; that is not a feature pass, and not a release pass.
+Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay.
+
+- **When run alone.** Use the blast-radius scope below, unless a rule there expands it to the full map. If there is no current task goal, check the features the user named; if they named none, use the full map. This skill owns the loop: loop until the feature gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp5-playtest-feel-fun` or `/gdp5-playtest-eval-full` from this skill.
+- **Main thread (the project `.mdc`, after a `/poteto-mode` task).** Part of the shared playtest set (feature, system, feel-fun, and perf), on the blast radius (same expansion rules as in scope below). Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the project rule can collect issues and re-run the set together. The project rule owns the loop and go-on.
+- **`/gdp5-playtest-eval-full`.** Run one round on the scope that caller named (full map on a direct call or when ultimate uses this skill as part of the full test). Shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If cannot playtest, return that exit to that caller.
+- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until the feature gate passes. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so the next skill can start; that is not a feature pass, and not a release pass.
 
 ## scope
 
@@ -29,11 +32,11 @@ A missing drive path is not a silent pass: name that feature as unproved. Do not
 
 ## each round: two stages
 
-The main agent runs the feature gate: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. The feature gate's three parts stay in this skill; both verdicts must pass all three.
+The main agent runs the feature gate: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`, unless this is a shared set and `playtester` was already spawned for the set. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. The feature gate's three parts stay in this skill; both verdicts must pass all three.
 
 If the feature gate fails and this skill owns the loop (run alone), fix the named feature or regression issues. That fix starts the next feature-gate round. Playtest again, and both stages run again, with a new `playtester`.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The feature gate is not a pass. Do not loop it as a feature fail. Do not start `/gdp5-playtest-feel-fun`. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The feature gate is not a pass. Do not loop it as a feature fail. Do not start `/gdp5-playtest-feel-fun`. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
 
 ## bullet-time
 

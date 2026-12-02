@@ -2,6 +2,15 @@
 
 a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
 
+## goal
+achieve a high level of automation for big projects, with:
+- project contents index mapping.
+- a system can be edited easily without needing to read or edit other systems.
+- one system written once, everyone related uses the same system.
+- auto evaluation.
+
+(The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.)
+
 ## how to use
 
 ### one time setup
@@ -9,15 +18,20 @@ a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for 
 2. in Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import.
     - if can't import: clone repo to `~/.cursor/plugins/local/` -> reload cursor.
 ### per project setup
-3. open the game project folder.
-4. run `/gdp1-setup`. it writes `.cursor/rules/gdpstack.mdc` in this project, a systems map that lists every system, and an inventory that lists every reusable object.
-5. run `/gdp1-setup-proj-verify`. it writes `.cursor/skills/verify-<game>/`, and test it once.
-### to use
-6. `/poteto-mode`, give a checkable pass or fail like "Add a double jump so the player can reach the high ledge".
-7. `/gdp6-eval-edit-ultimate` for heavy gameplay checking and editing.
-8. scroll down for more skills to call.
+1. run `/gdp1-setup-everything` for setup. (suggested to rerun if gdpstack updated)
+---
+### to begin
+- `/poteto-mode`, give a checkable pass or fail like "Add a double jump so the player can reach high platforms".
+- `/gdp5-playtest-eval-full` for full gameplay eval and edit.
+### some useful skills
+- `/gdp1-setup-everything` when project info outdated or incorrect.
+- `/gdp4-revamp-inventory`, `/gdp4-revamp-system` for spaghetti codes revamping.
+- `/gdp4-more-fun`.
+- `/gdp4-trash-clean` to isolate trashes, will hold for your delete.
+- `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
+- `/gdp6-eval-edit-ultimate` for strict and heavy gameplay eval and edit.
 
-- after you updated gdpstack, re-run `per project setup` in the game project and reload Cursor.
+If you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens).
 
 ## work flow
 
@@ -29,7 +43,7 @@ flowchart TD
     subgraph gdpstack["gdpstack"]
         B --> C["[1] pre task docs"]
         C --> D["[2] do the tasks"]
-        D --> E{"[3] playtest evals: /gdp5-playtest-eval-full"}
+        D --> E{"[3] playtests: features, systems, fun, performences"}
         E -->|failed| F[fix named issues]
         F --> E
     end
@@ -37,23 +51,24 @@ flowchart TD
     E -->|"passed"| G
 ```
 
-this is simplified flow. for more details, read files in /docs:
+above is simplified flow. for more details, files in /docs:
 - [default work flow](docs/1-work-flow.md).
 - [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
 - [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
-- [[1, 2] feature map](docs/2-feature-map.md): lives under `verify-<game>`.
+- [[1, 2] feature map](docs/2-feature-map.md): under `verify-<game>`.
 - [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of what changed, the purpose, and the blast radius.
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
-- [[3] full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory and systems, then playtest feature, system, feel fun, and perf together.
+- [[3] full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory, systems; playtest feature, system, fun, perf.
 - [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling. distinct from main flow.
-- [trash clean](docs/4-trash-clean.md): on-demand. find unused files, isolate, playtest, then delete or restore-and-loop.
+- [trash clean](docs/4-trash-clean.md): on-demand. find unused files, isolate, playtest, restore if failed, pending delete if passed. after a pass, it reports the trash path, grouped by type, and waits for confirm delete.
 
-## skills (22)
+## skills (23)
 
-### initial (3)
-- `/gdp1-setup` for initial setup (for each project).
-- `/gdp1-setup-proj-verify` for agent gameplay setup (for each project).
+### initial (4)
+- `/gdp1-setup-everything` for one-shot setup or update (setup, proj-verify, then map updates).
+- `/gdp1-setup` for mdc and initial setup (`.cursor/rules/gdpstack.mdc`, inventory, system map).
+- `/gdp1-setup-proj-verify` for agent gameplay setup (`.cursor/skills/verify-<game>/`).
 - `/gdp1-help` to know more about gdpstack.
 ### view (4)
 - `/gdp2-view-inventory` to read the reusable-object inventory.
@@ -68,7 +83,9 @@ this is simplified flow. for more details, read files in /docs:
 - `/gdp4-revamp-inventory` to revamp reusable objects in the game.
 - `/gdp4-revamp-system` to revamp systems in the game so each system is written once and every related one uses it.
 - `/gdp4-more-fun` to make the game a lot more fun.
-- `/gdp4-trash-clean` to scan for useless files, isolate them, playtest, then delete or restore-and-loop.
+- `/gdp4-trash-clean` to scan for useless files, isolate them, playtest, restore if failed, pending delete if passed.
+    - disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!
+    - ~~ofc you can tell agent to yolo.~~
 ### eval || playtest (7)
 - `/gdp5-eval-inventory` to eval whether objects should be reusable, and whether they are flexible enough.
 - `/gdp5-eval-system` to eval whether any system should be revamped.

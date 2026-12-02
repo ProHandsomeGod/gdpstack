@@ -7,7 +7,7 @@ description: After a stage that edited the game or its maps, present a table of 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only presents what the current stage changed. Do not modify the project, and do not modify the inventory, systems map, or feature map.
 
-Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after a removal), and `/gdp6-eval-edit-ultimate` after each edit section that changed something, and on the main-thread `.mdc` / work flow after edits and before `/gdp5-playtest-eval-full`. A user can also run it anytime after an edit.
+Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-eval-edit-ultimate` after each edit section that changed something, and on the main-thread `.mdc` / work flow after edits and before the main-thread playtest set. A user can also run it anytime after an edit.
 
 ## present the table
 
@@ -17,6 +17,6 @@ Otherwise output a markdown table with three columns:
 
 - **what changed.** Paths of the files or objects that were edited, added, or removed
 - **purpose.** Why that change was made
-- **blast radius.** Scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. Use the same blast-radius idea as `/gdp5-playtest-eval-full`. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, the radius is the full map. This table can feed the later playtest radius.
+- **blast radius.** Scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. Use the same blast-radius idea as the main-thread playtest set and `/gdp5-playtest-feature`. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, the radius is the full map. This table can feed the later playtest radius.
 
 Present the table and stop. Do not start a playtest, a map update, or another edit from this skill.

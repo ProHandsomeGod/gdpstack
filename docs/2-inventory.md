@@ -21,7 +21,7 @@ flowchart TD
     P --> G
     E --> G
     F --> G
-    G --> H["/gdp3-update-inventory, confirm it lists every reusable object"]
+    G --> H["patch affected inventory entries"]
     H --> I{"/gdp5-eval-inventory"}
     I -->|should be reusable, generated from code, or not flexible enough| J["fail, or /gdp4-revamp-inventory"]
     I -->|ok| K[continue]

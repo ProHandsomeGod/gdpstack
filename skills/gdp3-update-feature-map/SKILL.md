@@ -5,7 +5,7 @@ description: Scan the game project and refresh the feature map in verify-<game> 
 
 # update feature map
 
-Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the existing feature map inside `verify-<game>`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. This skill is the refresh and migration path, including split and merge of the index tree. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`.
+Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the existing feature map inside `verify-<game>`. Do not invent a second feature-map file, and do not move it to `.cursor/gdpstack/feature-map/`. This skill is the refresh and migration path, including split and merge of the index tree. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`. Mid-task and after-edit writes use the incremental patch in that file, not this skill, unless this map is missing, known-incomplete, or still on an old layout.
 
 The feature map lives under `.cursor/skills/verify-<game>/`. It must include every feature in the project, not a sample, and each feature must have an observable end state from the player's point of view.
 

@@ -2,9 +2,9 @@
 
 `/gdp2-what-happened` runs after a stage that edited the game or its maps. it does not edit. it only presents a table and stops.
 
-call it at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after a removal), and `/gdp6-eval-edit-ultimate` after each edit section that changed something.
+call it at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-eval-edit-ultimate` after each edit section that changed something.
 
-on the main thread, call it after edits and before `/gdp5-playtest-eval-full`. you can also run it anytime after an edit.
+on the main thread, call it after edits and before the playtest set (feature, system, feel-fun, and perf). you can also run it anytime after an edit.
 
 ```mermaid
 flowchart TD
@@ -17,6 +17,6 @@ the table has three columns:
 
 - what changed: paths of the files or objects that were edited, added, or removed
 - purpose: why that change was made
-- blast radius: scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. same idea as `/gdp5-playtest-eval-full`. a shared primitive expands to the full map. this table can feed the later playtest radius.
+- blast radius: scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. same idea as the main-thread playtest set and `/gdp5-playtest-feature`. a shared primitive expands to the full map. this table can feed the later playtest radius.
 
 if nothing was edited in the current stage, say so and stop. do not invent rows.

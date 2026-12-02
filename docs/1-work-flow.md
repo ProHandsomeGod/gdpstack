@@ -2,9 +2,11 @@
 
 start with `/poteto-mode` + what you want.
 
-this is the default per-task flow. after edits, call `/gdp2-what-happened`, then update the maps, then the project rule only runs `/gdp5-playtest-eval-full` on the blast radius. it does not also auto-run the individual gdp5 skills as sibling steps. those skills stay callable on their own. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
+this is the default per-task flow. after edits, call `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout), then the project rule runs `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and `/gdp5-playtest-perf` together on the blast radius.
 
-`/gdp5-playtest-eval-full` does [eval inventory, system loop] → [playtest feature, system, feel fun, and perf at the same time loop] (and every future gdp5 eval and playtest will be included). see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
+it does not auto-run `/gdp5-playtest-eval-full`, `/gdp5-eval-inventory`, or `/gdp5-eval-system`. those skills stay callable on their own. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
+
+the main-thread playtests run all criteria at once from one shared play; see [verify playtest](3-verify-playtest.md). `/gdp5-playtest-eval-full` is a callable full eval (inventory and systems eval, then that same playtest group). see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
 
 ```mermaid
 flowchart TD
@@ -17,10 +19,10 @@ flowchart TD
         D --> D3[etc.]
         D1 & D2 & D3 --> F["do the tasks"]
         F --> WH["/gdp2-what-happened"]
-        WH --> UM["/gdp3-update-inventory, /gdp3-update-system-map"]
-        UM --> S3{"/gdp5-playtest-eval-full: blast radius"}
+        WH --> UM["patch affected map entries"]
+        UM --> S3{"playtests: feature, system, feel-fun, perf"}
         subgraph verify-game["verify-game: playtests"]
-            S3 -->|failed, <3 rounds| S3FIX[fix named issues]
+            S3 -->|failed| S3FIX[fix named issues]
             S3FIX --> S3
         end
     end
@@ -28,7 +30,9 @@ flowchart TD
     S3 -->|done| REV
 ```
 
-go on to the next step only if inventory eval, system eval, and feature eval and playtest all passed, or cannot playtest in a playtest stage. a cap without those passes is not a pass; the main thread still returns so work does not hang. details in [full test](3-full-test.md).
+go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of this playtest set also needs feel, fun, and perf. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+
+there is no default cap. the main thread still returns so work does not hang. details in [verify playtest](3-verify-playtest.md).
 
 - during the work:
     - if something can be placed or tuned in the engine's scene, not generate from code.
@@ -40,7 +44,7 @@ go on to the next step only if inventory eval, system eval, and feature eval and
     - it does not use text when a visual, audio, or alternative can say the same thing.
 
 - during the eval:
-    - the main thread only evals and playtests the blast radius.
+    - the main thread only playtests the blast radius (feature, system, feel-fun, and perf). it does not auto-run inventory or systems eval.
     - the main agent and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun have no fixed rubric.

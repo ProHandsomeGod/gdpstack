@@ -1,11 +1,11 @@
 ---
 name: gdp5-playtest-system
-description: Playtest all playable, visible, hearable, and otherwise observable systems in the game project. Use for /gdp5-playtest-system, a systems playtest, or when /gdp5-playtest-eval-full or /gdp6-eval-edit-ultimate calls this skill.
+description: Playtest all playable, visible, hearable, and otherwise observable systems in the game project. Use for /gdp5-playtest-system, a systems playtest, or when the main-thread playtest set, /gdp5-playtest-eval-full, or /gdp6-eval-edit-ultimate calls this skill.
 ---
 
 # playtest system
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests all playable, visible, hearable, and otherwise observable systems. The project rule does not auto-run this as a sibling step after every task; `/gdp5-playtest-eval-full` calls it. `/gdp6-eval-edit-ultimate` also calls it in the playtest-edit stage. A user can also run it alone. This skill playtests whether systems work in play. Systems architecture consistency is `/gdp5-eval-system`.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests all playable, visible, hearable, and otherwise observable systems. The project rule runs this as part of the main-thread playtest set (all `/gdp5-playtest-*` except `/gdp5-playtest-eval-full`), together, on the blast radius. `/gdp5-playtest-eval-full` and `/gdp6-eval-edit-ultimate` also call it. A user can also run it alone. This skill playtests whether systems work in play. Systems architecture consistency is `/gdp5-eval-system`.
 
 Use `verify-<game>` as the bind and launch path, the same way the other playtest skills do.
 
@@ -13,9 +13,12 @@ The systems playtest is a playtest pass or fail, not a compile or unit-test gree
 
 ## callers
 
-- **When run alone.** Playtest all playable, visible, hearable, and otherwise observable systems on the full systems map, not a blast radius. Loop until the systems playtest passes. Cap this loop at three rounds. Do not start a fourth round. If it has not passed by then, name the leftovers. That is unfixable for this run, not a systems playtest pass, and not a soft pass. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp5-playtest-feel-fun` or `/gdp5-playtest-eval-full` from this skill.
-- **`/gdp5-playtest-eval-full`.** Run one two-stage round on the scope that caller named (systems in the blast radius on the main thread; full map on a direct call or when ultimate uses this skill as part of the full test). Playtest every playable, visible, hearable, and otherwise observable system in that scope. Do not apply this skill's three-round cap, and do not start the other playtest skills. Return the verdict so that caller can collect issues from the simultaneous playtest round and re-run the playtest group together. If cannot playtest, return that exit to that caller.
-- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** This is a full-map systems playtest, not a blast radius, on every playable surface that caller already named. Playtest all playable, visible, hearable, and otherwise observable systems. Loop until the systems playtest passes. Do not apply the three-round cap, and do not return to the pstack playbook. There is no default cap. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so the next skill can start; that is not a systems playtest pass, and not a release pass.
+Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay.
+
+- **When run alone.** Playtest all playable, visible, hearable, and otherwise observable systems on the full systems map, not a blast radius. This skill owns the loop: loop until the systems playtest passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp5-playtest-feel-fun` or `/gdp5-playtest-eval-full` from this skill.
+- **Main thread (the project `.mdc`, after a `/poteto-mode` task).** Part of the shared playtest set (feature, system, feel-fun, and perf), on systems in the blast radius (same expansion rules as `/gdp5-playtest-feature`). Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the project rule can collect issues and re-run the set together. The project rule owns the loop and go-on.
+- **`/gdp5-playtest-eval-full`.** Run one round on the scope that caller named (full map on a direct call or when ultimate uses this skill as part of the full test). Playtest every playable, visible, hearable, and otherwise observable system in that scope. Shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If cannot playtest, return that exit to that caller.
+- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** This is a full-map systems playtest, not a blast radius, on every playable surface that caller already named. Playtest all playable, visible, hearable, and otherwise observable systems. Loop until the systems playtest passes. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so the next skill can start; that is not a systems playtest pass, and not a release pass.
 
 ## scope
 
@@ -29,11 +32,11 @@ If this playtest also touches feel or fun, those judgments still need a real-tim
 
 ## each round: two stages
 
-The main agent runs the systems playtest: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Skipping an observable system is still not a pass.
+The main agent runs the systems playtest: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`, unless this is a shared set and `playtester` was already spawned for the set. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Skipping an observable system is still not a pass.
 
 If the systems playtest fails and this skill owns the loop (run alone), fix the named issues. That fix starts the next round. Playtest again, and both stages run again, with a new `playtester`.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The systems playtest is not a pass. Do not loop it as a systems fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If `/gdp5-playtest-eval-full` or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The systems playtest is not a pass. Do not loop it as a systems fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller. Do not claim an unattended playtest pass when there is no proved drive path.
 
 ## bullet-time
 

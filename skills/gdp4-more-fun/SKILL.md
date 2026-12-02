@@ -9,7 +9,7 @@ Run this in the game project, not in the gdpstack plugin folder. This skill reva
 
 The brief is: "This game isn't fun enough yet. Make it a LOT more fun."
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp5-playtest-eval-full` when the post-task or full test should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp5-playtest-eval-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 ## before you edit
 
@@ -23,6 +23,6 @@ A new system must be added to the systems map before it is written. A new reusab
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then, if the change adds or changes features, systems, or reusable objects, update the related maps, or call `/gdp3-update-feature-map`, `/gdp3-update-inventory`, and `/gdp3-update-system-map` so they still list every item.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout.
 
 Say what you changed in the game. Point to `/gdp5-playtest-feel-fun` for the feel and fun playtest.

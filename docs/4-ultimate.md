@@ -37,7 +37,7 @@ flowchart TD
 
 since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
 
-that last stage is `/gdp5-playtest-eval-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills' default 3-round caps are off on ultimate.
+that last stage is `/gdp5-playtest-eval-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
 
 the release check passes only if every section passed: inventory eval, systems eval, and all playtest sections.
 

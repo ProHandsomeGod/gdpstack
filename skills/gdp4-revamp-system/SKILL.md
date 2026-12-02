@@ -7,13 +7,13 @@ description: Revamp the current game so systems are distinct, written once, and 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game so systems are distinct, written once, and used by everyone related. It is not only an edit of the systems-map markdown.
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, the systems-map gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. Or point to `/gdp5-playtest-eval-full` when the post-task or full test should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, the systems-map gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. Or point to `/gdp5-playtest-eval-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 ## before you edit
 
 Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes in `docs/for-agent/map-storage.md`. If you need a specific system, start at the root index and open only the needed path (the leaf in `leaves/`). If it is missing or incomplete, call `/gdp3-update-system-map` first so you are working from a complete index. Call `/gdp2-view-inventory` if object composition is involved.
 
-A new system must be added to the systems map before it is written. If the map is split, add it to the right leaf in `leaves/` and to the index; `/gdp3-update-system-map` will split or merge as needed.
+A new system must be added to the systems map before it is written. That is the incremental patch in `docs/for-agent/map-storage.md`: patch only those entries and their index path, including a local 30/15 split or merge of that leaf.
 
 ## goals
 
@@ -38,6 +38,6 @@ Refactor the game toward these systems goals:
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then call `/gdp3-update-system-map` so the systems map still lists every system, including every new one. If the edit also created or extracted reusable objects, call `/gdp3-update-inventory` so the inventory still lists every reusable object.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then patch affected systems-map entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-system-map` only when the systems map is missing, known-incomplete, or still on an old layout. If the edit also created or extracted reusable objects, patch those inventory entries the same way; call a full `/gdp3-update-inventory` only when that map is missing, known-incomplete, or still on an old layout.
 
 Show the updated systems map in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp5-playtest-eval-full`.
