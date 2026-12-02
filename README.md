@@ -53,7 +53,7 @@ flowchart TD
 
 above is simplified flow. for more details, files in /docs:
 - [default work flow](docs/1-work-flow.md).
-- [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
+- [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes, in Unity: prefabs, etc.).
 - [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
 - [[1, 2] feature map](docs/2-feature-map.md): under `verify-<game>`.
 - [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
