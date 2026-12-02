@@ -53,6 +53,7 @@ flowchart TD
 
 above is simplified flow. for more details, files in /docs:
 - [default work flow](docs/1-work-flow.md).
+- [[1, 2, 3] edit checkpoint](docs/1-edit-checkpoint.md): before an edit, a local git snapshot; roll back if the game breaks. this does not need GitHub.
 - [[1, 2] inventory](docs/2-inventory.md): lists every reusable object (in Godot: node scenes).
 - [[1, 2] systems map flow](docs/2-systems-map.md): lists every system in the project.
 - [[1, 2] feature map](docs/2-feature-map.md): under `verify-<game>`.

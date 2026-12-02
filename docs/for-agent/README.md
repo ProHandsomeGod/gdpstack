@@ -4,3 +4,4 @@ shared procedure for agents (skills, playtester, setup templates, adapters), not
 
 - [map storage](map-storage.md)
 - [verify playtest](verify-playtest.md)
+- [edit checkpoint](edit-checkpoint.md)

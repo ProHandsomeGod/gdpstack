@@ -17,6 +17,8 @@ In Godot, reusable objects are nodes and scenes. On other engines, use the equiv
 
 ## revamp the game
 
+Before this mutating attempt, take one snapshot. If the attempt breaks playability, roll back and retry per `docs/for-agent/edit-checkpoint.md`. Do not roll back a composition fail while the game still launches and is playable.
+
 Improve composition in the project:
 
 - If something can be placed or tuned in the engine's place-and-tune document (in Godot, a scene), put it there. Do not generate that structure from code.
@@ -28,6 +30,6 @@ Do not require a specific ECS framework. Leave behavior systems alone unless a c
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then patch affected inventory entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-inventory` only when the inventory is missing, known-incomplete, or still on an old layout. If the edit also added or moved a system, add a new system to the systems map before it is written, and patch that systems entry the same way; call a full `/gdp3-update-system-map` only when that map is missing, known-incomplete, or still on an old layout.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then patch affected inventory entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-inventory` only when the inventory is missing, known-incomplete, or still on an old layout. If the edit also added or moved a system, add a new system to the systems map before it is written, and patch that systems entry the same way; call a full `/gdp3-update-system-map` only when that map is missing, known-incomplete, or still on an old layout.
 
 Show the updated inventory in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-inventory`, or `/gdp5-playtest-eval-full`.

@@ -85,3 +85,5 @@ the owner of the loop (the skill when run alone, the project rule for the main-t
 cannot playtest is an exit gate in a playtest stage only. no playable surface can be launched or observed, so you cannot judge. the check is not a pass. do not loop it as a feature, systems, feel, or perf fail.
 
 a missing drive path is not cannot playtest. unattended loops stay off, and the playtest can still run with a human or on a playable surface the agent can observe. if a playtest is possible, do it. a skip, missing notes, missing video, missing timing log, missing drive path, incomplete map, or consistency fail is not cannot playtest. a skip or missing notes is not an exit.
+
+if this attempt broke a game that used to play at the checkpoint, restore first from [edit checkpoint](edit-checkpoint.md). cannot playtest is not the exit after a successful restore. a mutating fix in an eval or edit loop that changes the game, including a main-thread or ultimate fix of named issues, takes one snapshot at the start of that attempt, per that doc. if the game was never playable, cannot playtest is still the exit; do not invent a rollback.

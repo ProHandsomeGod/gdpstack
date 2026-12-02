@@ -27,6 +27,8 @@ If this skill was run with no named fail (the user asked to improve a system or 
 
 ## revamp the game
 
+Before this mutating attempt, take one snapshot. If the attempt breaks playability, roll back and retry per `docs/for-agent/edit-checkpoint.md`. Do not roll back a feel or fun fail while the game still runs.
+
 Make the game a lot more fun. Change real play, not only presentation chrome. Keep the presentation rule: do not use on-screen text when a visual, audio, or spatial alternative can say the same thing. Do not ship debug bullet-time in the player release. If you use a documented time-scale path during work, restore normal time before you finish, and do not leave the game slowed down.
 
 A new system must be added to the systems map before it is written. A new reusable object must be added to the inventory when you make it. Object scripts only wire systems. Do not require a specific ECS framework.
@@ -55,6 +57,6 @@ A skilled almost-win with readable feedback and a fair retry is ordinary dramati
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout.
 
 Say what you changed in the game. Point to `/gdp5-playtest-feel-fun` for the feel and fun playtest.

@@ -42,6 +42,7 @@ there is no default cap. the main thread still returns so work does not hang. de
     - the systems map list every system. add a new system there before writing it.
     - the inventory lists every reusable object. add a new one there when you make it.
     - it does not use text when a visual, audio, or alternative can say the same thing.
+    - before a mutating edit, the agent checkpoints and may roll back if the game breaks. see [edit checkpoint](1-edit-checkpoint.md).
 
 - during the eval:
     - the main thread only playtests the blast radius (feature, system, feel-fun, and perf). it does not auto-run inventory or systems eval.

@@ -29,6 +29,8 @@ Refactor the game toward these systems goals:
 
 ## revamp the game
 
+Before this mutating attempt, take one snapshot. If the attempt breaks playability, roll back and retry per `docs/for-agent/edit-checkpoint.md`. Do not roll back a systems fail while the game still launches and is playable.
+
 - A distinct feature is a system from the first write, even if it has only one user so far. Put it in its own system, not in a script tied to one object.
 - Prefer a shared script, component, or resource that every user instances or references. Per-user differences are data on that system (a resource or exported properties), not a copied script.
 - Object scripts only wire systems. Do not require a specific ECS framework.
@@ -38,6 +40,6 @@ Refactor the game toward these systems goals:
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). Then patch affected systems-map entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-system-map` only when the systems map is missing, known-incomplete, or still on an old layout. If the edit also created or extracted reusable objects, patch those inventory entries the same way; call a full `/gdp3-update-inventory` only when that map is missing, known-incomplete, or still on an old layout.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then patch affected systems-map entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-system-map` only when the systems map is missing, known-incomplete, or still on an old layout. If the edit also created or extracted reusable objects, patch those inventory entries the same way; call a full `/gdp3-update-inventory` only when that map is missing, known-incomplete, or still on an old layout.
 
 Show the updated systems map in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp5-playtest-eval-full`.
