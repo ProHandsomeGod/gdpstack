@@ -52,7 +52,7 @@ ephemeral git lifetime is the mutating skill's run, including its retry loop. cl
 
 ## rollback
 
-roll back only if that attempt broke playability: the game will not boot, crashes, or becomes cannot playtest, and it used to play at the checkpoint. do not roll back on a feel, fun, or perf fail while the game still runs, and do not roll back a feature or system fail if the game still launches and is playable.
+roll back only if that attempt broke playability: the game will not boot, crashes, or becomes cannot playtest, and it used to play at the checkpoint. do not roll back on a feel, fun, logic, or perf fail while the game still runs, and do not roll back a feature or system fail if the game still launches and is playable.
 
 split: "we broke a game that used to play" versus "it was never playable." only the first rolls back. if it was never playable at the checkpoint, cannot playtest is still the exit; do not invent a rollback.
 

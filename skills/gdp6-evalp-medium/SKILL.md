@@ -1,6 +1,6 @@
 ---
 name: gdp6-evalp-medium
-description: Run all playtests at the same time in a game project; feature, system, and perf, plus feel-fun only when that setting is true. Use for /gdp6-evalp-medium, or when the main thread at medium effort runs this set. No inventory or systems eval.
+description: Run all playtests at the same time in a game project; feature, system, perf, and logic, plus feel-fun only when that setting is true. Use for /gdp6-evalp-medium, or when the main thread at medium effort runs this set. No inventory or systems eval.
 ---
 
 # evalp medium
@@ -20,7 +20,7 @@ Tell each called skill which scope to use.
 
 ## the set
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-perf` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true: the same round, not sequential "feature must pass before system starts." Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true: the same round, not sequential "feature must pass before system starts." The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
 Collect named issues from the set, fix them, then re-run the set together. After a feel-fun fail, and only if feel-fun is in the set, run `/gdp4-more-fun` and then re-run the set. The set passes only when every skill in the set passes.
 
@@ -39,7 +39,7 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 - `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or
 - cannot playtest happened in a playtest stage.
 
-A full pass of this set also needs perf, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If cannot playtest happens in a playtest stage, go on as cannot playtest, not as a pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
+A full pass of this set also needs perf, logic, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If cannot playtest happens in a playtest stage, go on as cannot playtest, not as a pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 A failed or unfixable section is not a pass. If a loop left the game broken, fix that first so it launches and is playable.
 

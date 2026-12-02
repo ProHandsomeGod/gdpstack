@@ -51,7 +51,7 @@ Official gdpstack adapter for Godot.
 - Supported: yes, only with a real display and renderer
 - Launch: a non-headless editor or a debug build
 - Valid evidence: a viewport PNG from `Viewport.get_texture` after `await RenderingServer.frame_post_draw`. Compare tolerantly. Physics and rendering are not deterministic, so a zero pixel diff is not required.
-- Not valid: headless screenshots, or headless `--write-movie`. Feature, system, and feel-fun playtest video uses Godot Movie Maker or an equivalent real-renderer capture. Headless is not proof. Do not invent a recorder API. `/gdp5-playtest-perf` needs this surface (a real renderer, real time). It uses an in-engine timing log from counters or frame-time measurement the engine already provides, not video, and not `--write-movie` as perf evidence. Do not invent a logger API.
+- Not valid: headless screenshots, or headless `--write-movie`. Feature, system, feel-fun, and logic playtest video uses Godot Movie Maker or an equivalent real-renderer capture. Headless is not proof. Do not invent a recorder API. `/gdp5-playtest-perf` needs this surface (a real renderer, real time). It uses an in-engine timing log from counters or frame-time measurement the engine already provides, not video, and not `--write-movie` as perf evidence. Do not invent a logger API.
 
 ### player_eval
 

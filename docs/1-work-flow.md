@@ -36,7 +36,7 @@ flowchart TD
     ULT --> REV
 ```
 
-when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs perf, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs perf, logic, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
 
 there is no default cap. the main thread still returns so work does not hang. details in [verify playtest](3-verify-playtest.md). effort and the feel-fun flag are in [settings](1-settings.md).
 
@@ -51,7 +51,7 @@ there is no default cap. the main thread still returns so work does not hang. de
     - before a mutating edit, the agent checkpoints and may roll back if the game breaks. see [edit checkpoint](1-edit-checkpoint.md).
 
 - during the eval:
-    - at medium, the main thread only playtests the blast radius (feature, system, and perf; plus feel-fun if that setting is on). it does not auto-run inventory or systems eval.
+    - at medium, the main thread only playtests the blast radius (feature, system, perf, and logic; plus feel-fun if that setting is on). it does not auto-run inventory or systems eval.
     - the main agent and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun: see [feel and fun](3-feel-fun.md).

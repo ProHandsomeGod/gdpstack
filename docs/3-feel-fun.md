@@ -31,7 +31,7 @@ the same skills work for any game type. a visual novel, a fighting game, a cozy 
 
 ## eval
 
-`/gdp5-playtest-feel-fun` locks the scope and the game type, plays that scope thoroughly, and walks a lens catalog as observations, not as a score. in a shared playtest set, it starts from the shared play; if the lenses are not yet judgeable, it may play more in the scope before a verdict. feature, system, and perf can still eval from the shared evidence.
+`/gdp5-playtest-feel-fun` locks the scope and the game type, plays that scope thoroughly, and walks a lens catalog as observations, not as a score. in a shared playtest set, it starts from the shared play; if the lenses are not yet judgeable, it may play more in the scope before a verdict. feature, system, perf, and logic can still eval from the shared evidence.
 
 the gate is binary. feel: control is responsive and readable; the player can tell what happened and attribute it to their action; interface friction counts only when it blocked play or confidence. fun: the repeated real-play loop is itself satisfying; the session was engaged rather than bored or overwhelmed; play felt authored rather than the game playing the player; characters or player-made work are judged only when they exist.
 

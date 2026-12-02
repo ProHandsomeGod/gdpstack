@@ -1,11 +1,11 @@
 ---
 name: gdp5-playtest-perf
-description: Playtest frame time, hitches, and load spikes on a real renderer. Use for /gdp5-playtest-perf, a performance-only check, or when the main-thread playtest set, /gdp6-evalp-medium, or /gdp6-evalp-full calls this skill.
+description: Playtest frame time, hitches, and load spikes on a real renderer. Use for /gdp5-playtest-perf, a performance-only check, or when the main-thread playtest set, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill.
 ---
 
 # playtest perf
 
-Run this in the game project, not in the gdpstack plugin folder. This skill measures frame time, hitches, and load spikes. The project rule includes this in the shared playtest set when main-thread effort is medium, on the blast radius. `/gdp6-evalp-medium` and `/gdp6-evalp-full` call it in the same playtest round as `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-feel-fun` when that skill is in the set. `/gdp6-evalp-ultimate` includes it only through that final full test, not as its own section. Follow `docs/for-agent/settings.md`. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill measures frame time, hitches, and load spikes. The project rule includes this in the shared playtest set when main-thread effort is medium, on the blast radius. `/gdp6-evalp-medium` and `/gdp6-evalp-full` call it in the same playtest round as `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-logic`, and `/gdp5-playtest-feel-fun` when that skill is in the set. `/gdp6-evalp-ultimate` also calls it as its own playtest-edit section immediately before the final `/gdp6-evalp-full`, and again through that full test. Follow `docs/for-agent/settings.md`. A user can also run it alone.
 
 It needs a real renderer and real time. Headless is not proof. Bullet-time is not a valid measurement. You may not skip this, and you may not pass with no evidence. A compile, an editor play click, a unit-test green, and a logic or assertion pass are not a pass. Inconclusive is not a pass.
 
@@ -16,8 +16,9 @@ Do not invent a hard fps cap. Fail on unplayable hitches or sustained drops, or 
 Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay.
 
 - **When run alone.** Measure on the full map, not a blast radius. This skill owns the loop: loop until the perf gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp6-evalp-full` from this skill.
-- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set (feature, system, and perf; plus feel-fun only if that setting is true). Scope is the blast radius when the project rule called this set after a task; full map on a direct `/gdp6-evalp-medium` call. Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the caller can collect issues and re-run the set together. That caller owns the loop and go-on.
+- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set (feature, system, perf, and logic; plus feel-fun only if that setting is true). Scope is the blast radius when the project rule called this set after a task; full map on a direct `/gdp6-evalp-medium` call. Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the caller can collect issues and re-run the set together. That caller owns the loop and go-on.
 - **`/gdp6-evalp-full`.** Run one round on the scope that caller named (full map on a direct call, when the main thread at full effort calls it, or when ultimate uses this skill as part of the full test). Shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If cannot playtest, return that exit to that caller.
+- **`/gdp6-evalp-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until the perf gate passes. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-evalp-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp6-evalp-full` can start; that is not a perf pass, and not a release pass.
 
 ## scope
 
@@ -31,7 +32,7 @@ The main agent measures: play and write notes first, and capture an in-engine ti
 
 If the perf gate fails and this skill owns the loop (run alone), fix the named issues. That fix starts the next round. Measure again, and both stages run again, with a new `playtester`. When the caller is the project rule, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, do not loop here; return the verdict so that caller can fix and re-run the playtest group together.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. For this skill, no playable surface with a real renderer can be launched or observed, so you cannot judge. The perf gate is not a pass. Do not loop it as a perf fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp6-evalp-medium`, or `/gdp6-evalp-full` called this skill, return that exit to that caller.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. For this skill, no playable surface with a real renderer can be launched or observed, so you cannot judge. The perf gate is not a pass. Do not loop it as a perf fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate` called this skill, return that exit to that caller.
 
 ## bullet-time
 

@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-ultimate`, you may declare loop cap when calling.
 
-the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, and the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
+the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
 ```mermaid
 flowchart TD
@@ -23,13 +23,21 @@ flowchart TD
         PS -->|"passed || unfixable || declared cap"| S1{"/gdp5-playtest-feel-fun, if on"}
         S1 -->|failed| FUN["/gdp4-more-fun, and named feel/fun fixes"]
         FUN --> S1
-        S1 -->|"passed || unfixable || declared cap, or skipped"| S3{"/gdp6-evalp-full: full test, full map"}
+        S1 -->|"passed || unfixable || declared cap, or skipped"| LOGIC{"/gdp5-evalp-logic: full map"}
+        LOGIC -->|failed| LFIX[fix named issues]
+        LFIX --> LOGIC
+        LOGIC -->|"passed || unfixable || declared cap"| PERF{"/gdp5-playtest-perf: full map"}
+        PERF -->|failed| PFIX[fix named issues]
+        PFIX --> PERF
+        PERF -->|"passed || unfixable || declared cap"| S3{"/gdp6-evalp-full: full test, full map"}
         S3 -->|failed| S3FIX[fix named issues]
         S3FIX --> S3
     end
     FG1 -->|cannot playtest| NR["failed"]
     PS -->|cannot playtest| NR
     S1 -->|cannot playtest| NR
+    LOGIC -->|cannot playtest| NR
+    PERF -->|cannot playtest| NR
     S3 -->|cannot playtest| NR
     S3 -->|"this or an earlier section unfixable or hit a declared cap"| NR
     S3 -->|all sections passed| OK["passed"]
@@ -37,7 +45,7 @@ flowchart TD
 
 since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
 
-that last stage is `/gdp6-evalp-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest this run includes, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
+logic is its own playtest-and-edit section immediately before perf, not gated by feel-fun. perf is its own playtest-and-edit section immediately before that last stage, not gated by feel-fun. that last stage is `/gdp6-evalp-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest this run includes, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
 
 the release check passes only if every section this run included passed: inventory eval, systems eval, and all playtest sections.
 

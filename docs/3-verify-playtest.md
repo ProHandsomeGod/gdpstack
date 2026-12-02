@@ -16,10 +16,10 @@ flowchart TD
   F -->|not ready| X[fail closed]
   F -->|ready| G{agent know how to play the game?}
   G -->|no| I[figure out how to play]
-  I -->|figured out| H{feature, system, feel-fun, or perf?}
+  I -->|figured out| H{feature, system, feel-fun, logic, or perf?}
   I -->|can't| X
   G -->|yes| H
-  H -->|feature, system, or feel-fun| V[play: notes and video]
+  H -->|feature, system, feel-fun, or logic| V[play: notes and video]
   H -->|perf| L[play: notes and timing log]
   V --> J[eval from the notes and the artifact]
   L --> J
@@ -29,7 +29,7 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 ## playtester
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`.
 
 when they run as one shared set (the main thread at medium, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). this agent is not a user-facing command.
 
@@ -39,7 +39,7 @@ pass the test plan, launch and controls from `verify-<game>`. when you can pick 
 
 this flow is for both the author play pass and the `playtester` pass, independently. playtester plays, writes its own notes, captures the required artifact, then evals from those.
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-feel-fun` need both testing notes and video. `/gdp5-playtest-perf` needs no video: evidence is testing notes plus an in-engine timing log.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video. `/gdp5-playtest-perf` needs no video: evidence is testing notes plus an in-engine timing log.
 
 1. play first, and write notes as observations. record video only for the playtests that need it.
     - always play with a driver script the engine already supports. also play with real-time character control if an MCP or the game engine actually allows it.

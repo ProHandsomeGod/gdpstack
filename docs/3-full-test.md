@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-full` playtests and evals everything: every current gdp5 eval and playtest, and every future gdp5 eval and playtest will be included here when added. feel-fun playtest and `/gdp4-more-fun` are in this skill only when that setting is on; see [settings](1-settings.md).
 
-the flow: [eval inventory, system loop] -> [playtest feature, system, perf, and feel fun if on, at the same time loop].
+the flow: [eval inventory, system loop] -> [playtest feature, system, perf, logic, and feel fun if on, at the same time loop].
 
 ```mermaid
 flowchart TD
@@ -19,9 +19,10 @@ flowchart TD
         P --> PF["/gdp5-playtest-feature"]
         P --> PS["/gdp5-playtest-system"]
         P --> FUN["/gdp5-playtest-feel-fun, if on"]
-        P --> PERF["/gdp5-playtest-perf"]
+        P --> PERF["/gdp5-playtest-performence"]
+        P --> LOGIC["/gdp5-evalp-logic"]
     end
-    PF & PS & FUN & PERF --> R{all in the set passed?}
+    PF & PS & FUN & PERF & LOGIC --> R{all in the set passed?}
     R -->|no| FIX["fix named issues, including /gdp4-more-fun if feel or fun failed"]
     FIX --> P
     R -->|cannot playtest| CPT["go on as cannot playtest, not a pass"]
@@ -38,7 +39,7 @@ rounds and go on:
 - there is no default cap. honor a cap only if the user declared one, or if ultimate owns a declared cap.
 - cannot playtest is not a thing in the eval stage. an incomplete map is a named fail, then `/gdp3-update-*`, not cannot playtest.
 - go on only if `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or cannot playtest happened in a playtest stage.
-- perf, and feel and fun when feel-fun is in the set, are part of the simultaneous playtest loop, and a full skill pass needs them too. if they have not passed, but inventory, system, and feature eval and playtest have, go on as not a full pass only on unfixable or a declared cap.
+- perf, logic, and feel and fun when feel-fun is in the set, are part of the simultaneous playtest loop, and a full skill pass needs them too. if they have not passed, but inventory, system, and feature eval and playtest have, go on as not a full pass only on unfixable or a declared cap.
 
 those skills stay callable on their own. `/gdp6-evalp-medium` is the playtest group without inventory or systems eval.
 

@@ -16,10 +16,10 @@ flowchart TD
   F -->|not ready| X[fail closed]
   F -->|ready| G{agent know how to play the game?}
   G -->|no| I[figure out how to play]
-  I -->|figured out| H{feature, system, feel-fun, or perf?}
+  I -->|figured out| H{feature, system, feel-fun, logic, or perf?}
   I -->|can't| X
   G -->|yes| H
-  H -->|feature, system, or feel-fun| V[play: notes and video]
+  H -->|feature, system, feel-fun, or logic| V[play: notes and video]
   H -->|perf| L[play: notes and timing log]
   V --> J[eval from the notes and the artifact]
   L --> J
@@ -29,13 +29,13 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 ## playtester
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), and the main-thread playtest set when that hook runs, use `playtester` after the author play. spawn `Task` with `subagent_type: "playtester"`. this agent is not a user-facing command.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), and the main-thread playtest set when that hook runs, use `playtester` after the author play. spawn `Task` with `subagent_type: "playtester"`. this agent is not a user-facing command.
 
 pass the test plan, launch and controls from `verify-<game>`, and the blast radius or full map. do not pass the author's verdict. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
 when feel-fun is in scope, also pass the scope, the game-type N/A list, and the oracle and lens catalog from `/gdp5-playtest-feel-fun` in the brief.
 
-when a playtest skill is run alone, it does its own play plus one `playtester` for that one criterion. when the shared playtest set runs (the main thread at medium, `/gdp6-evalp-medium`, and the simultaneous playtest group inside `/gdp6-evalp-full` or ultimate's full test), spawn one `playtester` for the whole set, not one per criterion. the set is `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-perf`, plus `/gdp5-playtest-feel-fun` only when the feel-fun setting is true; follow [settings](settings.md). if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester`. the main-thread hook follows [settings](settings.md): light has no post-task playtest; medium uses this set on the blast radius; full and ultimate call those skills.
+when a playtest skill is run alone, it does its own play plus one `playtester` for that one criterion. when the shared playtest set runs (the main thread at medium, `/gdp6-evalp-medium`, and the simultaneous playtest group inside `/gdp6-evalp-full` or ultimate's full test), spawn one `playtester` for the whole set, not one per criterion. the set is `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic`, plus `/gdp5-playtest-feel-fun` only when the feel-fun setting is true; follow [settings](settings.md). `/gdp5-evalp-logic` still runs its code-logic eval on the scope, then evals the logic playtest from the shared play. if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester`. the main-thread hook follows [settings](settings.md): light has no post-task playtest; medium uses this set on the blast radius; full and ultimate call those skills.
 
 both the author verdict and the `playtester` verdict must pass. only both verdicts together are a pass, per criterion. if the author already cannot playtest, do not spawn `playtester`. return that exit. if the author returns a named fail, still spawn `playtester`. fixes stay in the calling skill; playtester never patches and retries on its own. playtester must not pass because the author passed.
 
@@ -43,12 +43,12 @@ both the author verdict and the `playtester` verdict must pass. only both verdic
 
 this flow is for both the author play pass and the `playtester` pass, independently, including when a skill is run alone. play first, and write notes as observations, not a verdict. capture the required artifact. then evaluate from the notes and that artifact together. do not treat the live play as the thing you evaluate once the artifact exists. playtester writes its own notes, captures its own artifact, then evals from those.
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-playtest-feel-fun` need both testing notes and video. `/gdp5-playtest-perf` needs no video: testing notes plus an in-engine timing log, captured on the same run. do not invent a logger API. the log is the instrument for frame time, hitch length, and load spikes. the notes say what was going on when a hitch or spike showed up. perf needs a real renderer and real time, not bullet-time. headless is not proof. do not invent an fps cap. fail on unplayable hitches or sustained drops, or against a declared project budget.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video. `/gdp5-playtest-perf` needs no video: testing notes plus an in-engine timing log, captured on the same run. do not invent a logger API. the log is the instrument for frame time, hitch length, and load spikes. the notes say what was going on when a hitch or spike showed up. perf needs a real renderer and real time, not bullet-time. headless is not proof. do not invent an fps cap. fail on unplayable hitches or sustained drops, or against a declared project budget.
 
 1. play first, and write notes as observations, not a verdict. record video only for the playtests that need it.
     - always play with a driver script the engine already supports. also play with real-time character control if an MCP or the game engine actually allows it. if real-time control is unavailable, driver-only is enough; say that real-time control was unavailable.
 
-2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed. if both a driver run and a real-time-control run exist, both must pass. a fail on either is a fail. for feature, system, and feel-fun, that means both videos with their notes. for perf, that means both notes-plus-log runs.
+2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed. if both a driver run and a real-time-control run exist, both must pass. a fail on either is a fail. for feature, system, feel-fun, and logic, that means both videos with their notes. for perf, that means both notes-plus-log runs.
 
 3. then the existing playtest -> eval loop if needed. playtester never patches.
 
@@ -65,12 +65,12 @@ do not fill gaps in a video, log, or notes with assumptions. if the checkable en
 when the shared playtest set runs (the main thread at medium, `/gdp6-evalp-medium`, and the simultaneous playtest group inside `/gdp6-evalp-full` or ultimate's full test):
 
 1. play once (driver always; also real-time control if an MCP or the engine actually allows it; if unavailable, driver-only and say so).
-2. from that same play, capture the required artifacts: video for feature, system, and feel-fun; an in-engine timing log for perf (no video for perf). notes are observations, not a verdict.
+2. from that same play, capture the required artifacts: video for feature, system, feel-fun, and logic; an in-engine timing log for perf (no video for perf). notes are observations, not a verdict.
 3. then each criterion is evaluated from those shared notes and the required artifact. do not treat the live play as the thing you evaluate once the artifact exists.
 4. the one `playtester` for the set also plays once (driver + real-time if available) and returns a verdict per criterion. if both a driver run and a real-time-control run exist, both must pass for that criterion (both videos+notes, or both notes+log for perf).
 5. replay or recapture only if the play, video, or timing log missed info or was not enough. if the artifact is still insufficient after that, fail.
 
-when the set includes feel-fun, if that shared play is not enough to judge the feel-fun lenses for the scope, `/gdp5-playtest-feel-fun` may play more in the scope and recapture before its verdict; feature, system, and perf may still eval from the original shared evidence.
+when the set includes feel-fun, if that shared play is not enough to judge the feel-fun lenses for the scope, `/gdp5-playtest-feel-fun` may play more in the scope and recapture before its verdict; feature, system, perf, and logic may still eval from the original shared evidence. recapture the shared play for `/gdp5-evalp-logic` only if the play or video missed info or was not enough to judge the logic checks; if still insufficient, fail. a recapture for missing evidence is the same round, not a new loop.
 
 the evidence rules above still apply. a missing required artifact or missing notes is a named fail, not cannot playtest, unless they also could not play.
 
@@ -82,7 +82,7 @@ the owner of the loop (the skill when run alone, the project rule for the main-t
 
 ## cannot playtest
 
-cannot playtest is an exit gate in a playtest stage only. no playable surface can be launched or observed, so you cannot judge. the check is not a pass. do not loop it as a feature, systems, feel, or perf fail.
+cannot playtest is an exit gate in a playtest stage only. no playable surface can be launched or observed, so you cannot judge. the check is not a pass. do not loop it as a feature, systems, feel, logic, or perf fail.
 
 a missing drive path is not cannot playtest. unattended loops stay off, and the playtest can still run with a human or on a playable surface the agent can observe. if a playtest is possible, do it. a skip, missing notes, missing video, missing timing log, missing drive path, incomplete map, or consistency fail is not cannot playtest. a skip or missing notes is not an exit.
 
