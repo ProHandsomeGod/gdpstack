@@ -51,3 +51,5 @@ this flow is for both the author play pass and the `playtester` pass, independen
 store videos, notes, and timing logs in a temporary project location such as `.cursor/gdpstack/playtest-recordings/` (or an equivalent already used if one exists).
 
 delete each video and each timing log after the pass is made, unless the user requested.
+
+feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md).

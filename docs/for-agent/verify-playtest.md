@@ -33,6 +33,8 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 pass the test plan, launch and controls from `verify-<game>`, and the blast radius or full map. do not pass the author's verdict. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
+when feel-fun is in scope, also pass the scope, the game-type N/A list, and the oracle and lens catalog from `/gdp5-playtest-feel-fun` in the brief.
+
 when a playtest skill is run alone, it does its own play plus one `playtester` for that one criterion. when the four playtests run as one set (the main thread, and the simultaneous playtest group inside `/gdp5-playtest-eval-full` or ultimate's full test), spawn one `playtester` for the whole set, not one per criterion. if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester`.
 
 both the author verdict and the `playtester` verdict must pass. only both verdicts together are a pass, per criterion. if the author already cannot playtest, do not spawn `playtester`. return that exit. if the author returns a named fail, still spawn `playtester`. fixes stay in the calling skill; playtester never patches and retries on its own. playtester must not pass because the author passed.
@@ -67,6 +69,8 @@ when the four playtests run as one set (the main thread, and the simultaneous pl
 3. then each criterion is evaluated from those shared notes and the required artifact. do not treat the live play as the thing you evaluate once the artifact exists.
 4. the one `playtester` for the set also plays once (driver + real-time if available) and returns a verdict per criterion. if both a driver run and a real-time-control run exist, both must pass for that criterion (both videos+notes, or both notes+log for perf).
 5. replay or recapture only if the play, video, or timing log missed info or was not enough. if the artifact is still insufficient after that, fail.
+
+when the set includes feel-fun, if that shared play is not enough to judge the feel-fun lenses for the scope, `/gdp5-playtest-feel-fun` may play more in the scope and recapture before its verdict; feature, system, and perf may still eval from the original shared evidence.
 
 the evidence rules above still apply. a missing required artifact or missing notes is a named fail, not cannot playtest, unless they also could not play.
 

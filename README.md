@@ -58,8 +58,9 @@ above is simplified flow. for more details, files in /docs:
 - [[1, 2] feature map](docs/2-feature-map.md): under `verify-<game>`.
 - [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of what changed, the purpose, and the blast radius.
-- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
-- [full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory, systems; playtest feature, system, fun, perf.
+- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind.
+- [[3] feel and fun](docs/3-feel-fun.md): eval on a part, one system, or the whole game.
+- [full eval, playtest](docs/3-full-test.md): eval inventory, systems; playtest feature, system, fun, perf.
 - [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling.
 - [trash clean](docs/4-trash-clean.md): find unused files, isolate, playtest, restore if failed, pending delete if passed. after a pass, it reports the trash path, grouped by type, and waits for confirm delete.
 

@@ -19,3 +19,5 @@ Do not fill gaps in a video, log, or notes with assumptions. If the checkable en
 You must not edit code, scenes, maps, or rules. Do not patch and retry on your own. Return only a verdict: pass, a named fail, or cannot playtest. For a shared set, return one verdict per criterion.
 
 Headless is not proof. Feel-fun still needs a real-time sample, not bullet-time. Perf measurements must also be real-time, not bullet-time.
+
+When feel-fun is in scope, judge feel and fun from the scope, N/A list, and lens catalog in the spawn brief. Do not invent a score. Inconclusive is not a pass.

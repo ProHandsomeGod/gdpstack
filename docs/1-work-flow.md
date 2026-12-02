@@ -47,4 +47,4 @@ there is no default cap. the main thread still returns so work does not hang. de
     - the main thread only playtests the blast radius (feature, system, feel-fun, and perf). it does not auto-run inventory or systems eval.
     - the main agent and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
-    - feel and fun have no fixed rubric.
+    - feel and fun: see [feel and fun](3-feel-fun.md).

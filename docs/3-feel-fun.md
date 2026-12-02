@@ -1,0 +1,56 @@
+# feel and fun
+
+`/gdp5-playtest-feel-fun` and `/gdp4-more-fun` are the feel and fun eval and improve path. they can go deep, and a run may take longer. they work on any game type, on a blast radius, one system or slice, or the whole game.
+
+the eval judges from a thorough play of that scope (notes, video, a real-time sample, the main agent and `playtester`). a pass is both feel and fun. a fail names the broken observables. inconclusive is not a pass. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
+
+```mermaid
+flowchart TD
+    A["/gdp5-playtest-feel-fun"] --> B[lock scope and game type]
+    B --> C[play the scope thoroughly]
+    C --> D[judge oracle and lenses]
+    D --> E{feel and fun pass?}
+    E -->|no| F["/gdp4-more-fun: maximize in scope"]
+    F --> G["/gdp2-what-happened, patch maps"]
+    G --> A
+    E -->|yes| H[passed, with diagnosis]
+    H --> I{user asked to improve anyway?}
+    I -->|yes| F
+    I -->|no| J[stop]
+```
+
+## scope
+
+- blast radius, when the main thread runs feel-fun after a task.
+- one named system, feature, or slice, when you name it.
+- the whole game, on a direct whole-game call, `/gdp5-playtest-eval-full`, or ultimate's full test.
+
+the run stays inside that scope. a deep pass on a jump or a combat system may change that play a lot. it must not invent a new meta-progression, companion, or economy layer just to apply more psychology.
+
+the same skills work for any game type. a visual novel, a fighting game, a cozy builder, and a horror game do not share a mandatory feature list. if a lens does not apply, it is N/A, not a fail.
+
+## eval
+
+`/gdp5-playtest-feel-fun` locks the scope and the game type, plays that scope thoroughly, and walks a lens catalog as observations, not as a score. in a shared playtest set, it starts from the shared play; if the lenses are not yet judgeable, it may play more in the scope before a verdict. feature, system, and perf can still eval from the shared evidence.
+
+the gate is binary. feel: control is responsive and readable; the player can tell what happened and attribute it to their action; interface friction counts only when it blocked play or confidence. fun: the repeated real-play loop is itself satisfying; the session was engaged rather than bored or overwhelmed; play felt authored rather than the game playing the player; characters or player-made work are judged only when they exist.
+
+it always returns a diagnosis: game type, N/A list, strengths to protect, named weaknesses, and which levers fit this scope. a pass still includes that diagnosis.
+
+## improve
+
+`/gdp4-more-fun` is a maximize pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone), uses only the fitting levers, protects listed strengths, and skips N/A and the do-not-use list.
+
+on the main thread, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further maximize after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
+
+## lenses
+
+almost always: control and embodiment; readability and attribution; interface friction only when it blocked play; whether the repeated real-play loop is itself satisfying; flow as symptoms (engaged, bored, or overwhelmed, with clear goals and feedback); authored play and competence.
+
+only if the scope has them: character or social presence; real authorship or construction; randomness as variety or fairness, not as compulsion; encounter or session closure.
+
+maximizing from a psychological perspective means deepening feel, mastery, authorship, and the real loop, not stacking retention hooks.
+
+## in the default flow
+
+the main thread still runs `/gdp5-playtest-feel-fun` with feature, system, and perf on the blast radius. go-on rules are in [work flow](1-work-flow.md). a full-map run is in [full test](3-full-test.md) and [ultimate](4-ultimate.md).

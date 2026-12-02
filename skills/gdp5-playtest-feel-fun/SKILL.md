@@ -1,6 +1,6 @@
 ---
 name: gdp5-playtest-feel-fun
-description: Evaluate feel and fun on a game project from a playtest. Use for /gdp5-playtest-feel-fun, a feel or fun-only check, or when the main-thread playtest set, /gdp5-playtest-eval-full, or /gdp6-eval-edit-ultimate calls this skill.
+description: Evaluate feel and fun on a game project from a thorough playtest, and return a diagnosis for /gdp4-more-fun. Use for /gdp5-playtest-feel-fun, a feel or fun-only check, or when the main-thread playtest set, /gdp5-playtest-eval-full, or /gdp6-eval-edit-ultimate calls this skill. Scope may be the blast radius, one system or slice, or the whole game.
 ---
 
 # playtest feel and fun
@@ -9,22 +9,77 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is t
 
 When the caller is the main thread or `/gdp5-playtest-eval-full`, run this skill in the same playtest round as the other playtests in that group; do not wait for the feature playtest to have already passed. When the caller is `/gdp6-eval-edit-ultimate` in the playtest-edit stage, start this skill after `/gdp5-playtest-system` has finished, even if `/gdp5-playtest-feature` or `/gdp5-playtest-system` was unfixable or hit a declared cap; do not start it if the run already exited for cannot playtest. When run alone, do not require another playtest skill to have finished first.
 
-Evaluate continuous feel (visual, response, and the rest) and evaluate fun. Feel and fun have no fixed rubric yet; judge those from the playtest. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. A compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass.
+Evaluate continuous feel (visual, response, and the rest) and evaluate fun. Judge those from the playtest using the oracle and lens catalog in this skill, not a score and not an auto-pass from logs. You may not skip this, and you may not pass with no evidence. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. A compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. A run may take longer; play the scope thoroughly.
+
+## scope
+
+Take the scope from the caller or the user:
+
+- blast radius, when the main thread calls this skill after a task.
+- one named system, feature, or slice, when the user or caller names it.
+- the whole game, when this skill is run as a whole-game check, or when `/gdp5-playtest-eval-full` or ultimate's full test calls it (full map).
+
+Stay inside that scope. A deep eval of a small part may take longer, and should. Do not invent a new meta-progression, companion, or economy layer outside the scope.
+
+Also lock the game type: what this game actually is, and which lenses cannot apply. A visual novel, a fighting game, a cozy builder, and a horror game share this skill; they do not share a mandatory feature list. If a lens does not apply, mark it N/A with a reason. N/A is not a fail.
 
 ## callers
 
-Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay.
+Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, start from that evidence. If the lenses are not yet judgeable for this scope, play more in the scope and recapture before a verdict; feature, system, and perf may still eval from the original shared evidence. Do not treat a short smoke play as enough for this skill.
 
-- **When run alone.** This skill owns the loop: loop until both feel and fun pass, or until unfixable, cannot playtest, or a declared cap. Leave the game working and report; do not start `/gdp5-playtest-eval-full`. If the loop left the game broken, fix that first so it launches and is playable.
-- **Main thread (the project `.mdc`, after a `/poteto-mode` task).** Part of the shared playtest set (feature, system, feel-fun, and perf), on the blast radius. Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the project rule can collect issues and re-run the set together. The project rule owns the loop and go-on. If feel or fun fails, that caller runs `/gdp4-more-fun` and named feel or fun fixes.
-- **`/gdp5-playtest-eval-full`.** Run one round on the scope that caller named (full map on a direct call or when ultimate uses this skill as part of the full test). Shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If feel or fun fails, that caller runs `/gdp4-more-fun` and named feel or fun fixes. If cannot playtest, return that exit to that caller.
-- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** Loop until both feel and fun pass. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp5-playtest-eval-full` can start; that is not a feel or fun pass, and not a release pass. If either check fails, use `/gdp4-more-fun` and named feel or fun fixes, then retry.
+- **When run alone.** This skill owns the loop: loop until both feel and fun pass, or until unfixable, cannot playtest, or a declared cap. Leave the game working and report; do not start `/gdp5-playtest-eval-full`. If the loop left the game broken, fix that first so it launches and is playable. If feel or fun fails, call `/gdp4-more-fun` on this scope and the diagnosis (a maximize pass, not one juice change), then start the next round with a new `playtester`.
+- **Main thread (the project `.mdc`, after a `/poteto-mode` task).** Part of the shared playtest set (feature, system, feel-fun, and perf), on the blast radius. Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict and the diagnosis so the project rule can collect issues and re-run the set together. The project rule owns the loop and go-on. If feel or fun fails, that caller runs `/gdp4-more-fun` on this scope and the diagnosis, and named feel or fun fixes.
+- **`/gdp5-playtest-eval-full`.** Run one round on the scope that caller named (full map on a direct call or when ultimate uses this skill as part of the full test). Shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict and the diagnosis so that caller can collect issues and re-run the playtest group together. If feel or fun fails, that caller runs `/gdp4-more-fun` on this scope and the diagnosis, and named feel or fun fixes. If cannot playtest, return that exit to that caller.
+- **`/gdp6-eval-edit-ultimate` (playtest-edit stage).** Loop until both feel and fun pass. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-eval-edit-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp5-playtest-eval-full` can start; that is not a feel or fun pass, and not a release pass. If either check fails, use `/gdp4-more-fun` on this scope and the diagnosis, then retry.
+
+## feel and fun oracle
+
+Judge feel and fun from the play, the notes, and the video. These are qualitative judgments, not a score, not a psychology or HCI checklist, and not an auto-pass from logs. A pass is both feel and fun. A fail must name every broken observable in scope so `/gdp4-more-fun` has a target. If a prompt does not apply to this game or this scope, mark it N/A; N/A is not a fail. Inconclusive is not a pass.
+
+### feel
+
+- Control is responsive and readable: input maps to motion in a way the player can trust. Floaty, laggy, or disembodied control is a fail.
+- The player can tell what happened and can attribute it to their action.
+- Interface friction (missing status, no way back, inconsistent controls, unclear errors) counts only when it blocked play or confidence. Do not run a full usability audit, and do not fail a genre's intended challenge, opacity, or uncertainty as bad usability.
+
+### fun
+
+- The repeated real-play loop is itself satisfying, readable, and fairly attributable to the player. A tight reward or compulsion loop is not a pass if the activity is a chore.
+- The session was engaged, not bored or overwhelmed: wanted to continue vs wanted to quit, time flew vs clock-watching. This is not a multi-item flow or gamification score.
+- Play felt authored (the player was making the play) rather than the game playing the player.
+- If the game has characters, they felt present rather than dead. If the game has player-made or player-finished work, that work felt owned. If the game has neither, these are N/A, not a fail.
+
+## lens catalog
+
+Walk every lens as an observation, not a score. For each: applicable, N/A with a reason, a strength to protect, or a named weakness.
+
+Almost always in scope:
+
+- control and embodiment: timing, camera, weight, juice, "I am acting in this world."
+- readability and attribution: the player can tell what happened and why it was their action.
+- interface friction only when it blocked play or confidence (status, undo, errors, consistency).
+- loop quality: the repeated real-play activity is itself satisfying, readable, and fairly attributable to the player.
+- flow as symptoms: engaged, bored, or overwhelmed, with clear goals and feedback.
+- authored play and competence: the player was making the play, and challenge felt fair and readable.
+
+Only if the scope actually has them:
+
+- character or social presence.
+- real authorship or construction (player-made or player-finished work).
+- randomness as variety or fairness, not as compulsion, and not as "more random means more fun."
+- encounter or session closure.
+
+## diagnosis
+
+Always return a diagnosis `/gdp4-more-fun` can use: scope, game type, N/A list with reasons, strengths to protect, named weaknesses, and which levers fit this scope. A pass still includes this diagnosis. A fail names every broken observable in scope.
 
 ## each round: two stages
 
 The main agent runs the feel and fun eval: play and write notes first, then eval from the notes and the video(s). Hands and feel go in the notes. Then spawn `Task` with `subagent_type: "playtester"`, unless this is a shared set and `playtester` was already spawned for the set. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Feel and fun still need a real-time sample, or those judgments are not a pass.
 
-If either check fails and this skill owns the loop (run alone), fix the named feel or fun issues. One juice pass in that round if fun is weak (make it a lot more fun). That fix starts the next round. Playtest again, and both stages run again, with a new `playtester`. When the caller is `/gdp6-eval-edit-ultimate` in the playtest-edit stage, use `/gdp4-more-fun` and named feel or fun fixes, then retry. When the caller is the project rule or `/gdp5-playtest-eval-full`, do not loop or auto-run `/gdp4-more-fun` here; return the verdict so that caller can fix and re-run the playtest group together.
+When you spawn `playtester` (including the one `playtester` for a shared set), pass the scope, the game-type N/A list, and this skill's oracle and lens catalog in the brief. Do not pass the author's verdict.
+
+If either check fails and this skill owns the loop (run alone), call `/gdp4-more-fun` on this scope and the diagnosis. That fix starts the next round. Playtest again, and both stages run again, with a new `playtester`. When the caller is `/gdp6-eval-edit-ultimate` in the playtest-edit stage, use `/gdp4-more-fun` on this scope and the diagnosis, then retry. When the caller is the project rule or `/gdp5-playtest-eval-full`, do not loop or auto-run `/gdp4-more-fun` here; return the verdict and the diagnosis so that caller can fix and re-run the playtest group together.
 
 If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. Feel and fun are not a pass. Do not loop it as a feel fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp5-playtest-eval-full`, or `/gdp6-eval-edit-ultimate` called this skill, return that exit to that caller.
 
