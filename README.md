@@ -1,15 +1,15 @@
 # gdpstack
 
-a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project, on any engine.
+a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for any game project.
 
 ## goal
 achieve a high level of automation for big projects, with:
-- project contents index mapping.
+- index mapping for structure and memory control.
 - a system can be edited easily without needing to read or edit other systems.
 - one system written once, everyone related uses the same system.
 - auto evaluation.
 
-(The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.)
+The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.
 
 ## how to use
 
@@ -27,11 +27,11 @@ achieve a high level of automation for big projects, with:
 - `/gdp1-setup-everything` when project info outdated or incorrect.
 - `/gdp4-revamp-inventory`, `/gdp4-revamp-system` for spaghetti codes revamping.
 - `/gdp4-more-fun`.
-- `/gdp4-trash-clean` to isolate trashes, will hold for your delete.
+- `/gdp4-trash-clean` to isolate trashes, hold for your delete by default.
 - `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
 - `/gdp6-eval-edit-ultimate` for strict and heavy gameplay eval and edit.
 
-If you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens).
+If you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens and have better results, depends on your purpose).
 
 ## work flow
 
@@ -59,9 +59,9 @@ above is simplified flow. for more details, files in /docs:
 - [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of what changed, the purpose, and the blast radius.
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind..
-- [[3] full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory, systems; playtest feature, system, fun, perf.
-- [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling. distinct from main flow.
-- [trash clean](docs/4-trash-clean.md): on-demand. find unused files, isolate, playtest, restore if failed, pending delete if passed. after a pass, it reports the trash path, grouped by type, and waits for confirm delete.
+- [full eval, playtest](docs/3-full-test.md): `/gdp5-playtest-eval-full`. eval inventory, systems; playtest feature, system, fun, perf.
+- [ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling.
+- [trash clean](docs/4-trash-clean.md): find unused files, isolate, playtest, restore if failed, pending delete if passed. after a pass, it reports the trash path, grouped by type, and waits for confirm delete.
 
 ## skills (23)
 
@@ -97,10 +97,12 @@ above is simplified flow. for more details, files in /docs:
 ### heavy eval edit (1)
 - `/gdp6-eval-edit-ultimate` to eval and revamp inventory and systems, update the maps, then playtest and edit features, systems, fun, and the full game, on playable `verify-<game>`. it loops on edits until all pass as default.
 
-## Godot
+## tested environments
 
-this plugin was made and tested with Godot (with mcp). adapter in `adapters/godot/`.
+this plugin was developed and tested with:
+- Cursor
+- Godot (with mcp)
 
 ---
 
-this plugin is free to use under the MIT license.
+free to use MIT license.
