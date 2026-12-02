@@ -5,9 +5,9 @@ a companion to [pstack](https://github.com/cursor/plugins/tree/main/pstack) for 
 ## goal
 achieve a high level of automation for big projects, with:
 - index mapping for structure and memory control.
-- systems distinction for easy edits, without reading or modifing other systems.
-- systems consistency for zero system redundant, related uses the same system.
-- auto evaluation to fix issues before you.
+- systems distinction for easy edits, without reading or modifying other systems.
+- systems consistency for zero system redundant, related share the same system.
+- auto evaluation to fix issues before you notice.
 
 The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.
 
