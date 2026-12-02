@@ -11,6 +11,13 @@ achieve a high level of automation for big projects, with:
 
 The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.
 
+### good for
+- indie dev.
+- 90-100% vibe coding.
+- long term projects maintenance.
+- bringing legacy projects alive.
+- token efficiency in long term.
+
 ## how to use
 
 ### one time setup
@@ -68,9 +75,11 @@ above is simplified flow. for more details, files in /docs:
 
 ## [settings](docs/1-settings.md): `/gdp1-settings` (per project)
 
-option/**default**:
-- auto fun eval edit: true/**false**.
-- efforts: light/**medium**/full/ultimate.
+- auto fun eval edit: true/`*false*`.
+    - set to true if you want more possibilities (i didn't say in what way :))
+- efforts: light/`*medium*`/full/ultimate.
+    - with maps, light/medium should use fewer token than usual in big projects.
+    - full/ultimate if you are rich; normally, light/medium + sometimes "evalp-full/ultimate skill call" is enough.
 
 ## skills (26)
 
