@@ -39,7 +39,7 @@ it always returns a diagnosis: game type, N/A list, strengths to protect, named 
 
 ## improve
 
-`/gdp4-more-fun` is a maximize pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone), uses only the fitting levers, protects listed strengths, and skips N/A and the do-not-use list.
+`/gdp4-more-fun` is a maximize pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone). improve is two waves: suitable psychology- and HCI-informed lever changes, then a creative "make it a LOT more fun" pass in the same scope. both waves protect listed strengths, and skip N/A and the do-not-use list.
 
 on the main thread, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further maximize after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
 

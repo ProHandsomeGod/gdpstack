@@ -16,7 +16,7 @@ flowchart TD
 
 ## trigger
 
-a mutating attempt is one pass of `/gdp4-more-fun`, `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, or any other mutating fix in an eval or edit loop that changes the game, including a main-thread or ultimate fix of named issues. snapshot once at the start of that attempt, not on every file write. a retry of the same step is a new attempt, so it takes a new snapshot from the restored tree.
+a mutating attempt is one pass of `/gdp4-more-fun` (each wave is its own attempt; follow that skill), `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, or any other mutating fix in an eval or edit loop that changes the game, including a main-thread or ultimate fix of named issues. snapshot once at the start of that attempt, not on every file write. a retry of the same step is a new attempt, so it takes a new snapshot from the restored tree.
 
 `/gdp4-trash-clean` keeps its own restore-index path. do not wrap it in this checkpoint system, and do not change trash-clean behavior.
 

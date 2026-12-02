@@ -5,9 +5,7 @@ description: Maximize feel and fun in a named scope by changing real play, start
 
 # more fun
 
-Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to make it a lot more fun. It is a maximize pass on the named scope, not one juice change. A run may take longer, and should when the diagnosis has several fitting levers.
-
-The brief is: "This game isn't fun enough yet. Make it a LOT more fun."
+Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to make it a lot more fun. It is a maximize pass on the named scope, not one juice change. A run has two sequenced waves, may take longer, and should when the diagnosis has several fitting levers.
 
 Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp5-playtest-eval-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
@@ -21,15 +19,19 @@ If `/gdp5-playtest-feel-fun` returned a diagnosis, start from it. If this skill 
 
 ## start from the fail
 
-If `/gdp5-playtest-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it. Plan every applicable lever that still has headroom in this scope and game type, then change real play in one thorough pass. Several coordinated changes are fine. Protect the strengths listed in the diagnosis. Skip N/A lenses and the do-not-use list.
+If `/gdp5-playtest-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
 
-If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still maximize the weakest real-play problems in scope with the fitting levers. Do not auto-run this after a feel-fun pass on the main thread unless the user asked.
+If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked.
 
 ## revamp the game
 
-Before this mutating attempt, take one snapshot. If the attempt breaks playability, roll back and retry per `docs/for-agent/edit-checkpoint.md`. Do not roll back a feel or fun fail while the game still runs.
+Before each wave, take one snapshot and follow `docs/for-agent/edit-checkpoint.md`. If wave 2 breaks playability, restore from that wave's snapshot (the post-wave-1 tree) and retry wave 2 with a different approach; do not lose wave 1. Do not roll back a feel or fun fail while the game still runs.
 
-Make the game a lot more fun. Change real play, not only presentation chrome. Keep the presentation rule: do not use on-screen text when a visual, audio, or spatial alternative can say the same thing. Do not ship debug bullet-time in the player release. If you use a documented time-scale path during work, restore normal time before you finish, and do not leave the game slowed down.
+Wave 1 closes the diagnosis with suitable psychology- and HCI-informed lever changes. Use only the levers that match the named fail, or the weakest real-play problems in the diagnosis. Plan applicable levers that still have headroom in this scope and game type, then change real play. Several coordinated changes are fine. Protect the strengths listed in the diagnosis. Skip N/A lenses and the do-not-use list.
+
+Wave 2 then uses this brief exactly: "This game isn't fun enough yet. Make it a LOT more fun." This wave is for creative improvements in the same scope. It may invent in-scope creative improvements beyond the lever patches. It must still change real play, not only presentation chrome. It must protect strengths, including what wave 1 just improved. It must skip N/A and the do-not-use list. It must not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
+
+Keep the presentation rule: do not use on-screen text when a visual, audio, or spatial alternative can say the same thing. Do not ship debug bullet-time in the player release. If you use a documented time-scale path during work, restore normal time before you finish, and do not leave the game slowed down.
 
 A new system must be added to the systems map before it is written. A new reusable object must be added to the inventory when you make it. Object scripts only wire systems. Do not require a specific ECS framework.
 
@@ -57,6 +59,6 @@ A skilled almost-win with readable feedback and a fair retry is ordinary dramati
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout.
+After both waves, when the final tree is settled, call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Do not patch maps between waves, so a rolled-back creative pass is not left in the maps.
 
 Say what you changed in the game. Point to `/gdp5-playtest-feel-fun` for the feel and fun playtest.

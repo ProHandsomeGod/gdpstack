@@ -26,7 +26,7 @@ The workflow involves creative edits and edits to address observed issues; to en
 ### some useful skills
 - `/gdp1-setup-everything` when project info outdated or incorrect.
 - `/gdp4-revamp-inventory`, `/gdp4-revamp-system` for spaghetti codes revamping.
-- `/gdp4-more-fun`.
+- `/gdp4-more-fun` enchant the game by psychology, hci, and creative fun.
 - `/gdp4-trash-clean` to isolate trashes, hold for your delete by default.
 - `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
 - `/gdp6-eval-edit-ultimate` for strict and heavy gameplay eval and edit.
@@ -84,7 +84,7 @@ above is simplified flow. for more details, files in /docs:
 ### edit (4)
 - `/gdp4-revamp-inventory` to revamp reusable objects in the game.
 - `/gdp4-revamp-system` to revamp systems in the game so each system is written once and every related one uses it.
-- `/gdp4-more-fun` to make the game a lot more fun.
+- `/gdp4-more-fun` improve the gaming experience and enjoyment, apply appropriate adjustments.
 - `/gdp4-trash-clean` to scan for useless files, isolate them, playtest, restore if failed, pending delete if passed.
     - disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!
     - ~~ofc you can tell agent to yolo.~~
