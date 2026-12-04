@@ -54,7 +54,7 @@ flowchart TD
     R --> |"[2] edit"| C{"effort? ez tasks? pstack?"}
     C -->|medium / full / ultimate| D["write inner-loop.md"]
     D --> E["/poteto-mode tasks"]
-    C -->|"light | ez"| E2["[2] do the tasks"]
+    C -->|"light | ez"| E2["do the tasks"]
     E --> F["/what-happened"]
     F --> W["md maps updates"]
     E2 --> F
