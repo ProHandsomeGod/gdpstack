@@ -2,7 +2,7 @@
 
 the game dev flow for any game project. ~~definitely not referencing gstack or pstack. ><~~
 
-core concept is auto project maps -> modify -> playtest evaluation.
+core ideas are project maps & improve edit quility & auto playtest eval.
 
 ## goal
 achieve a high level of automation for big projects, with:
@@ -46,19 +46,19 @@ if you have a decent understanding of your project, consider reviewing the `skil
 
 ## work flow
 
-start with `/game-dev-mode` + what you want:
+after setup, start with `/game-dev-mode` + what you want:
 
 ```mermaid
 flowchart TD
-    A["/game-dev-mode"] --> |"[1]"| R["read settings, project rules, gdpstack rules"]
-    R --> |"[2]"| C{"effort? ez tasks? pstack?"}
+    A["/game-dev-mode"] --> |"[1] prepare"| R["read settings, project rules, gdpstack rules"]
+    R --> |"[2] edit"| C{"effort? ez tasks? pstack?"}
     C -->|medium / full / ultimate| D["write inner-loop.md"]
     D --> E["/poteto-mode tasks"]
     C -->|"light | ez"| E2["[2] do the tasks"]
     E --> F["/what-happened"]
     F --> W["md maps updates"]
     E2 --> F
-    W --> |"[3]"| G{"effort?"}
+    W --> |"[3] eval"| G{"effort?"}
     G -->|light| I["finish"]
     G -->|medium / full / ultimate| J["evals and playtests"]
     J -->|failed| H[fix issues]
