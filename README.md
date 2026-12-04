@@ -1,6 +1,6 @@
 # gdpstack
 
-the game dev flow for any game project. ~~definitely not referencing gstack or pstack. ><~~
+game dev play stack, the game dev flow for any game project. ~~definitely not referencing gstack or pstack. ><~~
 
 core ideas are project maps & improve edit quility & auto playtest eval.
 
@@ -75,7 +75,7 @@ above is simplified flow. for more details, files in /docs:
 - [[3] feature map](docs/2-feature-map.md): how player control the game.
 - [[2, 3] edit checkpoint](docs/1-edit-checkpoint.md): before an edit, local git snapshot; roll back if the game breaks. does not need GitHub.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of what changed, the purpose, and the blast radius.
-- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind.
+- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>`, on driver + video and direct control playtest.
 - [[3] feel and fun](docs/3-feel-fun.md): eval on a part, one system, or the whole game.
 - [[3] full eval, playtest](docs/3-full-test.md): eval inventory, systems; playtest feature, system, fun, logic, perf.
 - [[3] ultimate](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling.
@@ -131,12 +131,12 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, update the maps, then playtest and edit features, systems, fun, logic, and performance at the same time.
 - [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then perform an extra full eval.
 
-loops on edits until all pass as default.
+loops on edits until [all pass] or [>3 loops & agent determined unfixable] as default, you may set a cap on call to prevent inf loop.
 
 ## agents (2)
 
 - [`worker`](agents/worker.md) is the editing agent for a task, a map update, or a eval fix. it reads settings and rules before it edits.
-- [`playtester`](agents/playtester.md) is the independent playtest verifier.
+- [`playtester`](agents/playtester.md) is the independent playtest verifier. it play and eval with driver script and video recording, plus direct control playtest with vision if available.
 
 ## tested environments
 
