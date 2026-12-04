@@ -27,11 +27,15 @@ flowchart TD
 
 if the agent does not know how to play, it figures it out. if it cannot, fail closed.
 
+## playtest busy gate
+
+scan-only evals and playtest reviewers may run in parallel. before driving the game, check `.cursor/gdpstack/playtest-busy.md`. if it exists, wait and check again. if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. prep may run before taking the marker. only one editing worker at a time.
+
 ## playtester
 
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, `/gdp5-playtest-perf`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`.
 
-when they run as one shared set (the main thread at medium, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). this agent is not a user-facing command.
+when they run as one shared set (`/game-dev-mode` at medium, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). this agent is not a user-facing command.
 
 pass the test plan, launch and controls from `verify-<game>`. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
@@ -42,14 +46,12 @@ this flow is for both the author play pass and the `playtester` pass, independen
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video. `/gdp5-playtest-perf` needs no video: evidence is testing notes plus an in-engine timing log.
 
 1. play first, and write notes as observations. record video only for the playtests that need it.
-    - always play with a driver script the engine already supports. also play with real-time character control if an MCP or the game engine actually allows it.
+    - if the host or adapter already offers direct control, use that. otherwise create a per-test driver and delete it after the test. do not reuse a leftover driver. also play with real-time character control if an MCP or the game engine actually allows it.
 
 2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed.
 
 3. then the existing playtest -> eval loop if needed. playtester never patches.
 
-store videos, notes, and timing logs in a temporary project location such as `.cursor/gdpstack/playtest-recordings/` (or an equivalent already used if one exists).
-
-delete each video and each timing log after the pass, unless the user asked to keep them.
+append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not leave those artifacts under `.cursor/` after the run. delete every path on that list when the run ends, unless the user asked to keep an artifact as evidence.
 
 feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md).

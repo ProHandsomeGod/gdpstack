@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gdpstack",
-  "version": "0.5.1",
-  "description": "A companion to pstack for any game project. After setup, it becomes the matching control surface and the working rules for the game repo.",
+  "version": "0.6.0",
+  "description": "The game dev flow for any game project.",
   "author": {
     "name": "macpie",
     "url": "https://github.com/ProHandsomeGod"

@@ -5,7 +5,7 @@ description: Run all playtests at the same time in a game project; feature, syst
 
 # evalp medium
 
-Run this in the game project, not in the gdpstack plugin folder. This skill runs the playtest skills together, like `/gdp6-evalp-full` but only the playtests: no `/gdp5-eval-inventory`, no `/gdp5-eval-system`. A user can also run it alone. The main thread at medium effort uses this set after a task.
+Run this in the game project, not in the gdpstack plugin folder. This skill runs the playtest skills together, like `/gdp6-evalp-full` but only the playtests: no `/gdp5-eval-inventory`, no `/gdp5-eval-system`. A user can also run it alone. `/game-dev-mode` at medium effort uses this set after a task.
 
 Read `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so.
 
@@ -14,11 +14,13 @@ The feature and systems playtests are a playtest pass or fail, not a compile or 
 ## callers and scope
 
 - **Direct call (the user invokes this skill).** **Full map** / whole game, not a blast radius.
-- **Main thread at medium effort (the project `.mdc`, after a `/poteto-mode` task).** **Blast radius**, with the existing expansion rules: recompute the radius from the original task changes plus edits made during this hook. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes.
+- **`/game-dev-mode` at medium effort (after the outer task).** **Blast radius**, with the existing expansion rules: recompute the radius from the original task changes plus edits made during this hook. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes.
 
 Tell each called skill which scope to use.
 
 ## the set
+
+Scan-only prep may run in parallel. Before the shared live play, take the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md` once for that play, then release it when the play finishes.
 
 In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
@@ -34,7 +36,7 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 
 **A full pass of this set** is only when every skill in the set passed.
 
-**Go on** (if this skill was run alone: report the verdicts and leave the game working; if the project rule called this set: return to the already-running pstack playbook, at the next step; do not restart `/poteto-mode` or the playbook from the first step) only if:
+**Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/game-dev-mode` called this set: finish the outer gdpstack wrap-up; do not restart `/poteto-mode` or the playbook from the first step) only if:
 
 - `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or
 - cannot playtest happened in a playtest stage.

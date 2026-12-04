@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-full` playtests and evals everything: every current gdp5 eval and playtest, and every future gdp5 eval and playtest will be included here when added. feel-fun playtest and `/gdp4-more-fun` are in this skill only when that setting is on; see [settings](1-settings.md).
 
-the flow: [eval inventory, system loop] -> [playtest feature, system, perf, logic, and feel fun if on, at the same time loop].
+the flow: [eval inventory, system loop] -> [playtest feature, system, perf, logic, and feel fun if on, at the same time loop]. inventory and system evals are scan-only and may run in parallel. before driving the game, follow the `playtest-busy.md` gate.
 
 ```mermaid
 flowchart TD

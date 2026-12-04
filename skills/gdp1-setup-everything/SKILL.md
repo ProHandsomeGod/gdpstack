@@ -12,15 +12,17 @@ Follow the called skills. Do not copy their bodies. Do not repeat a procedure a 
 
 ## order
 
-1. `/gdp1-setup`. If setup stops because pstack is missing, stop and say so, the same way that skill does. Do not invent a Cursor install click-path. Do not continue.
+1. `/gdp1-setup`. pstack is optional. If pstack is missing, that skill says so and still finishes gdpstack setup. Do not stop only because pstack is missing. Do not invent a Cursor install click-path. Continue.
 2. `/gdp1-setup-proj-verify`.
 3. Each `/gdp3-update-*` (`/gdp3-update-inventory`, `/gdp3-update-feature-map`, `/gdp3-update-system-map`) only if that map still needs the update skill's job.
 
 ## skip
 
-`/gdp1-setup` writes the rule, the initial inventory and systems maps, and `.cursor/gdpstack/settings.md` with defaults only if that file is missing. It never overwrites existing settings. It does not split, merge, or migrate. `/gdp1-setup-proj-verify` writes `verify-<game>`, seeds the feature map, and may reconcile inventory and systems. It also does not migrate or split. The update skills own the completeness scan, the migration, the split, and the merge.
+`/gdp1-setup` writes the rule, the initial inventory and systems maps, `.cursor/gdpstack/settings.md` with defaults only if that file is missing, and `.cursor/gdpstack/project-rules.md` only if that file is missing. It never overwrites existing settings or project-rules. It does not split, merge, or migrate. `/gdp1-setup-proj-verify` writes `verify-<game>`, seeds the feature map, and may reconcile inventory and systems. It also does not migrate or split. The update skills own the completeness scan, the migration, the split, and the merge.
 
 - If this run just wrote or fully reconciled a map that is already in the current allowed layout (a single file, or current indexes at the root plus a `leaves/` tree), skip that update.
 - If setup or proj-verify left an existing map alone, or the layout is still old (old root beside the folder, flat all-files-in-the-top-folder, typed subfolders), run that update.
 
 Do not offer or auto-run further eval or playtest, except the prove-once that `/gdp1-setup-proj-verify` already does.
+
+After this run, remind the user to reload Cursor when the rule template changed.

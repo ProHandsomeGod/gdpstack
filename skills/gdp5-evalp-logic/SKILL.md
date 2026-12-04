@@ -16,7 +16,7 @@ Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. This 
 - **When run alone.** Use the full map unless the user names a scope. This skill owns the loop: loop until both stages pass, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp4-more-fun` or `/gdp6-evalp-full` from this skill.
 - **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set (feature, system, perf, and logic; plus feel-fun only if that setting is true). Scope is the blast radius (same expansion rules as `/gdp5-playtest-feature`) when the project rule called this set after a task; full map on a direct `/gdp6-evalp-medium` call. Run the code-logic eval on that scope, then follow the shared play in `docs/for-agent/verify-playtest.md` for the logic playtest. Return the verdict so the caller can collect issues and re-run the set together. That caller owns the loop and go-on. If this skill fails, that caller fixes named logic issues and retries the set. Do not route a logic fail through `/gdp4-more-fun`.
 - **`/gdp6-evalp-full`.** Run one round on the scope that caller named (full map on a direct call, when the main thread at full effort calls it, or when ultimate uses this skill as part of the full test). Run the code-logic eval on that scope, then the logic playtest from the shared play when this is the simultaneous playtest group. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If cannot playtest, return that exit to that caller. Do not route a logic fail through `/gdp4-more-fun`.
-- **`/gdp6-evalp-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until both stages pass. Do not return to the pstack playbook. If the user declared a cap when they called `/gdp6-evalp-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp5-playtest-perf` can start; that is not a logic pass, and not a release pass. Do not start this section if this run already exited for cannot playtest. This section is not gated by the feel-fun setting.
+- **`/gdp6-evalp-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until both stages pass. Do not finish the outer wrap-up from this section; return the verdict to `/gdp6-evalp-ultimate`. If the user declared a cap when they called `/gdp6-evalp-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp5-playtest-perf` can start; that is not a logic pass, and not a release pass. Do not start this section if this run already exited for cannot playtest. This section is not gated by the feel-fun setting.
 
 ## scope
 
@@ -28,7 +28,7 @@ Call `/gdp2-view-feature-map` and `/gdp2-view-system-map` to read the current in
 
 Scan the scope's code and the related feature and system maps for logical inconsistency. This is a developer-perspective project scan. No playtester, and no required play session. Named issues, not a score, and not a psychology or HCI checklist.
 
-Judge whether the code and the maps agree on expected behavior, and whether the code is internally consistent in this scope. An incomplete map is a named fail, not cannot playtest. A consistency fail is a named fail, not cannot playtest.
+Judge whether the code and the maps agree on expected behavior, and whether the code is internally consistent in this scope. Also flag place-consistency issues that show up in code or maps (duplicated UI patterns or control paths that should be shared). An incomplete map is a named fail, not cannot playtest. A consistency fail is a named fail, not cannot playtest.
 
 If this stage fails and this skill owns the loop (run alone), fix the named code-logic issues, then re-eval this stage. When a caller owns the loop, return the named issues so that caller can fix them and re-run.
 
@@ -36,15 +36,20 @@ Cannot playtest does not apply in this stage.
 
 ## stage 2: logic playtest
 
+Before the live play, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. If `.cursor/gdpstack/playtest-busy.md` exists, wait and check again. If not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep and the code-logic stage may run before taking the marker.
+
 Play the scope with the feature and system maps as the expected-behavior reference. This is a player's-perspective playtest. Focus on logics, including:
 
 - Player's input aligns with the expected outcome.
 - Screen UI aligns with the game world (for example the map).
 - Game-world objects' look aligns with what they do.
+- Consistency across places: similar UI where places should match, and scenes with the same purpose sharing the same controls.
 - Any visual confusion.
 - Any logical misleading.
 - Any hard-to-understand functions or indicators.
 - Anything that logically looks wrong.
+
+A fail that is about place consistency must name the places that should share UI or controls. A worker then makes the minimum change.
 
 Use `verify-<game>` to launch and drive. Evidence and the trust loop match feature and system playtests: follow `docs/for-agent/verify-playtest.md`. Notes and video are required for this stage. Missing notes or missing video is a named fail, not cannot playtest, unless they also could not play.
 
@@ -54,9 +59,9 @@ A missing drive path is not a silent pass: name that path as unproved. Do not tr
 
 Run the code-logic eval first. Then the main agent runs the logic playtest: play and write notes first, then eval from the notes and the video(s). Then spawn `Task` with `subagent_type: "playtester"`, unless this is a shared set and `playtester` was already spawned for the set. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the call, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. In a shared set, the code-logic eval still runs as part of this skill (before or as the set starts play); the player-logic criterion then evals from the shared play. Only both the author verdict and the `playtester` verdict together are a pass of the playtest stage. Only both stages together are a pass of this skill.
 
-If the logic playtest fails and this skill owns the loop (run alone), fix the named logic issues. That fix starts the next round: re-run the code-logic eval, then playtest again, and both playtest stages run again, with a new `playtester`. When the caller is the project rule, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, do not loop here; return the verdict so that caller can fix and re-run the playtest group together. Do not route a logic fail through `/gdp4-more-fun`.
+If the logic playtest fails and this skill owns the loop (run alone), fix the named logic issues. That fix starts the next round: re-run the code-logic eval, then playtest again, and both playtest stages run again, with a new `playtester`. When the caller is `/game-dev-mode`, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, do not loop here; return the verdict so that caller can fix and re-run the playtest group together. Do not route a logic fail through `/gdp4-more-fun`.
 
-If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The logic playtest is not a pass, and this skill is not a pass. Do not loop it as a logic fail. Leave the game working if you can. If this skill was run alone in `/poteto-mode`, do not stop `/poteto-mode`. Return to the already-running pstack playbook with that result, at the next step. If the project rule, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate` called this skill, return that exit to that caller.
+If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The logic playtest is not a pass, and this skill is not a pass. Do not loop it as a logic fail. Leave the game working if you can. If this skill was run alone inside an active `/poteto-mode` inner loop, do not stop that playbook. Return to it with that result, at the next step. If `/game-dev-mode`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate` called this skill, return that exit to that caller.
 
 ## bullet-time
 

@@ -6,7 +6,8 @@ This is test infrastructure for `verify-<game>`. Add it only to a verify or debu
 
 ## What it must do
 
-- Live in-process in the running game, for example as a debug-only autoload or addon.
+- Be created for one test when direct control is unavailable, then deleted after that test.
+- Live in-process in the running game, for example as a debug-only autoload or addon for that test.
 - Accept inspect and input in-process only, with `Input.parse_input_event` and `Viewport.push_input`.
 - For a real-time playtest, may set `Engine.time_scale` below 1 when the agent cannot complete a checkable action at normal speed. Restore it to 1 before cleanup finishes. Feel and fun still need a real-time sample, or those judgments are not a pass.
 - Stop the tree with `SceneTree.quit`. Do not call `OS.quit()`.
@@ -23,4 +24,4 @@ This is test infrastructure for `verify-<game>`. Add it only to a verify or debu
 
 ## Placement
 
-Write the driver under the game project, not inside the gdpstack plugin folder. Name the files clearly, for example `addons/gdpstack-driver/` or a debug autoload the generated skill documents. The generated `verify-<game>` skill must say how to enable it and how to invoke it.
+Write each per-test driver under the game project, not inside the gdpstack plugin folder. Prefer a short-lived path for that test, for example under a debug folder the generated skill documents. Do not keep one leftover driver shared across tests. Delete the per-test driver after the test, and list it on `.cursor/gdpstack/trash-holding/run-cleanup.md`. If the host or adapter already offers direct control to play the game, use that instead of writing a driver file. The generated `verify-<game>` skill must say how to enable drive and how to invoke it.

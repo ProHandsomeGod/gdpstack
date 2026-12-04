@@ -58,17 +58,18 @@ Official gdpstack adapter for Godot.
 - Supported: yes
 - Launch: a non-headless or packed playable surface
 - Valid evidence: the playtest plus notes
-- The project rule follows `.cursor/gdpstack/settings.md` and `docs/for-agent/settings.md` for the post-task hook. At medium effort that hook is the `/gdp6-evalp-medium` set on the blast radius; at full, `/gdp6-evalp-full`; at ultimate, `/gdp6-evalp-ultimate`; at light, no eval or playtest hook. Feel-fun and `/gdp4-more-fun` are in a containing flow only when that setting is true. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, cannot playtest, caps, and `playtester`. In this engine, autoloads, input, the player, save paths, and scene changes expand a blast-radius main-thread playtest set and `/gdp5-playtest-feature` to the full map. You may not skip a check, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-evalp-ultimate`.
+- The project rule follows `.cursor/gdpstack/settings.md` and `docs/for-agent/settings.md` for the outer post-task hook. At medium effort that hook is the `/gdp6-evalp-medium` set on the blast radius; at full, `/gdp6-evalp-full`; at ultimate, `/gdp6-evalp-ultimate`; at light, no eval or playtest hook. Feel-fun and `/gdp4-more-fun` are in a containing flow only when that setting is true. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, cannot playtest, caps, and `playtester`. In this engine, autoloads, input, the player, save paths, and scene changes expand a blast-radius main-thread playtest set and `/gdp5-playtest-feature` to the full map. You may not skip a check, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun have no fixed rubric yet; they are judgments, not auto-passes from logs, compile, or unit tests. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-evalp-ultimate`.
 
 ## driver
 
 - Supported: yes, in-process only
 - Mechanism: `Input.parse_input_event` and `Viewport.push_input`
+- Prefer direct control when the host already offers it. Otherwise create a per-test driver and delete it after that test. Do not reuse a leftover driver across tests. List disposable driver paths on `.cursor/gdpstack/trash-holding/run-cleanup.md`
 - Do not use DAP or remote-debug as a scene-tree bus
 - Do not use OS-level input injection
 - Do not use `Input.action_press` if the game needs `_input()`
 - Templates: `adapters/godot/driver/TEMPLATE.md`
-- Enable the driver in a verify or debug export preset, not in the player release
+- Enable a per-test driver in a verify or debug export preset, not in the player release
 
 ## pitfalls
 
@@ -90,12 +91,12 @@ One read-only check: is this instance worth driving? Process up, Godot version a
 
 ### drive
 
-Use the in-process driver for this repo (`Input.parse_input_event` / `Viewport.push_input`). Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that driver, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
+Prefer direct control when the host already offers it. Otherwise use a fresh in-process per-test driver for this repo (`Input.parse_input_event` / `Viewport.push_input`), and delete it after the test. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that drive path, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
 
 ### evidence
 
-Capture only what is valid for the surface you launched. Write the files to a named location. Cleanup must not delete them, except temporary playtest videos and timing logs, which follow `docs/for-agent/verify-playtest.md` (delete after the verdict unless the user requested them as evidence). For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
+Capture only what is valid for the surface you launched. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Follow `docs/for-agent/verify-playtest.md`. For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
 
 ### cleanup
 
-Tear down instances this run started. Never kill by process name; kill what you started. Evidence survives. If `Engine.time_scale` was changed, restore it to `1` before cleanup finishes, and do not leave the game slowed down.
+Tear down instances this run started. Never kill by process name; kill what you started. Delete the per-test driver and other disposables on `run-cleanup.md`, then clear that list. Keep only artifacts the user requested as evidence. If `Engine.time_scale` was changed, restore it to `1` before cleanup finishes, and do not leave the game slowed down.

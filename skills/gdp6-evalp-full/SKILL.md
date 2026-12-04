@@ -5,7 +5,9 @@ description: Eval and playtest everything in a game project; every current gdp5 
 
 # evalp full
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-playtest-feel-fun` is included only when the feel-fun setting is true. The project rule calls this after a `/poteto-mode` task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-playtest-feel-fun` is included only when the feel-fun setting is true. `/game-dev-mode` calls this after the outer task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
+
+Scan-only evals and playtest reviewers may run in parallel. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. Shared-play rules still apply when the set uses one shared play.
 
 Read `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so.
 
@@ -14,7 +16,7 @@ The feature and systems playtests are a playtest pass or fail, not a compile or 
 ## callers and scope
 
 - **Direct call (the user invokes this skill).** **Full map** / whole game, not a blast radius.
-- **Main thread at full effort (the project `.mdc`, after a `/poteto-mode` task).** **Full map**, same as a direct call.
+- **`/game-dev-mode` at full effort (after the outer task).** **Full map**, same as a direct call.
 - **`/gdp6-evalp-ultimate` (final full test).** **Full map**, same as a direct call, on every playable surface that caller already named. After a fix, do not shrink the set to a blast radius.
 
 Tell each called skill which scope to use.
@@ -44,7 +46,7 @@ There is no default cap. Honor a cap only if the user declared one on this call,
 
 **A full eval pass** is only when `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` all passed, and `/gdp5-playtest-feel-fun` also passed when it is in the set (and any future gdp5 eval or playtest this skill includes also passed).
 
-**Go on** (if this skill was run alone or by the project rule: report the verdicts and leave the game working, and if the project rule called this skill also return to the already-running pstack playbook, at the next step; if `/gdp6-evalp-ultimate` called this skill: return the verdict to that caller, and do not return to the pstack playbook from here) only if:
+**Go on** (if this skill was run alone or by the project rule: report the verdicts and leave the game working, and if `/game-dev-mode` called this skill also finish the outer gdpstack wrap-up; if `/gdp6-evalp-ultimate` called this skill: return the verdict to that caller, and do not finish the outer wrap-up from here) only if:
 
 - `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or
 - cannot playtest happened in a playtest stage.

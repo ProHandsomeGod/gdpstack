@@ -7,6 +7,8 @@ description: Run a full pre-release eval and edit on a game project; inventory a
 
 Run this in the game project, not in the gdpstack plugin folder. This is the pre-release check and edit. The project rule also calls it after a task when main-thread effort is ultimate. It does not replace pstack's Shipping playbook. Do not use a blast radius here.
 
+Scan-only evals and playtest reviewers may run in parallel. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. Keep this skill's playtest-edit order: feature, then system, then feel-fun when on, then logic, then perf, then `/gdp6-evalp-full`. Within a stage, parallel is ok. Do not skip ahead in that edit order.
+
 Read `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Include `/gdp5-playtest-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true.
 
 The flow, in this order:
@@ -50,7 +52,7 @@ Evidence is the playtest plus notes. You may not skip a check, and you may not p
 
 Each called skill loops until its gate passes, or until it is unfixable or hits a declared cap. Each playtest skill's rounds are the author play pass, then `playtester`. Follow `docs/for-agent/verify-playtest.md`. Do not skip a skill or a stage that this run includes. If a skill or section is unfixable or hits a declared cap, go to the next step. Only cannot playtest stops the check immediately; do not start later playtest skills.
 
-When you call those skills from this check, they loop until their gate passes. They do not return to the pstack playbook. There is no default cap in any calling situation. If the user declared a cap when they called this command, this skill owns that cap.
+When you call those skills from this check, they loop until their gate passes. They return verdicts to this skill; they do not finish the outer wrap-up on their own. There is no default cap in any calling situation. If the user declared a cap when they called this command, this skill owns that cap.
 
 ## loop until all pass
 

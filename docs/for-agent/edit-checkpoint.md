@@ -26,7 +26,7 @@ if `git` is not available, say so and skip this path. do not invent a second bac
 
 ## snapshot
 
-the snapshot includes the game files and the map patches from that attempt (inventory, systems map, and feature map). exclude playtest videos, timing logs, and other playtest-recordings artifacts (under `.cursor/gdpstack/playtest-recordings/`, or an equivalent already used). do not include a remote.
+the snapshot includes the game files and the map patches from that attempt (inventory, systems map, and feature map). exclude playtest videos, timing logs, per-test drivers, and other disposable run artifacts listed on `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not include a remote.
 
 never `git push`, never add a remote, never create a GitHub repo, never force-push, and never rewrite the user's history.
 

@@ -17,7 +17,7 @@ Also check the layout against `docs/for-agent/map-storage.md`, including its nam
 
 The project rule does not call this skill after a task. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate`), eval the whole project. If a caller names a narrower scope, use that scope. Items outside it stay unevaled this run: name them, and do not treat them as passes.
 
-Completeness and consistency (a missing system, a second similar system, a system tied to one object, or a change that does not apply to all users) is this skill's job. `/gdp5-playtest-system` playtests whether systems work in play. `/gdp5-playtest-feature` playtests features and observable end states, and may fail if the feature map is incomplete; it is not the systems architecture consistency gate.
+Completeness and consistency (a missing system, a second similar system, similar-purpose systems that should be combined, a system tied to one object, or a change that does not apply to all users) is this skill's job. `/gdp5-playtest-system` playtests whether systems work in play. `/gdp5-playtest-feature` playtests features and observable end states, and may fail if the feature map is incomplete; it is not the systems architecture consistency gate.
 
 ## judge
 
@@ -30,10 +30,11 @@ Evaluate whether any system should be revamped. Judge against these systems goal
 - Systems are written once; everyone related uses the same system; no multiple similar systems.
 - Editing the attack mechanism means editing one system, and everyone's attack changes.
 - When a system is edited, added, or removed, that affects all related things (not one mob type getting a death effect while others stay unchanged).
+- Consistency across systems: if two systems have a similar purpose, they should be combined, or one should use or expand the other. Do not keep parallel near-duplicates.
 
 ## verdict
 
-Report what should be revamped: named systems, why, and the fork, object-tied, or inconsistent evidence. A consistency or structure fail is a named fail, not cannot playtest.
+Report what should be revamped: named systems, why, and the fork, object-tied, similar-purpose, or inconsistent evidence. A fail that is about combining or sharing systems must name those systems. A consistency or structure fail is a named fail, not cannot playtest. A worker then makes the minimum change.
 
 If nothing needs a revamp, the systems map is complete, and the layout checks hold, this eval passes.
 

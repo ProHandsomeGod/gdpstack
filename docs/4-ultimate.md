@@ -2,6 +2,8 @@
 
 `/gdp6-evalp-ultimate`. you may declare a loop cap when calling.
 
+inventory and system evals are scan-only and may run in parallel before edits. playtest reviewers may run in parallel within a stage behind `playtest-busy.md`. playtest-and-edit order stays sequential as below.
+
 the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
 ```mermaid

@@ -4,13 +4,13 @@
     "name": "macpie"
   },
   "metadata": {
-    "description": "Marketplace for the gdpstack plugin, a companion to pstack for any game project."
+    "description": "Marketplace for the gdpstack plugin. The game dev flow for any game project."
   },
   "plugins": [
     {
       "name": "gdpstack",
       "source": ".",
-      "description": "A companion to pstack for any game project.",
+      "description": "The game dev flow for any game project.",
       "logo": "assets/logo.png"
     }
   ]
