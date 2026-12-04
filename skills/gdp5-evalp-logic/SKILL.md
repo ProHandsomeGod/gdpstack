@@ -11,7 +11,7 @@ The code-logic eval is a project scan, like `/gdp5-eval-inventory` and `/gdp5-ev
 
 ## callers
 
-Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. This skill has no default cap. Honor a cap only if the user declared one on this call, or the outer caller that owns a declared cap. "Tried three times" is not unfixable. When this skill is inside a shared set and shared evidence was already captured for this round, run the code-logic eval on the scope, then eval the logic playtest from that evidence; do not replay, and do not spawn another `playtester`. Recapture only if the play or video missed info or was not enough to judge the logic checks; if still insufficient, fail. A recapture for missing evidence is the same round, not a new loop. After a fail and a fix, the next loop round is a new play and a new `playtester`.
+Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. This skill has no default cap. Honor a cap only if the user declared one on this call, or the outer caller that owns a declared cap. "Tried three times" is not unfixable. When this skill is inside a shared set and shared evidence was already captured for this round, run the code-logic eval on the scope, then eval the logic playtest from that evidence. Do not replay, and do not spawn another `playtester`. Recapture only if the play or video missed info or was not enough to judge the logic checks. If still insufficient, fail. A recapture for missing evidence is the same round, not a new loop. After a fail and a fix, the next loop round is a new play and a new `playtester`.
 
 - **When run alone.** Use the full map unless the user names a scope. This skill owns the loop: loop until both stages pass, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, fix that first. Do not start `/gdp4-more-fun` or `/gdp6-evalp-full` from this skill.
 - **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set (feature, system, perf, and logic; plus feel-fun only if that setting is true). Scope is the blast radius (same expansion rules as `/gdp5-playtest-feature`) when the project rule called this set after a task; full map on a direct `/gdp6-evalp-medium` call. Run the code-logic eval on that scope, then follow the shared play in `docs/for-agent/verify-playtest.md` for the logic playtest. Return the verdict so the caller can collect issues and re-run the set together. That caller owns the loop and go-on. If this skill fails, that caller fixes named logic issues and retries the set. Do not route a logic fail through `/gdp4-more-fun`.
@@ -32,11 +32,11 @@ Judge whether the code and the maps agree on expected behavior, and whether the 
 
 If this stage fails and this skill owns the loop (run alone), fix the named code-logic issues, then re-eval this stage. When a caller owns the loop, return the named issues so that caller can fix them and re-run.
 
-Cannot playtest is not a thing in this stage.
+Cannot playtest does not apply in this stage.
 
 ## stage 2: logic playtest
 
-Play the scope with the feature and system maps as the expected-behavior reference. This is a player's-perspective playtest. Focus on logics, including but not only:
+Play the scope with the feature and system maps as the expected-behavior reference. This is a player's-perspective playtest. Focus on logics, including:
 
 - Player's input aligns with the expected outcome.
 - Screen UI aligns with the game world (for example the map).

@@ -4,7 +4,7 @@
 
 a file is a candidate only if all three hold: it is useless for the project now, removing it will not affect the project, and it will not be used in the future. future-use cannot be proved by tests; it is a judgment from the maps, names, and staged or planned notes. when classification itself is unclear, treat the file as uncertain, not as obvious trash.
 
-scan is engine-aware. in Godot, do not treat `.import` or `.uid` files as independent trash without their source, and never candidate `project.godot`, export presets, or other engine project scaffolding. do not delete `.git`, LICENSE, README, Cursor or plugin scaffolding (`.cursor/` rules and skills, including gdpstack maps), engine project files, or anything a current feature or system still references.
+scan is engine-aware. in Godot, do not treat `.import` or `.uid` files as independent trash without their source, and never candidate `project.godot`, export presets, or other engine project scaffolding. do not delete `.git`, LICENSE, README, Cursor or plugin scaffolding (`.cursor/` rules and skills, including gdpstack maps), engine project files, or anything a current feature or system still uses.
 
 inventory unused objects are never obvious trash. they may be listed as uncertain candidates only if they also fail the future-use test, and they wait for the user.
 

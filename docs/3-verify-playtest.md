@@ -1,8 +1,8 @@
 # verify playtest
 
-game's feature map **`verify-<game>`**, a skill generated for this game. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
+`verify-<game>` is the playtest bind for this game, the same way pstack's `verify-<app>` binds to a software project. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
 
-this is the bind, the same way pstack's `verify-<app>` binds to a software project. the flow:
+the flow:
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
   D --> F
   E --> F
   F -->|not ready| X[fail closed]
-  F -->|ready| G{agent know how to play the game?}
+  F -->|ready| G{does the agent know how to play?}
   G -->|no| I[figure out how to play]
   I -->|figured out| H{feature, system, feel-fun, logic, or perf?}
   I -->|can't| X
@@ -50,6 +50,6 @@ this flow is for both the author play pass and the `playtester` pass, independen
 
 store videos, notes, and timing logs in a temporary project location such as `.cursor/gdpstack/playtest-recordings/` (or an equivalent already used if one exists).
 
-delete each video and each timing log after the pass is made, unless the user requested.
+delete each video and each timing log after the pass, unless the user asked to keep them.
 
 feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md).

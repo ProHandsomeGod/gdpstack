@@ -14,7 +14,7 @@ The feature map lives under `.cursor/skills/verify-<game>/`. Do not invent a sec
 ## read and present
 
 1. Find the generated `verify-<game>` skill in this project. Always start at its feature-map index if it exists. Open only the path you need (mid-indexes in that folder, then the feature file in `leaves/`). Do not read every feature file.
-2. Present the current index (types and paths), not every feature body. Tell the caller how to open a branch. If the map is still a single index with entries in it, or an index of features with no type split yet, present the index, then what each feature is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
+2. Present the current index (types and paths), not every feature body. Tell the caller how to open a branch. If the map is still a single index with entries in it, or an index of features with no type split yet, present the index. Then present what each feature is, how to reach it, how to drive it, and what observable end state proves it, when those are written.
 3. Do not invent features or end states in the reply to make the map look complete.
 
 ## if it is missing or incomplete

@@ -5,11 +5,11 @@ description: Eval and playtest everything in a game project; every current gdp5 
 
 # evalp full
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything: every current gdp5 eval and playtest skill, and every future gdp5 eval and playtest will be included here when added, except `/gdp5-playtest-feel-fun` is included only when the feel-fun setting is true. The project rule calls this after a `/poteto-mode` task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-playtest-feel-fun` is included only when the feel-fun setting is true. The project rule calls this after a `/poteto-mode` task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
 
 Read `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so.
 
-The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet; judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. The inventory and systems evals are architecture evals, not playtests. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
+The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. The inventory and systems evals are architecture evals, not playtests. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
 
 ## callers and scope
 
@@ -25,14 +25,14 @@ Run these two phases, in this order. When a new gdp5 eval or playtest is added, 
 
 ### 1. eval inventory, then systems (sequential loop)
 
-Cannot playtest is not a thing in the eval stage. An incomplete inventory, feature map, or systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-inventory`, `/gdp3-update-feature-map`, or `/gdp3-update-system-map`, then continue the eval.
+Cannot playtest does not apply in the eval stage. An incomplete inventory, feature map, or systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-inventory`, `/gdp3-update-feature-map`, or `/gdp3-update-system-map`, then continue the eval.
 
 1. Call `/gdp5-eval-inventory` first, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-inventory` when that is the remedy, then re-eval that section. Loop until the inventory eval passes, or until unfixable or a declared cap.
 2. Then call `/gdp5-eval-system`, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, fix the named issues, including running `/gdp4-revamp-system` when that is the remedy, then re-eval that section. Loop until the systems eval passes, or until unfixable or a declared cap. Start the systems eval even if the inventory eval did not pass; that is not an inventory pass, and not a full eval pass.
 
 ### 2. playtest feature, system, feel fun, perf, and logic at the same time (simultaneous loop)
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true: the same round, not sequential "feature must pass before system starts." The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
 Collect named issues from the set, fix them, then re-run the set together. After a feel-fun fail, and only if feel-fun is in the set, run `/gdp4-more-fun` and then re-run the set. The playtest phase passes only when every skill in the set passes.
 

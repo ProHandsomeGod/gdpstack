@@ -24,7 +24,7 @@ Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When 
 
 Use `verify-<game>` to launch a real renderer and drive. On a full map, measure the playable surfaces in that map. On a blast radius, measure the surfaces in the radius; surfaces outside the radius stay untested this run: name them, and do not treat them as passes.
 
-Measure frame time, hitches, and load spikes in real time. Capture an in-engine timing log on the same run; do not invent a logger API. Evidence is the testing notes plus that log, not a video. The log is the instrument; the notes say what was going on when a hitch or spike showed up. If the project declares a budget, use that budget. If it does not, do not invent a numeric cap; fail only on unplayable hitches or sustained drops. A short spike that stays playable is not a fail against an undeclared budget.
+Measure frame time, hitches, and load spikes in real time. Capture an in-engine timing log on the same run; do not invent a logger API. Evidence is the testing notes plus that log, not a video. The log is the instrument; the notes say what was going on when a hitch or spike showed up. If the project declares a budget, use that budget. If it does not, do not invent a numeric cap. Fail only on unplayable hitches or sustained drops. A short spike that stays playable is not a fail against an undeclared budget.
 
 ## each round: two stages
 

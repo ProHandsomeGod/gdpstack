@@ -10,7 +10,7 @@ flowchart TD
     B --> C[play the scope thoroughly]
     C --> D[judge oracle and lenses]
     D --> E{feel and fun pass?}
-    E -->|no| F["/gdp4-more-fun: maximize in scope"]
+    E -->|no| F["/gdp4-more-fun: in scope"]
     F --> G["/gdp2-what-happened, patch maps"]
     G --> A
     E -->|yes| H[passed, with diagnosis]
@@ -39,9 +39,9 @@ it always returns a diagnosis: game type, N/A list, strengths to protect, named 
 
 ## improve
 
-`/gdp4-more-fun` is a maximize pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone). improve is two waves: suitable psychology- and HCI-informed lever changes, then a creative "make it a LOT more fun" pass in the same scope. both waves protect listed strengths, and skip N/A and the do-not-use list.
+`/gdp4-more-fun` is a pass on that scope, not one juice change. it starts from the diagnosis (or builds one if you called it alone). improve is two waves: suitable psychology and HCI informed lever changes, then a creative "make it a LOT more fun" pass in the same scope. both waves protect listed strengths, and skip N/A and the do-not-use list.
 
-in a containing flow, and only when feel-fun is in that flow, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further maximize after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
+in a containing flow, and only when feel-fun is in that flow, it runs only after a feel or fun fail, then the playtest set re-runs until the gate passes, or until unfixable or a declared cap. a further run after a pass happens only when you call `/gdp4-more-fun`, or ask to improve a system or the whole game.
 
 ## lenses
 
@@ -49,7 +49,7 @@ almost always: control and embodiment; readability and attribution; interface fr
 
 only if the scope has them: character or social presence; real authorship or construction; randomness as variety or fairness, not as compulsion; encounter or session closure.
 
-maximizing from a psychological perspective means deepening feel, mastery, authorship, and the real loop, not stacking retention hooks.
+psychological perspective, deepening feel, mastery, authorship, and the real loop, do not stack retention hooks.
 
 ## in the default flow
 

@@ -2,7 +2,7 @@
 
 start with `/poteto-mode` + what you want.
 
-this is the default per-task flow. after edits, call `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout). the post-task hook then follows [settings](1-settings.md): light stops there; medium runs the shared playtest set on the blast radius; full runs `/gdp6-evalp-full`; ultimate runs `/gdp6-evalp-ultimate`. feel-fun is in those hooks only when that setting is on.
+this is the default per-task flow. after edits, call `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout). the post-task hook then follows [settings](1-settings.md): light stops there; medium runs `/gdp6-evalp-medium` on the blast radius; full runs `/gdp6-evalp-full`; ultimate runs `/gdp6-evalp-ultimate`. feel-fun is in those hooks only when that setting is on.
 
 `/gdp5-eval-inventory` and `/gdp5-eval-system` stay callable on their own, and are not on the medium hook. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
 
@@ -12,31 +12,34 @@ the medium playtests run all criteria in the set at once from one shared play; s
 flowchart TD
     A["/poteto-mode"] --> B["matches a pstack playbook"]
     B --> C[asks for control skills]
-    C --> D["project .mdc"]
+    C --> D["project .mdc rebinds control-ui, control-cli to verify-game"]
     subgraph gdpstack["gdpstack"]
-        D --> D1["rebinds control-ui, control-cli to verify-game"]
-        D --> D2[check what exists for reuse/extend]
-        D --> D3[etc.]
-        D1 & D2 & D3 --> F["do the tasks"]
+        D --> F["do the assigned task, under in-task rules"]
         F --> WH["/gdp2-what-happened"]
         WH --> UM["patch affected map entries"]
         UM --> HOOK{"post-task hook by main thread effort"}
-        subgraph verify-game["verify-game: playtests"]
-        HOOK -->|medium| S3{"playtest set"}
+        HOOK -->|medium| MED["/gdp6-evalp-medium on the blast radius"]
         HOOK -->|full| FULL["/gdp6-evalp-full"]
         HOOK -->|ultimate| ULT["/gdp6-evalp-ultimate"]
-            S3 -->|failed| S3FIX[fix named issues]
-            S3FIX --> S3
-        end
+        MED -->|failed| MFIX[fix named issues]
+        MFIX --> MED
+        FULL -->|failed| FFIX[fix named issues]
+        FFIX --> FULL
+        ULT -->|failed| UFIX[fix named issues]
+        UFIX --> ULT
     end
-    HOOK -->|light| REV["return to the pstack playbook"]
-    S3 -->|cannot playtest| REV
-    S3 -->|done| REV
-    FULL --> REV
-    ULT --> REV
+    HOOK -->|light| REV["return to the already-running pstack playbook"]
+    MED -->|cannot playtest| REV
+    MED -->|done| REV
+    FULL -->|cannot playtest| REV
+    FULL -->|done| REV
+    ULT -->|cannot playtest| REV
+    ULT -->|done| REV
 ```
 
-when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs perf, logic, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+"done" means a full pass, or go on as not a full pass on unfixable or a declared cap. when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs perf, logic, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+
+if a mutating attempt broke a game that used to play, restore first. cannot playtest is not the exit after a successful restore. do not stop `/poteto-mode`.
 
 there is no default cap. the main thread still returns so work does not hang. details in [verify playtest](3-verify-playtest.md). effort and the feel-fun flag are in [settings](1-settings.md).
 
@@ -45,7 +48,7 @@ there is no default cap. the main thread still returns so work does not hang. de
     - an object used more than once becomes a reusable object.
     - a distinct system is its own system, not a script tied to one object.
     - write a system once. everyone related uses it. editing it changes all users.
-    - the systems map list every system. add a new system there before writing it.
+    - the systems map lists every system. add a new system there before writing it.
     - the inventory lists every reusable object. add a new one there when you make it.
     - it does not use text when a visual, audio, or alternative can say the same thing.
     - before a mutating edit, the agent checkpoints and may roll back if the game breaks. see [edit checkpoint](1-edit-checkpoint.md).

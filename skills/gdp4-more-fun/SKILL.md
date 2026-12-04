@@ -11,17 +11,17 @@ Leave the game working. It launches and is playable. This is not a feature, feel
 
 ## scope
 
-Use the same scope as the `/gdp5-playtest-feel-fun` run that produced the diagnosis, or take the scope from the user if this skill was called directly: blast radius, one named system, feature, or slice, or the whole game. Stay inside that scope. Do not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
+Use the same scope as the `/gdp5-playtest-feel-fun` run that produced the diagnosis. If this skill was called directly, take the scope from the user: blast radius, one named system, feature, or slice, or the whole game. Stay inside that scope. Do not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
 
 ## before you edit
 
-If `/gdp5-playtest-feel-fun` returned a diagnosis, start from it. If this skill was run with no diagnosis, play or review the current game in the scope enough to build the same kind of diagnosis (game type, N/A list, strengths to protect, named weaknesses, fitting levers). Call `/gdp2-view-feature-map`, `/gdp2-view-inventory`, and `/gdp2-view-system-map` if you need the current indexes. Do not start a systems or inventory architecture revamp from this skill; those are `/gdp4-revamp-system` and `/gdp4-revamp-inventory`, unless a fun change has to move wiring or extract a reusable object.
+If `/gdp5-playtest-feel-fun` returned a diagnosis, start from it. If this skill was run with no diagnosis, play or review the current game in the scope enough to build the same kind of diagnosis (game type, N/A list, strengths to protect, named weaknesses, fitting levers). Call `/gdp2-view-feature-map`, `/gdp2-view-inventory`, and `/gdp2-view-system-map` if you need the current indexes. Do not start a systems or inventory architecture revamp from this skill. Those are `/gdp4-revamp-system` and `/gdp4-revamp-inventory`, unless a fun change has to move wiring or extract a reusable object.
 
 ## start from the fail
 
 If `/gdp5-playtest-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
 
-If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true; follow `docs/for-agent/settings.md`. A direct call still runs.
+If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true. Follow `docs/for-agent/settings.md`. A direct call still runs.
 
 ## revamp the game
 

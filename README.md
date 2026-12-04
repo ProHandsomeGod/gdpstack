@@ -9,7 +9,7 @@ achieve a high level of automation for big projects, with:
 - systems consistency for no redundant, related share the same system.
 - auto evaluation to fix issues before you notice.
 
-The workflow involves creative edits and edits to address observed issues; to ensure project safety, please use Git for version control.
+The workflow involves creative editiong and observed issue fixing; to ensure project safety, please use Git for version control.
 
 ### good for
 - indie dev.
@@ -39,7 +39,7 @@ The workflow involves creative edits and edits to address observed issues; to en
 - `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
 - `/gdp6-evalp-ultimate` for strict and heavy gameplay eval and edit.
 
-If you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens and have better results, depends on your purpose).
+if you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens and have better results, depends on your purpose).
 
 ## work flow
 

@@ -13,7 +13,7 @@ Understand both the single-file and the type-tree shapes. Unused, if present, is
 
 ## read and present
 
-1. Always start at `.cursor/gdpstack/inventory/inventory.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `inventory/` folder, including all of `leaves/`. If that home is missing but the old root `.cursor/gdpstack/inventory.md` is still beside the folder, say the root is at the old location, point to `/gdp3-update-inventory`, and you may present that file so the caller is not stuck. Do not migrate from this skill.
+1. Always start at `.cursor/gdpstack/inventory/inventory.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `inventory/` folder, including all of `leaves/`. If that home is missing but the old root `.cursor/gdpstack/inventory.md` is still beside the folder, say the root is at the old location and point to `/gdp3-update-inventory`. You may present that file so the caller is not stuck. Do not migrate from this skill.
 2. Present the current index (types and paths), not every leaf body. Tell the caller how to open a branch. If the map is still a single entry file, present the index, then the per-object entries (Where, What it is, Users, Variants, Exceptions or notes).
 3. Do not invent entries in the reply to make the inventory look complete.
 

@@ -14,7 +14,7 @@ flowchart TD
   D --> F
   E --> F
   F -->|not ready| X[fail closed]
-  F -->|ready| G{agent know how to play the game?}
+  F -->|ready| G{does the agent know how to play?}
   G -->|no| I[figure out how to play]
   I -->|figured out| H{feature, system, feel-fun, logic, or perf?}
   I -->|can't| X

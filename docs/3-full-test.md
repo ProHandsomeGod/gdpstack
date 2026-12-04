@@ -19,7 +19,7 @@ flowchart TD
         P --> PF["/gdp5-playtest-feature"]
         P --> PS["/gdp5-playtest-system"]
         P --> FUN["/gdp5-playtest-feel-fun, if on"]
-        P --> PERF["/gdp5-playtest-performence"]
+        P --> PERF["/gdp5-playtest-perf"]
         P --> LOGIC["/gdp5-evalp-logic"]
     end
     PF & PS & FUN & PERF & LOGIC --> R{all in the set passed?}
@@ -41,6 +41,6 @@ rounds and go on:
 - go on only if `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or cannot playtest happened in a playtest stage.
 - perf, logic, and feel and fun when feel-fun is in the set, are part of the simultaneous playtest loop, and a full skill pass needs them too. if they have not passed, but inventory, system, and feature eval and playtest have, go on as not a full pass only on unfixable or a declared cap.
 
-those skills stay callable on their own. `/gdp6-evalp-medium` is the playtest group without inventory or systems eval.
+the gdp5 skills stay callable on their own. `/gdp6-evalp-medium` is the playtest group without inventory or systems eval.
 
 `/gdp5-playtest-perf` measures frame time, hitches, and load spikes. procedure is in that skill. evidence is notes plus an in-engine timing log, not video. play, take evidence, then eval; playtester call, verdict, and that flow are in [verify playtest](3-verify-playtest.md).

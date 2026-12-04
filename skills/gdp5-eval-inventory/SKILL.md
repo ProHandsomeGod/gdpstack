@@ -5,7 +5,7 @@ description: Read the game project and evaluate whether anything should be a reu
 
 # eval inventory
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of reusable-object composition. It is not a playtest, and not a compile. Do not yourself revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-inventory`.
+Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of reusable-object composition. It is not a playtest, and not a compile. Do not revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-inventory`.
 
 ## read first
 
@@ -15,7 +15,7 @@ The inventory must list every reusable object in the project, not a sample. In G
 
 Also check the layout against `docs/for-agent/map-storage.md`, including its named fails. Unused pointers must be accurate, unused is not a root type, and `unused.md` is in the inventory top folder, not in `leaves/`. Point to `/gdp3-update-inventory`, and do not silently pass. If `/gdp6-evalp-full` or `/gdp6-evalp-ultimate` called this skill, complete and repair the inventory with the same procedure as `/gdp3-update-inventory`, then continue this eval.
 
-The project rule does not call this skill after a task. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate`), eval the whole project. If a caller names a narrower scope, use that scope; items outside it stay unevaled this run: name them, and do not treat them as passes.
+The project rule does not call this skill after a task. When this skill is run alone, or when the caller asked for the full map (a direct call of `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate`), eval the whole project. If a caller names a narrower scope, use that scope. Items outside it stay unevaled this run: name them, and do not treat them as passes.
 
 ## judge
 

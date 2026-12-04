@@ -36,7 +36,7 @@ Every reusable object in this project must appear in the index below. Add a new 
 ```
 
 4. An incomplete inventory is not done. Do not finish until every reusable object you found is in exactly one type leaf, or in the single file if that allowed shape is in use. Do not list objects in a typed root.
-5. After reconciling, apply the split and merge rules in `docs/for-agent/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/inventory/inventory.md`, indexes stay in that folder, files that list objects are in `leaves/`, there is no leftover root beside the folder and no nested type directories, and a previous flat all-files-in-the-top-folder layout has been moved into that shape. Keep `unused.md` in that top folder as pointers only, not a root type, and not in `leaves/`.
+5. After reconciling, apply the split and merge rules in `docs/for-agent/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/inventory/inventory.md`. Indexes stay in that folder. Files that list objects are in `leaves/`. There is no leftover root beside the folder and no nested type directories. Move a previous flat all-files-in-the-top-folder layout into that shape. Keep `unused.md` in that top folder as pointers only, not a root type, and not in `leaves/`.
 
 ## after writing
 

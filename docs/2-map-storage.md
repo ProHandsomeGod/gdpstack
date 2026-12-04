@@ -70,7 +70,7 @@ setup does not split or merge, and does not edit old root or old flat layout; th
 
 ## budgets
 
-split a leaf when it goes over 30 objects; merge a subtype layer when the objects under it below 15.
+split a leaf when it goes over 30 objects; merge a subtype layer when the objects under it fall below 15.
 
 for the feature map, collapse only the type layer.
 
@@ -80,7 +80,7 @@ for the feature map, collapse only the type layer.
 
 ## writers
 
-`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map`n. after an edit, patch only the affected entries and their index path (including a local 30/15 split or merge of that leaf). a full `/gdp3-update-*` is for completeness, migration, and repair. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes. if a tree still uses the old shape , the next update repairs it.
+`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map`. after an edit, patch only the affected entries and their index path (including a local 30/15 split or merge of that leaf). a full `/gdp3-update-*` is for completeness, migration, and repair. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes. if a tree still uses the old shape, the next update repairs it.
 
 ```mermaid
 flowchart LR

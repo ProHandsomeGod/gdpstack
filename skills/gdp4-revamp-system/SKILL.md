@@ -7,7 +7,7 @@ description: Revamp the current game so systems are distinct, written once, and 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game so systems are distinct, written once, and used by everyone related. It is not only an edit of the systems-map markdown.
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, the systems-map gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. Or point to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, the systems-map gate is `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`. Point to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 ## before you edit
 
@@ -20,7 +20,7 @@ A new system must be added to the systems map before it is written. That is the 
 Refactor the game toward these systems goals:
 
 - Distinct systems in a big project, and consistency between systems.
-- Systems can be edited easily without needing to read or edit other systems.
+- You can edit a system without reading or editing other systems.
 - Dodge, walk, attack, buffs, and features that may be used by multiple objects must not be written in a single script tied to a single object.
 - Each feature is distinctly editable.
 - Systems are written once; everyone related uses the same system; no multiple similar systems.
@@ -40,6 +40,6 @@ Before this mutating attempt, take one snapshot. If the attempt breaks playabili
 
 ## after the edit
 
-Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then patch affected systems-map entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-system-map` only when the systems map is missing, known-incomplete, or still on an old layout. If the edit also created or extracted reusable objects, patch those inventory entries the same way; call a full `/gdp3-update-inventory` only when that map is missing, known-incomplete, or still on an old layout.
+Call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain after the final tree is settled. Then patch affected systems-map entries and their index path, including a local 30/15 split or merge of that leaf. Follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-system-map` only when the systems map is missing, known-incomplete, or still on an old layout. If the edit also created or extracted reusable objects, patch those inventory entries the same way. Call a full `/gdp3-update-inventory` only when that map is missing, known-incomplete, or still on an old layout.
 
 Show the updated systems map in your reply (the update skill already lists the index, not every leaf body). Say what you changed in the game. If a playtest is needed, point to `/gdp5-eval-system`, then `/gdp5-playtest-system`, then `/gdp5-playtest-feature`, or `/gdp6-evalp-full`.

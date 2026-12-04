@@ -12,7 +12,7 @@ if something can be placed or tuned in the engine's scene, put it there. do not 
 ```mermaid
 flowchart TD
     A[before any edit] --> B["/gdp2-view-inventory"]
-    B --> C{what this task change?}
+    B --> C{what does this task change?}
     C -->|existing reusable object| D[place and tune / reuse it]
     C -->|can be placed or tuned in the scene| P[place it there, do not generate from code]
     C -->|should be reusable, or used more than once| E[extract, add to the inventory]

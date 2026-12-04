@@ -12,7 +12,7 @@ the systems map lists every system in the project. enter it at `.cursor/gdpstack
 ```mermaid
 flowchart TD
     A[before any edit] --> B["/gdp2-view-system-map"]
-    B --> C{what this task change?}
+    B --> C{what does this task change?}
     C -->|existing system| D[edit only that system]
     C -->|new user, or a similar system exists| E[wire the existing system]
     C -->|new distinct system| F[add it to the map, then implement]

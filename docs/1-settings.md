@@ -7,7 +7,7 @@ two project settings, stored at `.cursor/gdpstack/settings.md`. change them with
   - default false.
 - main thread effort: light, medium, full, or ultimate.
   - light: after the task, no eval or playtest. `/gdp2-what-happened` and the map patch still run.
-  - medium: after the task, all playtests in one shared set on the blast radius.
+  - medium: after the task, `/gdp6-evalp-medium` on the blast radius.
   - full: after the task, `/gdp6-evalp-full`.
   - ultimate: after the task, `/gdp6-evalp-ultimate`.
   - default medium.

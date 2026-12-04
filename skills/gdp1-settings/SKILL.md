@@ -12,7 +12,7 @@ Allowed values, defaults, and what each setting does are in `docs/for-agent/sett
 
 ## observe first
 
-If `.cursor/gdpstack/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults (feel-fun eval and edits: false; main thread effort: medium) and say so.
+If `.cursor/gdpstack/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults and say so. Defaults are feel-fun eval and edits false, and main thread effort medium.
 
 ## ask
 

@@ -1,6 +1,6 @@
 # ultimate check & edit
 
-`/gdp6-evalp-ultimate`, you may declare loop cap when calling.
+`/gdp6-evalp-ultimate`. you may declare a loop cap when calling.
 
 the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
@@ -14,7 +14,7 @@ flowchart TD
     SR --> S
     S -->|"passed || unfixable || declared cap"| U["/gdp3-update-feature-map, /gdp3-update-inventory, /gdp3-update-system-map"]
     U --> FG1{"/gdp5-playtest-feature: full map"}
-    subgraph verify-game["verify-game: playtests"]
+    subgraph playtestEdit["playtest-and-edit"]
         FG1 -->|failed| FFIX[fix named issues]
         FFIX --> FG1
         FG1 -->|"passed || unfixable || declared cap"| PS{"/gdp5-playtest-system: full map"}
@@ -43,10 +43,10 @@ flowchart TD
     S3 -->|all sections passed| OK["passed"]
 ```
 
-since edits made during testing processes could affect the results of other tests, a full test covering all items is scheduled for the final stage.
+edits during earlier playtests can change later results, so the final stage is a full test of everything this run includes.
 
 logic is its own playtest-and-edit section immediately before perf, not gated by feel-fun. perf is its own playtest-and-edit section immediately before that last stage, not gated by feel-fun. that last stage is `/gdp6-evalp-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest this run includes, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
 
 the release check passes only if every section this run included passed: inventory eval, systems eval, and all playtest sections.
 
-hitting unfixable or a declared cap is not a pass for that section and not a release pass, even if later sections pass. only cannot playtest should direct quit.
+hitting unfixable or a declared cap is not a pass for that section and not a release pass, even if later sections pass. only cannot playtest stops the check immediately.
