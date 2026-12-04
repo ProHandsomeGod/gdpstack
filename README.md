@@ -2,6 +2,8 @@
 
 the game dev flow for any game project. ~~definitely not referencing gstack or pstack. ><~~
 
+core concept is auto project maps -> modify -> playtest evaluation.
+
 ## goal
 achieve a high level of automation for big projects, with:
 - index mapping for structure and memory control.
@@ -66,11 +68,11 @@ flowchart TD
 ```
 
 above is simplified flow. for more details, files in /docs:
-- [main work flow](docs/1-work-flow.md): `/game-dev-mode` outer, optional `/poteto-mode` inner.
-- [[1, 2] inventory](docs/2-inventory.md): every reusable object (in Godot: node scenes, in Unity: prefabs, etc.).
-- [[1, 2] systems map flow](docs/2-systems-map.md): every system in the project.
-- [[1, 2] feature map](docs/2-feature-map.md): how player control the game.
-- [[1, 2] map storage](docs/2-map-storage.md): how the three maps are stored when they get large.
+- [[1, 2, 3] main work flow](docs/1-work-flow.md): `/game-dev-mode` outer, optional `/poteto-mode` inner.
+- [[2, 3] map storages](docs/2-map-storage.md): how the three maps are stored when they get large.
+- [[2, 3] inventory](docs/2-inventory.md): every reusable object (in Godot: node scenes, in Unity: prefabs, etc.).
+- [[2, 3] systems map](docs/2-systems-map.md): every system in the project.
+- [[3] feature map](docs/2-feature-map.md): how player control the game.
 - [[2, 3] edit checkpoint](docs/1-edit-checkpoint.md): before an edit, local git snapshot; roll back if the game breaks. does not need GitHub.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of what changed, the purpose, and the blast radius.
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>` is the playtest bind.
@@ -95,7 +97,7 @@ above is simplified flow. for more details, files in /docs:
 ### main flow (1)
 - [`/game-dev-mode`](skills/game-dev-mode/SKILL.md).
 ### initial (5)
-- [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) for one shot setup or update (setup, proj-verify, map updates).
+- [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) for one shot setup or update (setup, proj verify, map updates).
 - [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) for mdc and initial setup (`.cursor/rules/gdpstack.mdc`, inventory, system map, settings, project rules).
 - [`/gdp1-setup-proj-verify`](skills/gdp1-setup-proj-verify/SKILL.md) for agent gameplay setup (`.cursor/skills/verify-<game>/`).
 - [`/gdp1-settings`](skills/gdp1-settings/SKILL.md) to set if flows eval and improve fun; main thread effort; project rules.
