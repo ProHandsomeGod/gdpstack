@@ -131,7 +131,7 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, update the maps, then playtest and edit features, systems, fun, logic, and performance at the same time.
 - [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then perform an extra full eval.
 
-loops on edits until [all pass] or [>3 loops & agent determined unfixable] as default, you may set a cap on call to prevent inf loop.
+loops on edits until [all pass] or [agent determined unfixable] as default, you may set a cap on call to prevent ~~ultra rare~~ inf loop.
 
 ## agents (2)
 
@@ -144,7 +144,7 @@ this plugin was developed and tested with:
 - Cursor
 - Godot (with mcp)
 
----
+## ex
 
 happy game development!
 
