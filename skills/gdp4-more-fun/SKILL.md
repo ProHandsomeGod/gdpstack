@@ -9,6 +9,8 @@ Run this in the game project, not in the gdpstack plugin folder. This skill reva
 
 Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
+When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
+
 ## scope
 
 Use the same scope as the `/gdp5-playtest-feel-fun` run that produced the diagnosis. If this skill was called directly, take the scope from the user: blast radius, one named system, feature, or slice, or the whole game. Stay inside that scope. Do not invent a new meta-progression, companion, or economy layer just because those are psychological tools.

@@ -7,13 +7,15 @@ description: After a stage that edited the game or its maps, present a table of 
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only presents what the current stage changed. Do not modify the project, and do not modify the inventory, systems map, or feature map.
 
-Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, and `/gdp4-trash-clean` (after isolate-to-holding or a restore, not again after confirm-delete of holding copies). `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` call it after each edit section that changed something. `/game-dev-mode` calls it after edits and before the post-task hook (playtest or eval, if that effort has one), only when `.cursor/gdpstack/inner-loop.md` does not exist. The project `.mdc` does not auto-run this skill after every task. Main writes the section headings, then publishes the report from worker and reviewer notes. Main does not rewrite those sections. A user can also run it anytime after an edit.
+Call this after every stage that edited the game or its maps. It is hooked at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, and `/gdp4-trash-clean` (after isolate-to-holding or a restore, not again after confirm-delete of holding copies). `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` call it after each edit section that changed something. `/game-dev-mode` calls it after edits and before the post-task hook (playtest or eval, if that effort has one), only when `.cursor/gdpstack/inner-loop.md` does not exist. The project `.mdc` does not auto-run this skill after every task. Main outputs this report from worker and reviewer notes under the run's headings. Main does not rewrite those sections. A user can also run it anytime after an edit.
 
 ## present the table
 
+For every output to the user: no jargon unless really necessary, and speak coherently. State simply and concisely, like one human talking to another. Do not turn the report into a joke. Do not invent a new table format if one already exists. Follow `docs/for-agent/coordinator.md` when this skill is called from a multi-job flow.
+
 If nothing was edited in the current stage, say so clearly and stop. Do not invent rows.
 
-Main writes the section headings first. Then publish the table from notes. Do not rewrite worker or reviewer content beyond placing it under those headings.
+Main publishes the table from notes under the run's headings. Do not rewrite worker or reviewer content beyond placing it under those headings.
 
 Otherwise output a markdown table with three columns:
 

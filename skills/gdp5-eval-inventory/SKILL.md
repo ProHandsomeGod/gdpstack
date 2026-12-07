@@ -5,11 +5,13 @@ description: Read the game project and evaluate whether anything should be a reu
 
 # eval inventory
 
+When a multi-job caller runs this skill, the invoking thread runs this eval procedure. Fixes and revamps spawn `worker` on the caller. Follow `docs/for-agent/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them (completeness repair or a full-map reconcile may).
+
 Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of reusable-object composition. It is not a playtest, and not a compile. Do not revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-inventory`.
 
 ## read first
 
-Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory/inventory.md`. Understand both the single-file and the type-tree shapes. This skill may then read the whole tree including `leaves/` when reconciling or checking completeness. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
+Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory/inventory.md`. Understand both the single-file and the type-tree shapes. A scoped check starts at the index and opens only the path it needs. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
 
 The inventory must list every reusable object in the project, not a sample. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. Layout, split, and read rules are in `docs/for-agent/map-storage.md`. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass.
 

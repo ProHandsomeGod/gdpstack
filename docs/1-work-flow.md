@@ -13,8 +13,8 @@ the medium playtests run all criteria in the set at once from one shared play; s
 ```mermaid
 flowchart TD
     A["/game-dev-mode"] --> R["read settings, project-rules, and gdpstack rules"]
-    R --> B["main spawns worker agents"]
-    B --> C{"effort gate and pstack?"}
+    R --> B["main spawns worker"]
+    B --> C{"worker effort gate and pstack?"}
     C -->|light, or no pstack, or easy fast task on medium/full| D["worker does the task"]
     C -->|medium/full hard task, or ultimate, with pstack| E["write .cursor/gdpstack/inner-loop.md"]
     E --> F["/poteto-mode task"]
@@ -59,13 +59,13 @@ there is no default cap. the main thread still finishes so work does not hang. d
 
 an easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task.
 
-if pstack is not available, the worker agent always does the task without `/poteto-mode`, at every effort. Opening a PR stays inside the untouched `/poteto-mode` playbook when that child runs. later outer-hook fixes land on that PR or on a follow-up. `/game-dev-mode` does not open a PR of its own.
+if pstack is not available, the worker agent always does the task without `/poteto-mode`, at every effort. Opening a PR happens only on the original task inside `/poteto-mode`. later poteto runs still verify, and they do not open a PR. later outer-hook fixes land on that PR or on a follow-up. `/game-dev-mode` does not open a PR of its own.
 
 ## roles
 
-- main only delegates. it writes section headings for `/gdp2-what-happened`, publishes that report from notes, owns scheduling, and does not review or edit.
-- worker is the `worker` agent in `agents/worker.md`. main spawns it for the task, for map patches, and for hook fixes. it reads settings, project-rules, and gdpstack rules on spawn, then does the assigned work (and `/poteto-mode` when gated). only one editing worker at a time.
-- reviewer is the eval and playtest path, including `playtester` where already used. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
+- main only does the coordinator duties: writes a `# heading` before each state, writes the todo list after the rules read, confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. it owns scheduling, and does not review or edit. see [coordinator](for-agent/coordinator.md) (agents use that path).
+- worker is the `worker` agent in `agents/worker.md`. main spawns it for the task, for map patches, for hook fixes, and for fixes of named issues. it reads settings, project-rules, gdpstack rules, and maps on spawn, applies the effort gate, then does the assigned work (and `/poteto-mode` when gated). Opening a PR happens only on the original task. only one editing worker at a time.
+- reviewer is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. scan evals run as those gdp5 skill procedures on the invoking thread. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
 
 scan-only evals and playtest reviewers may run in parallel. before driving the game, a playtest subagent checks `.cursor/gdpstack/playtest-busy.md`: if it exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. prep work may run in parallel before taking the marker. ultimate's playtest-edit order stays: feature, then system, then feel-fun if on, then logic, then perf, then `/gdp6-evalp-full`. within a stage, parallel is ok. do not skip ahead in that edit order.
 
@@ -84,6 +84,6 @@ scan-only evals and playtest reviewers may run in parallel. before driving the g
 
 - during the eval:
     - at medium, `/game-dev-mode` only playtests the blast radius (feature, system, perf, and logic; plus feel-fun if that setting is on). it does not auto-run inventory or systems eval.
-    - the main agent and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
+    - the calling skill and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun: see [feel and fun](3-feel-fun.md).

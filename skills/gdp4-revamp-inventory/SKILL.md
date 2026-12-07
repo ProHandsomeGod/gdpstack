@@ -9,6 +9,8 @@ Run this in the game project, not in the gdpstack plugin folder. This skill reva
 
 Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. If a playtest is needed after a structural change, point to `/gdp5-eval-inventory`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
+When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
+
 ## before you edit
 
 Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory/inventory.md`. Understand both the single-file and the type-tree shapes in `docs/for-agent/map-storage.md`. If you need a specific object, start at the root index and open only the needed path (the leaf in `leaves/`). If the inventory is missing or incomplete, call `/gdp3-update-inventory` first so you are working from a complete index. Call `/gdp2-view-system-map` if you need to see which systems objects wire, but do not start a systems refactor from this skill; that is `/gdp4-revamp-system`.

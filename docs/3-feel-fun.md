@@ -2,7 +2,7 @@
 
 `/gdp5-playtest-feel-fun` and `/gdp4-more-fun` are the feel and fun eval and improve path. they can go deep, and a run may take longer. they work on any game type, on a blast radius, one system or slice, or the whole game.
 
-the eval judges from a thorough play of that scope (notes, video, a real-time sample, the main agent and `playtester`). a pass is both feel and fun. a fail names the broken observables. inconclusive is not a pass. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
+the eval judges from a thorough play of that scope (notes, video, a real-time sample, the calling skill and `playtester`). a pass is both feel and fun. a fail names the broken observables. inconclusive is not a pass. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
 
 ```mermaid
 flowchart TD

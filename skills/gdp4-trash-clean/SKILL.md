@@ -13,6 +13,8 @@ A file is a candidate only if all three hold: it is useless for the project now,
 
 Also treat useless empty folders as candidates under the same obvious or uncertain rules, and the same confirm-delete gate. Deletion has no size cap once the user has approved a delete set. The isolate and restore loop still has a cap of 3.
 
+When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
+
 ## scan
 
 Scan the project folder, including `.cursor` and `.cursor/gdpstack/`. Follow engine conventions. In Godot, do not treat `.import` or `.uid` files as independent trash without their source, and never candidate `project.godot`, export presets, or other engine project files.

@@ -21,7 +21,7 @@ The workflow involves creative editing and observed issue fixing. to ensure proj
 - bringing legacy projects alive.
 - token efficiency in long term.
 
-## how to use
+## **how to use**
 
 ### one time setup
 1. optional [pstack](https://github.com/cursor/plugins/tree/main/pstack): `/add-plugin pstack` -> `/setup-pstack` (if you want the `/poteto-mode` inner loop).
@@ -30,17 +30,19 @@ The workflow involves creative editing and observed issue fixing. to ensure proj
 ### per project setup
 1. run `/gdp1-setup-everything` for setup. (suggested to rerun if gdpstack updated)
 ---
-### to begin
+### to use
 - `/game-dev-mode`, give a checkable pass or fail like "Add a double jump so the player can reach high platforms".
 - `/gdp1-settings` to set effort, set auto eval/edit fun, set project rules.
 - `/gdp6-evalp-full` for full gameplay eval and edit.
 ### some useful skills
 - `/gdp1-setup-everything` when project info outdated or incorrect.
+- `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
 - `/gdp4-revamp-inventory`, `/gdp4-revamp-system` for spaghetti codes revamping.
 - `/gdp4-more-fun` enchant the game by psychology, hci, and creative fun.
 - `/gdp4-trash-clean` to isolate trashes, hold for your delete by default.
-- `/gdp2-what-happened` tell you what, why, and what affected from previous edits.
 - `/gdp6-evalp-ultimate` for strict and heavy gameplay eval and edit.
+
+if you want it easy to use, just remember [`/game-dev-mode` + what you want] when editing, and `/gdp6-evalp-full` when the project or the game is a mess.
 
 if you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens and have better results, depends on your purpose).
 
@@ -48,20 +50,21 @@ if you have a decent understanding of your project, consider reviewing the `skil
 
 after setup, start with `/game-dev-mode` + what you want:
 
+in short, the flow is [1] prepare -> [2] edit -> [3] eval.
+
 ```mermaid
 flowchart TD
     A["/game-dev-mode"] --> |"[1] prepare"| R["read settings, project rules, gdpstack rules"]
-    R --> |"[2] edit"| C{"effort? ez tasks? pstack?"}
+    R --> |"[2] edit"| C{"effort level? ez task? pstack available?"}
     C -->|medium / full / ultimate| D["write inner-loop.md"]
     D --> E["/poteto-mode tasks"]
     C -->|"light | ez"| E2["do the tasks"]
-    E --> F["/what-happened"]
-    F --> W["md maps updates"]
-    E2 --> F
-    W --> |"[3] eval"| G{"effort?"}
+    E --> W["maps updates"]
+    E2 --> W
+    W --> |"[3] eval"| G{"effort level?"}
     G -->|light| I["finish"]
     G -->|medium / full / ultimate| J["evals and playtests"]
-    J -->|failed| H[fix issues]
+    J -->|failed| H["fix issues"]
     H --> J
     J -->|cannot playtest| I
     J -->|"passed / done"| I
@@ -88,7 +91,7 @@ above is simplified flow. for more details, files in /docs:
 - efforts: light/`*medium*`/full/ultimate.
     - with maps, light/medium should use fewer token than usual in big projects.
     - full/ultimate if you are rich; normally, light/medium + sometimes "evalp-full/ultimate skill call" is enough.
-    - light never calls `/poteto-mode`. medium/full call it when pstack is available and the task is not easy-fast. ultimate always calls it when pstack is available.
+    - light never calls `/poteto-mode`. medium/full call it when the task is not easy. ultimate always calls it whenever pstack is available.
 - user project rules: `.cursor/gdpstack/project-rules.md`.
     - set the rules and settings of your project.
 
@@ -135,7 +138,7 @@ loops on edits until [all pass] or [agent determined unfixable] as default, you 
 
 ## agents (2)
 
-- [`worker`](agents/worker.md) is the editing agent for a task, a map update, or a eval fix. it reads settings and rules before it edits.
+- [`worker`](agents/worker.md) is the editing agent for a task, a map update, or a eval fix. it reads settings and rules before it edits. Opening a PR happens only on the original task; later poteto runs still verify and do not open a PR.
 - [`playtester`](agents/playtester.md) is the independent playtest verifier. it play and eval with driver script and video recording, plus direct control playtest with vision if available.
 
 ## tested environments

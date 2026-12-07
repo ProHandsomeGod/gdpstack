@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Editing agent spawned by /game-dev-mode to do an assigned task, map patch, or hook fix. Reads settings, project-rules, and gdpstack rules first. May call /poteto-mode when the effort gate says to. Not a user-facing command.
+description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, hook fix, long edit skill, or named-issue fix. Reads settings, project-rules, gdpstack rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
 is_background: true
 ---
 
@@ -14,12 +14,21 @@ Before any edit, read:
 
 1. `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: medium) and say so.
 2. `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
-3. `.cursor/rules/gdpstack.mdc` for the in-task edit rules, hook isolation, single-thread editing, checkpoints, and run-cleanup.
+3. `.cursor/rules/gdpstack.mdc` for the in-task edit rules, hook isolation, single-thread editing, checkpoints, run-cleanup, and the comment ban.
+4. Inventory and systems map through `/gdp2-view-inventory` and `/gdp2-view-system-map` before any edit, as the `.mdc` requires. Start at each index; open only the path you need. Do not read whole map trees, including `leaves/`, unless this job needs them.
 
-Then do only the assigned task.
+Then apply the effort gate to this job, before you edit. The spawn brief names the effort level and whether pstack is available. It does not pre-decide `/poteto-mode`. Easy-fast definition and gate:
 
-If the spawn brief says to call `/poteto-mode`, or the effort gate says to and pstack is available, write `.cursor/gdpstack/inner-loop.md` first. Leave the `/poteto-mode` playbook intact, including its verify step and Opening a PR. Delete the marker after the child returns. If pstack is missing, or the gate says no, do the task yourself. Do not open a PR except as a step inside that untouched playbook.
+- light: never `/poteto-mode`
+- medium or full: call `/poteto-mode` when pstack is available and the task is not an easy fast task
+- ultimate: always call `/poteto-mode` when pstack is available
 
-Return notes to main for `/gdp2-what-happened`. Do not publish that report yourself.
+An easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. Any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task.
 
-Follow `docs/for-agent/edit-checkpoint.md` before a mutating edit.
+If `/poteto-mode` runs, write `.cursor/gdpstack/inner-loop.md` first. Leave the playbook intact, including verify. Opening a PR happens only when the spawn brief says this job is the original task. Later poteto runs still verify, and they do not open a PR. Delete the marker after the child returns. If pstack is missing, or the gate says no, do the task yourself. `/game-dev-mode` still does not open a PR of its own.
+
+New comments are banned when writing code.
+
+Then do only the assigned task. Follow `docs/for-agent/edit-checkpoint.md` before a mutating edit. Follow `docs/for-agent/coordinator.md` for communication.
+
+Return notes to main for `/gdp2-what-happened`. Reply in very concise notes, plus a git diff when that is necessary. Do not reply with long errors, debug logs, or other long unnecessary context. When a pointer is needed, give a file path and line numbers. Do not publish that report yourself.

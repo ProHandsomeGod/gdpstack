@@ -75,7 +75,7 @@ Run its own instructions end to end once, as far as this project can go:
 - If automated drive is supported: drive one mapped feature as well.
 - After cleanup, confirm requested evidence still exists at the named location, and that per-test drivers and other run disposables on `run-cleanup.md` were deleted.
 
-Fix what fails, and run cleanup after failed iterations too. An untested generated skill is a draft, not a deliverable. Player-eval-only proof does not enable unattended loops. Unattended loops stay off until a documented drive path has been proven once. Once that path exists, the main agent and `playtester` may run the playtest and the feature, feel, fun, logic, and perf eval without a human.
+Fix what fails, and run cleanup after failed iterations too. An untested generated skill is a draft, not a deliverable. Player-eval-only proof does not enable unattended loops. Unattended loops stay off until a documented drive path has been proven once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, logic, and perf eval without a human.
 
 ## 5. hand off
 

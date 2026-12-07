@@ -69,11 +69,11 @@ This is a game project. Use `verify-<game>` as the matching control surface. Whe
 
 ## roles
 
-Three roles. Do not let one agent play two roles in the same run.
+Three roles. Do not let one agent play two roles in the same run. Shared main-thread duties are in `docs/for-agent/coordinator.md`.
 
-- **Main** only delegates. It writes the section headings for `/gdp2-what-happened`, then publishes that report from worker and reviewer notes. It does not rewrite those sections. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
-- **Worker** is the `worker` plugin agent (`agents/worker.md`). `/game-dev-mode` reads settings, project-rules, and this rule, then spawns that agent for the assigned task, for map patches, and for hook fixes. The agent reads those files again on spawn, then does the work. It calls `/poteto-mode` only when the `/game-dev-mode` effort gate says to, and only when pstack is available. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop.
-- **Reviewer** is the eval and playtest path, including `playtester` where a playtest skill already uses it. Verdicts only. No edits. Author-then-fresh-verifier still applies. Only both verdicts together are a pass.
+- **Main** only does the coordinator duties: writes a `# heading` before each state, writes the todo list after the rules read, confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
+- **Worker** is the `worker` plugin agent (`agents/worker.md`). `/game-dev-mode` reads settings, project-rules, and this rule, then spawns that agent for the assigned task, for map patches, for hook fixes, and for fixes of named issues. The agent reads those files and the maps again on spawn, applies the effort gate, then does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Opening a PR happens only on the original task. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop. New comments are banned when writing code.
+- **Reviewer** is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. Scan evals (inventory, system, code-logic) run as those gdp5 skill procedures on the invoking thread. Verdicts only. No edits. Author-then-fresh-verifier still applies. Only both verdicts together are a pass.
 
 ## user project rules
 
@@ -99,6 +99,8 @@ Do not use on-screen text when a visual, audio, or spatial alternative can say t
 
 ## when you edit
 
+New comments are banned when writing code.
+
 For new work and for edits, take the minimum change. Deletion has no size cap once the user has approved a delete set.
 
 After each edit that creates, changes, moves, or removes a reusable object, system, or feature, patch only those entries and their index path, including a local 30/15 split or merge of that leaf. Leave unrelated maps and leaves alone. Follow `docs/for-agent/map-storage.md`. Adding a new system to the map before it is written is that same patch. Adding a new reusable object when you make it is that same patch. Writing a feature entry and its observable end state before that feature can pass is that same patch. Do not call a full `/gdp3-update-*` for this.
@@ -107,7 +109,7 @@ During a run, especially when creating files, append each disposable path to `.c
 
 ## outer playbook
 
-For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop), then runs `/gdp2-what-happened`, the map patch, and the effort hook. This rule does not auto-run those outer steps after every task.
+For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop; Opening a PR only on the original task), then runs `/gdp2-what-happened`, the map patch, and the effort hook. This rule does not auto-run those outer steps after every task.
 
 ## hook isolation
 
@@ -119,7 +121,7 @@ Before driving the game, a playtest subagent must follow `docs/for-agent/verify-
 
 ## proof
 
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the main agent and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Before you release the game, run `/gdp6-evalp-ultimate`.
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Before you release the game, run `/gdp6-evalp-ultimate`.
 ```
 
 For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance. The inventory file lists reusable nodes and scenes.

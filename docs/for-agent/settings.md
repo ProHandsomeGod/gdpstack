@@ -26,7 +26,7 @@ effort gate for `/poteto-mode` (only when pstack is available), at "do the task"
 
 an easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task. if pstack is missing, the worker agent always does the task without `/poteto-mode`.
 
-before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. while that file exists, do not run `/gdp2-what-happened`, the map patch, or the effort hook. after the child returns, delete the marker. `/game-dev-mode` then runs the outer wrap-up. the project `.mdc` does not auto-run that hook.
+before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. while that file exists, do not run `/gdp2-what-happened`, the map patch, or the effort hook. after the child returns, delete the marker. Opening a PR happens only on the original task. later poteto runs still verify, and they do not open a PR. `/game-dev-mode` then runs the outer wrap-up. the project `.mdc` does not auto-run that hook.
 
 effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mode` outer wrap-up only):
 
