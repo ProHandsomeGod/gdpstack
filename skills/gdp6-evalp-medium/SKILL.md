@@ -71,7 +71,10 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 
 - `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or
 - cannot playtest happened in a playtest stage, or
-- a section is unfixable.
+- a section is unfixable, or
+- a declared cap stopped an earlier section.
+
+**Go on** does not mean the skill is finished. Before you conclude, still run `# Eval code`, then comment sicko if this run includes it, then cleanup. This applies to every go-on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
 
 A full pass of this set also needs inventory eval, system eval, perf, logic, code eval, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 

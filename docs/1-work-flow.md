@@ -51,7 +51,7 @@ flowchart TD
 
 while `.cursor/gdpstack/inner-loop.md` exists, do not run what-happened, the map patch, or the effort hook. those steps wait until the marker is cleared.
 
-"done" means a full pass, or go on as not a full pass on unfixable or a declared cap. when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage. a full pass of the medium set also needs inventory and system eval, perf, logic, code eval, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
+"done" means a full pass, or go on as not a full pass on unfixable or a declared cap. when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage, or a section is unfixable, or a declared cap stopped an earlier section. go on does not mean the hook is finished. before it concludes, still run `/gdp5-eval-code`, then comment sicko if this run includes it, then cleanup. a full pass of the medium set also needs inventory and system eval, perf, logic, code eval, and feel and fun when feel-fun is in the set. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
 
 if a mutating attempt broke a game that used to play, restore first. cannot playtest is not the exit after a successful restore. if an inner `/poteto-mode` is running, do not stop it from the outer hook. finish the outer wrap-up after the child returns.
 

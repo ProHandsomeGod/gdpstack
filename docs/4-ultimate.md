@@ -34,17 +34,15 @@ flowchart TD
         PERF -->|"passed || unfixable || declared cap"| S3{"/gdp6-evalp-full"}
         S3 -->|failed| S3FIX[fix named issues]
         S3FIX --> S3
-        S3 -->|"passed || unfixable || declared cap"| CODE["/gdp5-eval-code last"]
+        S3 -->|"passed || unfixable || declared cap"| CODE{"/gdp5-eval-code"}
         CODE -->|failed| CFIX[fix named issues]
         CFIX --> CODE
     end
-    FG1 -->|cannot playtest| CPT["skip later playtests, then code eval, then cleanup"]
-    PS -->|cannot playtest| CPT
-    S1 -->|cannot playtest| CPT
-    LOGIC -->|cannot playtest| CPT
-    PERF -->|cannot playtest| CPT
-    S3 -->|cannot playtest| CPT
-    CPT --> CODE
+    PS -->|cannot playtest| CODE
+    S1 -->|cannot playtest| CODE
+    LOGIC -->|cannot playtest| CODE
+    PERF -->|cannot playtest| CODE
+    S3 -->|cannot playtest| CODE
     CODE -->|all sections passed| OK["passed"]
     CODE -->|cannot playtest, unfixable, declared cap, or an earlier section did not pass| NR["failed"]
     OK --> CU["run cleanup"]

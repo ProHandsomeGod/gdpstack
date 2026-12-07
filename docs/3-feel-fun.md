@@ -26,7 +26,8 @@ flowchart TD
 
 - blast radius, when the main thread runs feel-fun after a task.
 - one named system, feature, or slice, when you name it.
-- the whole game, on a direct whole-game call, `/gdp6-evalp-full`, `/gdp6-evalp-medium`, or ultimate's full test.
+- the whole game, on a direct whole-game call, a direct `/gdp6-evalp-medium` call, a direct `/gdp6-evalp-full` call, or a distinct ultimate call.
+- the scope that caller named, when `/game-dev-mode` calls a batch from light through ultimate, including ultimate's full test (blast radius).
 
 the run stays inside that scope. a deep pass on a jump or a combat system may change that play a lot. it must not invent a new meta-progression, companion, or economy layer just to apply more psychology.
 

@@ -20,9 +20,8 @@ flowchart TD
   PF & PS & FUN & PERF & LOGIC --> R{all in the set passed?}
   R -->|no| FIX["fix named issues, including /gdp4-more-fun if feel or fun failed"]
   FIX --> P
-  R -->|cannot playtest, unfixable, declared cap, or an earlier eval did not pass| CPT["code eval, then cleanup, go on with that outcome"]
-  R -->|yes| CODE["/gdp5-eval-code last"]
-  CPT --> CODE
+  R -->|cannot playtest, unfixable, declared cap, or an earlier eval did not pass| CODE
+  R -->|yes| CODE{"/gdp5-eval-code"}
   CODE -->|fail| CFIX["worker fixes named issues"]
   CFIX --> CODE
   CODE -->|done| CU["run cleanup"]
@@ -36,7 +35,7 @@ scope:
 rounds and go on:
 - there is no default cap. honor a cap only if the user declared one.
 - cannot playtest is not a thing in the eval stage. an incomplete map is a named fail, then `/gdp3-update-*`, not cannot playtest.
-- go on only if `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or cannot playtest happened in a playtest stage, or a section is unfixable.
+- go on only if `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or cannot playtest happened in a playtest stage, or a section is unfixable, or a declared cap stopped an earlier section. go on does not mean the batch is finished. before it concludes, still run `/gdp5-eval-code`, then comment sicko if this run includes it, then cleanup. this applies to every go on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
 - any early exit that still finishes this containing flow still runs `/gdp5-eval-code`, then comment sicko if this run includes it, then cleanup, then goes on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. that is not a full pass.
 - inventory eval, system eval, perf, logic, code eval, and feel and fun when feel-fun is in the set, are part of a full skill pass. if they have not passed, but feature and system playtest have, go on as not a full pass only on unfixable or a declared cap.
 

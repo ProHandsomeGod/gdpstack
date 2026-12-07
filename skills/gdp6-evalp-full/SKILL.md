@@ -73,11 +73,14 @@ There is no default cap. Honor a cap only if the user declared one on this call,
 
 **A full eval pass** is only when `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-perf`, `/gdp5-evalp-logic`, and `/gdp5-eval-code` all passed, and `/gdp5-evalp-feel-fun` also passed when it is in the set (and any future gdp5 eval or playtest this skill includes also passed).
 
-**Go on** (if this skill was run alone or by the project rule: report the verdicts and leave the game working, and if `/game-dev-mode` called this skill also finish the outer gdpstack wrap-up; if `/gdp6-evalp-ultimate` called this skill: return the verdict to that caller, and do not finish the outer wrap-up from here) only if:
+**Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/game-dev-mode` called this skill, also finish the outer gdpstack wrap-up; if `/gdp6-evalp-ultimate` called this skill: return the verdict to that caller, and do not finish the outer wrap-up from here) only if:
 
 - `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, and `/gdp5-playtest-feature` all passed, or
 - cannot playtest happened in a playtest stage, or
-- a section is unfixable.
+- a section is unfixable, or
+- a declared cap stopped an earlier section.
+
+**Go on** does not mean the skill is finished. Before you conclude, still run `# Eval code`, then comment sicko if this run includes it, then cleanup. This applies to every go-on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
 
 Feel-fun, when it is in the set, perf, and logic are part of the simultaneous playtest loop, and a full eval pass must include them. If they have not passed but inventory, system, and feature eval and playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
