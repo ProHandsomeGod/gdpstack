@@ -45,8 +45,6 @@ If an eval says something should be revamped or otherwise fails, spawn `worker` 
 
 ### 2. the playtest set
 
-Before the shared live play, take the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md` once for that play, then release it when the play finishes.
-
 In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-evalp-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the control chain, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass.
 
 Collect named issues from the set. Spawn `worker` to fix them. Do not fix named issues in-thread. Then re-run the set together. After a feel-fun fail, and only if feel-fun is in the set, spawn `worker` to run `/gdp4-more-fun`, then re-run the set. The set passes only when every skill in the set passes. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
@@ -72,9 +70,10 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 **Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/game-dev-mode` called this set: finish the outer gdpstack wrap-up; do not restart `/poteto-mode` or the playbook from the first step) only if:
 
 - `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or
-- cannot playtest happened in a playtest stage.
+- cannot playtest happened in a playtest stage, or
+- a section is unfixable.
 
-A full pass of this set also needs inventory eval, system eval, perf, logic, code eval, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If cannot playtest happens in a playtest stage, go on as cannot playtest, not as a pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
+A full pass of this set also needs inventory eval, system eval, perf, logic, code eval, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 A failed or unfixable section is not a pass. If a loop left the game broken, spawn `worker` to fix that first so it launches and is playable.
 
@@ -82,7 +81,7 @@ Under `# Final todo & conclusion`, check that the todos are done. Run cleanup pe
 
 ## cannot playtest
 
-Cannot playtest is an exit gate in a playtest stage only. Follow `docs/for-agent/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Leave the game working if you can. Go on as cannot playtest, not as a pass, as the go-on rules above say. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
+Cannot playtest is an exit gate in a playtest stage only. Follow `docs/for-agent/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Any early exit that still finishes this containing flow still runs `/gdp5-eval-code` (loop until that code-eval loop passes, is unfixable, or hits a declared cap), then comment sicko if this run includes it, then cleanup. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working if you can. Go on with that earlier outcome, not as a pass, as the go-on rules above say. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
 
 ## bullet-time
 

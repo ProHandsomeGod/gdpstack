@@ -27,7 +27,7 @@ large or distinct jobs go to subagents:
 - the calling skill runs author play and scan evals (inventory, system, code-logic, code) as those skill procedures
 - `playtester` for the fresh play verdict after author play
 
-do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, playtest-busy, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs".
+do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one playtester at a time, one worker at a time.
 
 when a long edit skill is run alone as one distinct job, the invoking thread still delegates that job to `worker`.
 

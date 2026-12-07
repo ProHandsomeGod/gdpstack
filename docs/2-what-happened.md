@@ -1,7 +1,7 @@
 # what happened
 
 `/gdp2-what-happened` runs after a stage that edited the game or its maps. it does not edit. it only presents a table and stops.
-main writes the section headings, then publishes the report from worker and reviewer notes. main does not rewrite those sections. `/game-dev-mode` runs this on the outer thread only when `.cursor/gdpstack/inner-loop.md` does not exist. the project `.mdc` does not auto-run it after every task.
+main writes the section headings, then publishes the report from worker and playtester or eval notes. main does not rewrite those sections. `/game-dev-mode` runs this on the outer thread only when `.cursor/gdpstack/inner-loop.md` does not exist. the project `.mdc` does not auto-run it after every task.
 
 call it at the end of `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-more-fun`, `/gdp4-trash-clean` (after isolate-to-holding or a restore; not again after confirm-delete of holding copies), and `/gdp6-evalp-ultimate` after each edit section that changed something.
 

@@ -130,15 +130,15 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) to scan for useless files, isolate them, playtest before and after, restore suspicious if failed, pending delete if passed.
     - disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!
     - ~~ofc you can tell agent to yolo.~~
-### eval playtest edit loop (8)
+### eval playtest (8)
 - [`/gdp5-eval-inventory`](skills/gdp5-eval-inventory/SKILL.md) to eval whether objects should be reusable, and whether they are flexible enough.
 - [`/gdp5-eval-system`](skills/gdp5-eval-system/SKILL.md) to eval whether any system should be revamped, including similar purpose systems that should be combined.
 - [`/gdp5-eval-code`](skills/gdp5-eval-code/SKILL.md) to eval whether code is correct, readable, and can be reduced without changing logic.
 - [`/gdp5-playtest-feature`](skills/gdp5-playtest-feature/SKILL.md) to playtest existing features.
 - [`/gdp5-playtest-system`](skills/gdp5-playtest-system/SKILL.md) to playtest all playable, visible, and hearable systems.
-- [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
 - [`/gdp5-playtest-perf`](skills/gdp5-playtest-perf/SKILL.md) to playtest frame time, hitches, and load spikes.
 - [`/gdp5-evalp-logic`](skills/gdp5-evalp-logic/SKILL.md) to eval coding logics, then playtest game logics and place consistency against the feature and system maps.
+- [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
 ### eval playtest edit loop: project wide (4)
 - [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to eval inventory and systems, then headless playtests, then code eval.
 - [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to eval inventory and systems, then playtest features, systems, fun, logic, and performance at the same time, then code eval.

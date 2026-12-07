@@ -35,9 +35,9 @@ flowchart TD
 
 if the agent does not know how to play, it figures it out. if it cannot, fail closed.
 
-## playtest busy gate
+## roles
 
-scan evals stay on the calling thread. before driving the game, check `.cursor/gdpstack/playtest-busy.md`. if it exists, wait and check again. if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. prep may run before taking the marker. only one editing worker at a time. if someone is already driving, the next play waits.
+scan evals stay on the calling thread. runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review.
 
 ## playtester
 

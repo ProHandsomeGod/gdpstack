@@ -39,7 +39,7 @@ Cannot playtest does not apply in this stage.
 
 ## stage 2: logic playtest
 
-Before the live play, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. If `.cursor/gdpstack/playtest-busy.md` exists, wait and check again. If not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep and the code-logic stage may run before taking the marker.
+Prep and the code-logic stage may run before the live play.
 
 Play the scope with the feature and system maps as the expected-behavior reference. This is a player's-perspective playtest. Focus on logics, including:
 

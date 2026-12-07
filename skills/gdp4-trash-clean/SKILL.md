@@ -30,13 +30,12 @@ Never isolate or delete these, even if they look unused:
 - `.cursor/gdpstack/project-rules.md`
 - inventory and systems-map trees under `.cursor/gdpstack/`
 - `.cursor/gdpstack/inner-loop.md`
-- `.cursor/gdpstack/playtest-busy.md`
 - `trash-holding/` operational files (`restore-index.md`, `run-cleanup.md`, and currently held isolates still in process)
 - any other file that looks like project state, settings, rules, maps, or agent memory
 
 ### disposable under `.cursor`
 
-Under `.cursor`, isolate only what is clearly disposable: orphaned playtest recordings, leftover per-test drivers, stale screenshots or dumps the run should have cleaned, and obviously accidental junk. If there is any doubt, mark uncertain and wait. Do not isolate.
+Under `.cursor`, isolate only what is clearly disposable: orphaned playtest recordings, leftover per-test drivers, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, and obviously accidental junk. If there is any doubt, mark uncertain and wait. Do not isolate.
 
 Do not delete, and do not candidate as trash outside those disposable cases:
 

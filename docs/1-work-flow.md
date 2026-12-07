@@ -28,16 +28,16 @@ flowchart TD
         HOOK -->|medium| MED["/gdp6-evalp-medium on the blast radius"]
         HOOK -->|full| FULL["/gdp6-evalp-full on the blast radius"]
         HOOK -->|ultimate| ULT["/gdp6-evalp-ultimate on the blast radius"]
-        LIGHT -->|failed| LFIX["main spawns one worker; reviewer re-runs"]
+        LIGHT -->|failed| LFIX["main spawns one worker; playtester or eval re-runs"]
         LFIX --> LIGHT
-        MED -->|failed| MFIX["main spawns one worker; reviewer re-runs"]
+        MED -->|failed| MFIX["main spawns one worker; playtester or eval re-runs"]
         MFIX --> MED
-        FULL -->|failed| FFIX["main spawns one worker; reviewer re-runs"]
+        FULL -->|failed| FFIX["main spawns one worker; playtester or eval re-runs"]
         FFIX --> FULL
-        ULT -->|failed| UFIX["main spawns one worker; reviewer re-runs"]
+        ULT -->|failed| UFIX["main spawns one worker; playtester or eval re-runs"]
         UFIX --> ULT
     end
-    HOOK -->|minimal| DONE["finish"]
+    HOOK -->|minimal| DONE["run cleanup"]
     LIGHT -->|cannot playtest| DONE
     LIGHT -->|done| DONE
     MED -->|cannot playtest| DONE
@@ -46,7 +46,7 @@ flowchart TD
     FULL -->|done| DONE
     ULT -->|cannot playtest| DONE
     ULT -->|done| DONE
-    DONE --> CU["run cleanup"]
+    DONE --> CU["finish"]
 ```
 
 while `.cursor/gdpstack/inner-loop.md` exists, do not run what-happened, the map patch, or the effort hook. those steps wait until the marker is cleared.
@@ -71,9 +71,9 @@ if pstack is not available, the worker agent always does the task without `/pote
 
 - main only does the coordinator duties: writes a `# heading` before each state, writes the todo list after the rules read, confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. it owns scheduling, and does not review or edit. see [coordinator](for-agent/coordinator.md) (agents use that path).
 - worker is the `worker` agent in `agents/worker.md`. main spawns it for the task, for map patches, for hook fixes, and for fixes of named issues. it reads settings, project-rules, gdpstack rules, and maps on spawn, applies the effort gate, then does the assigned work (and `/poteto-mode` when gated). Opening a PR happens only on the original task. only one editing worker at a time.
-- reviewer is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. scan evals run as those gdp5 skill procedures on the invoking thread. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
+- playtester / eval is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. scan evals run as those gdp5 skill procedures on the invoking thread. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
 
-before driving the game, a playtest subagent checks `.cursor/gdpstack/playtest-busy.md`: if it exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. prep work may run before taking the marker. ultimate's playtest-edit order stays: feature, then system, then feel-fun if on, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. within a stage, parallel play prep is ok. do not skip ahead in that edit order.
+runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review. ultimate's playtest-edit order stays: feature, then system, then feel-fun if on, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. do not skip ahead in that edit order. in a light through ultimate hook, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then comment sicko if that run includes it, then cleanup, then go on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 - during the work:
     - follow user project rules at `.cursor/gdpstack/project-rules.md`. they add constraints and cannot waive gdpstack gates.

@@ -9,8 +9,8 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is t
 
 This skill has two loops, in this order:
 
-1. **Desk-review loop.** Read system maps, codes, and game scenes. Judge design and implementation fit for feel and fun readiness. This is a design and implementation review, not a feel pass. On named issues, spawn `worker` to fix, then re-review. Cannot playtest does not apply in this loop. Desk review does not take `playtest-busy`.
-2. **Playtest loop.** Playtest feel and fun. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. Feel and fun still need the playtest and a real-time sample when that run exists. Feel-fun cannot pass on headless alone.
+1. **Desk-review loop.** Read system maps, codes, and game scenes. Judge design and implementation fit for feel and fun readiness. This is a design and implementation review, not a feel pass. On named issues, spawn `worker` to fix, then re-review. Cannot playtest does not apply in this loop. Desk review does not drive the game.
+2. **Playtest loop.** Playtest feel and fun. Feel and fun still need the playtest and a real-time sample when that run exists. Feel-fun cannot pass on headless alone.
 
 When the caller is light headless-only, skip this skill (feel-fun cannot pass on headless). When the caller is the main thread at medium, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, run the playtest loop in the same playtest round as the other playtests in that group after the desk-review loop has passed for this round. Do not wait for the feature playtest to have already passed. When the caller is `/gdp6-evalp-ultimate` in the playtest-edit stage, start this skill after `/gdp5-playtest-system` has finished, even if `/gdp5-playtest-feature` or `/gdp5-playtest-system` was unfixable or hit a declared cap. Do not start it if the run already exited for cannot playtest. When run alone, do not require another playtest skill to have finished first.
 

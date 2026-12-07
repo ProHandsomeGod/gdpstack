@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-ultimate`. you may declare a loop cap when calling.
 
-inventory and system evals stay on the calling thread. playtest prep may overlap behind `playtest-busy.md`. playtest-and-edit order stays sequential as below. a distinct call is a full-map pre-release check. when `/game-dev-mode` at ultimate calls this skill, scope is blast radius only; recompute after every edit.
+inventory and system evals stay on the calling thread. runs stay serial: one playtester at a time, one worker at a time. playtest-and-edit order stays sequential as below. a distinct call is a full-map pre-release check. when `/game-dev-mode` at ultimate calls this skill, scope is blast radius only; recompute after every edit.
 
 the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game; then code eval last. after each edit section that changed something, call `/gdp2-what-happened` and name which section the table belongs to. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
@@ -38,15 +38,15 @@ flowchart TD
         CODE -->|failed| CFIX[fix named issues]
         CFIX --> CODE
     end
-    FG1 -->|cannot playtest| NR["failed"]
-    PS -->|cannot playtest| NR
-    S1 -->|cannot playtest| NR
-    LOGIC -->|cannot playtest| NR
-    PERF -->|cannot playtest| NR
-    S3 -->|cannot playtest| NR
-    CODE -->|cannot playtest| NR
-    S3 -->|"this or an earlier section unfixable or hit a declared cap"| NR
+    FG1 -->|cannot playtest| CPT["skip later playtests, then code eval, then cleanup"]
+    PS -->|cannot playtest| CPT
+    S1 -->|cannot playtest| CPT
+    LOGIC -->|cannot playtest| CPT
+    PERF -->|cannot playtest| CPT
+    S3 -->|cannot playtest| CPT
+    CPT --> CODE
     CODE -->|all sections passed| OK["passed"]
+    CODE -->|cannot playtest, unfixable, declared cap, or an earlier section did not pass| NR["failed"]
     OK --> CU["run cleanup"]
     NR --> CU
 ```
@@ -57,4 +57,4 @@ logic is its own playtest-and-edit section immediately before perf, not gated by
 
 the release check passes only if every section this run included passed: inventory eval, systems eval, all playtest sections, and code eval. a blast-radius ultimate from `/game-dev-mode` is not a release pass; run a distinct `/gdp6-evalp-ultimate` for that.
 
-hitting unfixable or a declared cap is not a pass for that section and not a release pass, even if later sections pass. only cannot playtest stops the check immediately.
+hitting unfixable or a declared cap is not a pass for that section and not a release pass, even if later sections pass. any early exit that still finishes this check still runs `/gdp5-eval-code` before cleanup, then comment sicko if this run includes it, then cleanup, then goes on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. that is not a release pass. cannot playtest skips later playtest stages. `/gdp6-evalp-ultimate` may also skip later playtest stages after unfixable. neither exit skips code eval.

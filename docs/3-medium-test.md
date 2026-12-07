@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-medium` is the medium batch: inventory and system evals together, then the playtest set at the same time, then `/gdp5-eval-code` last. the playtest set is feature, system, perf, and logic, plus feel-fun only when that setting is on; see [settings](1-settings.md). unlike light, medium uses driver and real-time control when headless cannot help that playtest, so feel-fun and perf do run; see [verify playtest](3-verify-playtest.md).
 
-the flow: [eval inventory, system loop] -> [playtest feature, system, perf, logic, and feel fun if on, at the same time loop] -> [code eval last] -> [run cleanup]. inventory and system evals stay on the calling thread. before driving the game, follow the `playtest-busy.md` gate.
+the flow: [eval inventory, system loop] -> [playtest feature, system, perf, logic, and feel fun if on, at the same time loop] -> [code eval last] -> [run cleanup]. inventory and system evals stay on the calling thread. runs stay serial: one playtester at a time, one worker at a time.
 
 ```mermaid
 flowchart TD
@@ -20,12 +20,12 @@ flowchart TD
   PF & PS & FUN & PERF & LOGIC --> R{all in the set passed?}
   R -->|no| FIX["fix named issues, including /gdp4-more-fun if feel or fun failed"]
   FIX --> P
-  R -->|cannot playtest| CPT["go on as cannot playtest, not a pass"]
+  R -->|cannot playtest, unfixable, declared cap, or an earlier eval did not pass| CPT["code eval, then cleanup, go on with that outcome"]
   R -->|yes| CODE["/gdp5-eval-code last"]
+  CPT --> CODE
   CODE -->|fail| CFIX["worker fixes named issues"]
   CFIX --> CODE
   CODE -->|done| CU["run cleanup"]
-  CPT --> CU
 ```
 
 scope:
@@ -36,7 +36,8 @@ scope:
 rounds and go on:
 - there is no default cap. honor a cap only if the user declared one.
 - cannot playtest is not a thing in the eval stage. an incomplete map is a named fail, then `/gdp3-update-*`, not cannot playtest.
-- go on only if `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or cannot playtest happened in a playtest stage.
+- go on only if `/gdp5-playtest-feature` and `/gdp5-playtest-system` both passed, or cannot playtest happened in a playtest stage, or a section is unfixable.
+- any early exit that still finishes this containing flow still runs `/gdp5-eval-code`, then comment sicko if this run includes it, then cleanup, then goes on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. that is not a full pass.
 - inventory eval, system eval, perf, logic, code eval, and feel and fun when feel-fun is in the set, are part of a full skill pass. if they have not passed, but feature and system playtest have, go on as not a full pass only on unfixable or a declared cap.
 
 the gdp5 skills stay callable on their own. the lighter batch is in [light test](3-light-test.md). heavier batches are in [full test](3-full-test.md) and [ultimate](4-ultimate.md).

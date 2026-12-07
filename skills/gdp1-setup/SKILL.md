@@ -115,9 +115,9 @@ For main-thread game work, run `/game-dev-mode`. That skill reads settings, proj
 
 Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. While that file exists, do not run `/gdp2-what-happened`, the incremental map patch, or the effort hook. An inner playbook task ended, not the outer task. After the child returns, the worker deletes the marker. Then `/game-dev-mode` continues its outer wrap-up.
 
-## playtest busy gate
+## playtest and eval roles
 
-Before driving the game, a playtest subagent must follow `docs/for-agent/verify-playtest.md`: if `.cursor/gdpstack/playtest-busy.md` exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep work may run before taking the marker. Scan evals stay on the calling thread. Ultimate's playtest-edit order still applies.
+Scan evals stay on the calling thread. Runs stay serial: one playtester at a time, one worker at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-eval-code` (loop until that code-eval loop passes, is unfixable, or hits a declared cap), then comment sicko if that run includes it, then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 ## proof
 

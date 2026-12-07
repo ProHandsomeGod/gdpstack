@@ -5,7 +5,7 @@ description: Run the feature gate on a game project; the checkable goal plus a b
 
 # playtest feature
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the feature gate. Containing flows include this in the shared playtest set when main-thread effort is light or medium, on the blast radius. `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` also call it. Follow `docs/for-agent/settings.md`. A user can also run it alone. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`: if `.cursor/gdpstack/playtest-busy.md` exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep work may run before taking the marker.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the feature gate. Containing flows include this in the shared playtest set when main-thread effort is light or medium, on the blast radius. `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` also call it. Follow `docs/for-agent/settings.md`. A user can also run it alone.
 
 The feature check is a playtest pass or fail, not a compile or unit-test green. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass.
 
