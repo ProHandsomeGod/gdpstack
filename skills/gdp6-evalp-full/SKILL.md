@@ -1,11 +1,11 @@
 ---
 name: gdp6-evalp-full
-description: Eval and playtest everything in a game project; every current gdp5 eval and playtest, with feel-fun only when that setting is true. Use for /gdp6-evalp-full, when the main thread at full effort runs this after a task, or when /gdp6-evalp-ultimate runs the final full test.
+description: Eval and playtest everything in a game project; every current gdp5 eval and playtest, with feel-fun only when that setting is true, then code eval last. Use for /gdp6-evalp-full, when the main thread at full effort runs this after a task, or when /gdp6-evalp-ultimate runs the final full test.
 ---
 
 # evalp full
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-playtest-feel-fun` is included only when the feel-fun setting is true. `/game-dev-mode` calls this after the outer task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-evalp-feel-fun` is included only when the feel-fun setting is true. `/gdp5-eval-code` runs last after all other evals and playtests. `/game-dev-mode` calls this after the outer task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
 
 This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Fixes spawn `worker`. The calling skill runs author play and scan evals. Fresh play goes to `playtester`.
 
@@ -15,31 +15,32 @@ Write these headings before each state, in this order:
 
 - `# Settings and rules`
 - `# Todo`
-- `# Eval [what]`
-- `# Playtest [what]`
+- `# Eval [what]` or `# Eval x & y`
+- `# Playtest [what]` or `# Playtest x & y`
+- `# Eval code`
 - `# Final todo & conclusion`
 
-When `# Comment sicko` runs, place it after the eval and playtest work, and before the final check.
+When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
 
 ## read settings
 
 Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then write the `# Todo` list.
 
-Scan-only evals and playtest reviewers may run in parallel. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. Shared-play rules still apply when the set uses one shared play.
+Scan evals stay on the calling thread. Before driving the game, follow the `playtest-busy.md` gate in `docs/for-agent/verify-playtest.md`. Shared-play rules still apply when the set uses one shared play. Follow the control chain there: headless, then driver, then real-time when available. Perf is one windowed run only.
 
 The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. The inventory and systems evals are architecture evals, not playtests. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
 
 ## callers and scope
 
 - **Direct call (the user invokes this skill).** **Full map** / whole game, not a blast radius.
-- **`/game-dev-mode` at full effort (after the outer task).** **Full map**, same as a direct call.
-- **`/gdp6-evalp-ultimate` (final full test).** **Full map**, same as a direct call, on every playable surface that caller already named. After a fix, do not shrink the set to a blast radius.
+- **`/game-dev-mode` at full effort (after the outer task).** **Blast radius**, with the existing expansion rules. Recompute the radius after every edit, including edits inside eval and playtest loops. If the change hits input, the player, a save path, or a scene change, or the radius is uncertain, or the mapped set is small, use the full map instead. Items outside the radius stay untested this run: name them, and do not treat them as passes.
+- **`/gdp6-evalp-ultimate` (final full test).** Use the scope that caller named. On a distinct ultimate call that is a release check, **full map**, same as a direct call of this skill, on every playable surface that caller already named. After a fix on a full-map release check, do not shrink the set to a blast radius. When ultimate itself was blast-radius scoped from `/game-dev-mode`, keep that blast radius and recompute it after every edit.
 
 Tell each called skill which scope to use.
 
 ## flow
 
-Run these two phases, in this order. When a new gdp5 eval or playtest is added, include it in the matching phase: evals in the eval phase, playtests in the simultaneous playtest loop. Include `/gdp5-playtest-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true.
+Run these phases, in this order. When a new gdp5 eval or playtest is added, include it in the matching phase: evals in the eval phase, playtests in the simultaneous playtest loop, then `/gdp5-eval-code` last. Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true. The inventory and system eval skills, when run alone, still only judge and may point at a revamp; they do not start a revamp unless the user asks. This gdp6 caller owns the eval-then-revamp-then-eval loop. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 
 ### 1. eval inventory, then systems (sequential loop)
 
@@ -52,21 +53,25 @@ After a fix that edited the game or the maps, output `/gdp2-what-happened`.
 
 ### 2. playtest feature, system, feel fun, perf, and logic at the same time (simultaneous loop)
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-playtest-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-evalp-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass. Headless is not visual or perf proof.
 
 Collect named issues from the set. Spawn `worker` to fix them. Do not fix named issues in-thread. Then re-run the set together. After a feel-fun fail, and only if feel-fun is in the set, spawn `worker` to run `/gdp4-more-fun`, then re-run the set. The playtest phase passes only when every skill in the set passes. After a fix that edited the game or the maps, output `/gdp2-what-happened`.
 
 If this task or a fix adds or changes a feature, spawn `worker` to write or update that feature map entry and its observable end state before the feature playtest can pass. Call `/gdp2-view-inventory`, `/gdp2-view-feature-map`, and `/gdp2-view-system-map` to read the current indexes when needed. Scoped checks start at the index and open only the path they need.
 
+### 3. code eval last
+
+Under `# Eval code`, call `/gdp5-eval-code` on this skill's scope. Follow that skill. On fail, spawn `worker` to fix named issues and retry. Loop until it passes, or until unfixable or a declared cap.
+
 ## comment sicko
 
-If this skill is the one the user invoked, or the gdp6 hook `/game-dev-mode` called, and pstack is available, under `# Comment sicko` call `/no-comments` after the eval and playtest work, and before the final check. If pstack is missing, skip. If another gdp6 skill called this skill (for example `/gdp6-evalp-ultimate`), skip (the outer skill runs it).
+If this skill is the one the user invoked, or the gdp6 hook `/game-dev-mode` called, and pstack is available, under `# Comment sicko` call `/no-comments` after `# Eval code`, and before the final check. If pstack is missing, skip. If another gdp6 skill called this skill (for example `/gdp6-evalp-ultimate`), skip (the outer skill runs it).
 
 ## rounds and when you may go on
 
 There is no default cap. Honor a cap only if the user declared one on this call, or if `/gdp6-evalp-ultimate` called this skill and owns a declared cap. Loop until the gates pass, or until unfixable, cannot playtest, or that declared cap. "Tried three times" is not unfixable. Unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall. Caps are in `docs/for-agent/verify-playtest.md`.
 
-**A full eval pass** is only when `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` all passed, and `/gdp5-playtest-feel-fun` also passed when it is in the set (and any future gdp5 eval or playtest this skill includes also passed).
+**A full eval pass** is only when `/gdp5-eval-inventory`, `/gdp5-eval-system`, `/gdp5-playtest-system`, `/gdp5-playtest-feature`, `/gdp5-playtest-perf`, `/gdp5-evalp-logic`, and `/gdp5-eval-code` all passed, and `/gdp5-evalp-feel-fun` also passed when it is in the set (and any future gdp5 eval or playtest this skill includes also passed).
 
 **Go on** (if this skill was run alone or by the project rule: report the verdicts and leave the game working, and if `/game-dev-mode` called this skill also finish the outer gdpstack wrap-up; if `/gdp6-evalp-ultimate` called this skill: return the verdict to that caller, and do not finish the outer wrap-up from here) only if:
 
@@ -77,7 +82,7 @@ Feel-fun, when it is in the set, perf, and logic are part of the simultaneous pl
 
 A failed or unfixable section is not a pass. If a loop left the game broken, spawn `worker` to fix that first so it launches and is playable.
 
-Under `# Final todo & conclusion`, check that the todos are done. If a todo ended as cannot playtest, unfixable, or a declared cap, close it with that outcome.
+Under `# Final todo & conclusion`, check that the todos are done. Run cleanup per `docs/for-agent/verify-playtest.md`. If a todo ended as cannot playtest, unfixable, or a declared cap, close it with that outcome.
 
 ## cannot playtest
 

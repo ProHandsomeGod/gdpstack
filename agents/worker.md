@@ -12,14 +12,14 @@ You are the editing worker for gdpstack. Main spawned you. Do not review or play
 
 Before any edit, read:
 
-1. `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: medium) and say so.
+1. `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: full) and say so.
 2. `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 3. `.cursor/rules/gdpstack.mdc` for the in-task edit rules, hook isolation, single-thread editing, checkpoints, run-cleanup, and the comment ban.
 4. Inventory and systems map through `/gdp2-view-inventory` and `/gdp2-view-system-map` before any edit, as the `.mdc` requires. Start at each index; open only the path you need. Do not read whole map trees, including `leaves/`, unless this job needs them.
 
 Then apply the effort gate to this job, before you edit. The spawn brief names the effort level and whether pstack is available. It does not pre-decide `/poteto-mode`. Easy-fast definition and gate:
 
-- light: never `/poteto-mode`
+- minimal or light: never `/poteto-mode`
 - medium or full: call `/poteto-mode` when pstack is available and the task is not an easy fast task
 - ultimate: always call `/poteto-mode` when pstack is available
 

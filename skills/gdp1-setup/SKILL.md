@@ -117,7 +117,7 @@ Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 ## playtest busy gate
 
-Before driving the game, a playtest subagent must follow `docs/for-agent/verify-playtest.md`: if `.cursor/gdpstack/playtest-busy.md` exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep work may run in parallel before taking the marker. Scan-only evals may run in parallel. Ultimate's playtest-edit order still applies.
+Before driving the game, a playtest subagent must follow `docs/for-agent/verify-playtest.md`: if `.cursor/gdpstack/playtest-busy.md` exists, wait and check again; if not, write it, drive, then delete it when that play finishes, including on fail or cannot playtest. Prep work may run before taking the marker. Scan evals stay on the calling thread. Ultimate's playtest-edit order still applies.
 
 ## proof
 
@@ -194,7 +194,7 @@ Create `.cursor/gdpstack/` if needed. If `.cursor/gdpstack/settings.md` is missi
 # gdpstack settings
 
 feel-fun eval and edits: false
-main thread effort: medium
+main thread effort: full
 ```
 
 If the file already exists, leave it. Never overwrite existing settings. Do not migrate anything else.
@@ -215,4 +215,4 @@ If the file already exists, leave it. Never overwrite existing project-rules.
 
 ## after the rule, map, inventory, settings, and project-rules are written
 
-Tell the user the path of the rule, the systems map, the inventory, the settings file, and the project-rules file. Say that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Say whether you wrote `.cursor/gdpstack/settings.md` with defaults, or left an existing settings file unchanged. Say whether you wrote `.cursor/gdpstack/project-rules.md` as a starter, or left an existing project-rules file unchanged. Say whether pstack is available for the `/poteto-mode` inner path, or missing so the `worker` agent does the task without `/poteto-mode`. Point them to `/gdp1-settings` to change effort and feel-fun, and to see the project-rules path. Point them to `/game-dev-mode` as the outer playbook after setup. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path. Remind them to reload Cursor after this setup when the rule template changed.
+Tell the user the path of the rule, the systems map, the inventory, the settings file, and the project-rules file. Say that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Say whether you wrote `.cursor/gdpstack/settings.md` with defaults, or left an existing settings file unchanged. Say whether you wrote `.cursor/gdpstack/project-rules.md` as a starter, or left an existing project-rules file unchanged. Say whether pstack is available for the `/poteto-mode` inner path, or missing so the `worker` agent does the task without `/poteto-mode`. Point them to `/gdp1-settings` to change effort and feel-fun, and to help edit project rules when asked. Point them to `/game-dev-mode` as the outer playbook after setup. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path. Remind them to reload Cursor after this setup when the rule template changed.

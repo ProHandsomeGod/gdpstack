@@ -7,7 +7,7 @@ description: On demand, scan a game project including .cursor for files that are
 
 Run this in the game project, not in the gdpstack plugin folder. This skill is on-demand only. It is not on the default main thread. Do not auto-run it after every task. The project rule does not call it.
 
-Leave the game working. It launches and is playable. Do not require `/gdp5-playtest-feel-fun` or `/gdp5-eval-inventory` for this gate.
+Leave the game working. It launches and is playable. Do not require `/gdp5-evalp-feel-fun` or `/gdp5-eval-inventory` for this gate.
 
 A file is a candidate only if all three hold: it is useless for the project now, removing it will not affect the project, and it will not be used in the future. Future-use cannot be proved by tests. It is a judgment from the maps, names, and staged or planned notes. When classification itself is unclear, treat the file as uncertain, not as obvious trash.
 

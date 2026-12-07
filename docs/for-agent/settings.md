@@ -7,7 +7,7 @@ user project rules: `.cursor/gdpstack/project-rules.md`. if missing or empty, th
 allowed values and defaults:
 
 - `feel-fun eval and edits`: `true` or `false`. default `false`.
-- `main thread effort`: `light`, `medium`, `full`, or `ultimate`. default `medium`.
+- `main thread effort`: `minimal`, `light`, `medium`, `full`, or `ultimate`. default `full`.
 
 file shape:
 
@@ -15,12 +15,12 @@ file shape:
 # gdpstack settings
 
 feel-fun eval and edits: false
-main thread effort: medium
+main thread effort: full
 ```
 
 effort gate for `/poteto-mode` (only when pstack is available), at "do the task":
 
-- light: never call `/poteto-mode`. the worker agent does the task without `/poteto-mode`.
+- minimal or light: never call `/poteto-mode`. the worker agent does the task without `/poteto-mode`.
 - medium or full: call `/poteto-mode` when the task is not an easy fast task.
 - ultimate: always call `/poteto-mode`.
 
@@ -30,11 +30,14 @@ before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mode` outer wrap-up only):
 
-- light: no post-task eval or playtest. checkpoints and in-task rules still apply.
-- medium: the shared playtest set on the blast radius (existing expansion rules). that set is `/gdp6-evalp-medium`.
-- full: `/gdp6-evalp-full`.
-- ultimate: `/gdp6-evalp-ultimate`.
+- minimal: no post-task eval or playtest. checkpoints and in-task rules still apply. this is the old light behavior.
+- light: `/gdp6-evalp-light` on the blast radius.
+- medium: `/gdp6-evalp-medium` on the blast radius.
+- full: `/gdp6-evalp-full` on the blast radius.
+- ultimate: `/gdp6-evalp-ultimate` on the blast radius.
 
-when `feel-fun eval and edits` is false, containing flows skip `/gdp5-playtest-feel-fun` and `/gdp4-more-fun`: `/game-dev-mode` at medium, full, or ultimate, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`. light has no post-task playtest hook, so the flag does not add one. a direct user call of `/gdp5-playtest-feel-fun` or `/gdp4-more-fun` still runs.
+from `/game-dev-mode`, light through ultimate are blast-radius scoped, including ultimate. recompute the blast radius after every edit, including edits inside eval and playtest loops. a distinct (direct) call of a `/gdp6-evalp-*` skill still uses the whole project / full map. `/gdp6-evalp-ultimate` on a distinct call stays a full-map pre-release check.
 
-`/gdp1-settings` asks and writes `settings.md`. it shows the project-rules path and current text, and must not silently rewrite that file. `/gdp1-setup` creates `settings.md` and `project-rules.md` with defaults only if each is missing, and never overwrites existing settings or project-rules.
+when `feel-fun eval and edits` is false, containing flows skip `/gdp5-evalp-feel-fun` and `/gdp4-more-fun`: `/game-dev-mode` at light, medium, full, or ultimate, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`. minimal has no post-task playtest hook, so the flag does not add one. a direct user call of `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` still runs.
+
+`/gdp1-settings` asks and writes `settings.md`. it also helps edit `project-rules.md`: ask first, write concise, keep every request, drop a rule only if the user said to remove it, never silently rewrite. user project rules still cannot waive gdpstack gates. `/gdp1-setup` creates `settings.md` and `project-rules.md` with defaults only if each is missing, and never overwrites existing settings or project-rules. existing project `settings.md` values are left alone; new defaults apply to docs, skills, and templates for new setups only.

@@ -2,9 +2,9 @@
 
 `/gdp6-evalp-ultimate`. you may declare a loop cap when calling.
 
-inventory and system evals are scan-only and may run in parallel before edits. playtest reviewers may run in parallel within a stage behind `playtest-busy.md`. playtest-and-edit order stays sequential as below.
+inventory and system evals stay on the calling thread. playtest prep may overlap behind `playtest-busy.md`. playtest-and-edit order stays sequential as below. a distinct call is a full-map pre-release check. when `/game-dev-mode` at ultimate calls this skill, scope is blast radius only; recompute after every edit.
 
-the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game. after each edit section that changed something, call `/gdp2-what-happened`. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
+the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; then playtest-and-edit features, systems, fun when feel-fun is on, then logic, then perf, then the full game; then code eval last. after each edit section that changed something, call `/gdp2-what-happened` and name which section the table belongs to. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
 ```mermaid
 flowchart TD
@@ -15,25 +15,28 @@ flowchart TD
     S -->|revamp| SR["/gdp4-revamp-system"]
     SR --> S
     S -->|"passed || unfixable || declared cap"| U["/gdp3-update-feature-map, /gdp3-update-inventory, /gdp3-update-system-map"]
-    U --> FG1{"/gdp5-playtest-feature: full map"}
+    U --> FG1{"/gdp5-playtest-feature"}
     subgraph playtestEdit["playtest-and-edit"]
         FG1 -->|failed| FFIX[fix named issues]
         FFIX --> FG1
-        FG1 -->|"passed || unfixable || declared cap"| PS{"/gdp5-playtest-system: full map"}
+        FG1 -->|"passed || unfixable || declared cap"| PS{"/gdp5-playtest-system"}
         PS -->|failed| PSFIX[fix named issues]
         PSFIX --> PS
-        PS -->|"passed || unfixable || declared cap"| S1{"/gdp5-playtest-feel-fun, if on"}
+        PS -->|"passed || unfixable || declared cap"| S1{"/gdp5-evalp-feel-fun, if on"}
         S1 -->|failed| FUN["/gdp4-more-fun, and named feel/fun fixes"]
         FUN --> S1
-        S1 -->|"passed || unfixable || declared cap, or skipped"| LOGIC{"/gdp5-evalp-logic: full map"}
+        S1 -->|"passed || unfixable || declared cap, or skipped"| LOGIC{"/gdp5-evalp-logic"}
         LOGIC -->|failed| LFIX[fix named issues]
         LFIX --> LOGIC
-        LOGIC -->|"passed || unfixable || declared cap"| PERF{"/gdp5-playtest-perf: full map"}
+        LOGIC -->|"passed || unfixable || declared cap"| PERF{"/gdp5-playtest-perf"}
         PERF -->|failed| PFIX[fix named issues]
         PFIX --> PERF
-        PERF -->|"passed || unfixable || declared cap"| S3{"/gdp6-evalp-full: full test, full map"}
+        PERF -->|"passed || unfixable || declared cap"| S3{"/gdp6-evalp-full"}
         S3 -->|failed| S3FIX[fix named issues]
         S3FIX --> S3
+        S3 -->|"passed || unfixable || declared cap"| CODE["/gdp5-eval-code last"]
+        CODE -->|failed| CFIX[fix named issues]
+        CFIX --> CODE
     end
     FG1 -->|cannot playtest| NR["failed"]
     PS -->|cannot playtest| NR
@@ -41,14 +44,17 @@ flowchart TD
     LOGIC -->|cannot playtest| NR
     PERF -->|cannot playtest| NR
     S3 -->|cannot playtest| NR
+    CODE -->|cannot playtest| NR
     S3 -->|"this or an earlier section unfixable or hit a declared cap"| NR
-    S3 -->|all sections passed| OK["passed"]
+    CODE -->|all sections passed| OK["passed"]
+    OK --> CU["run cleanup"]
+    NR --> CU
 ```
 
-edits during earlier playtests can change later results, so the final stage is a full test of everything this run includes.
+edits during earlier playtests can change later results, so the final stages re-check what this run includes.
 
-logic is its own playtest-and-edit section immediately before perf, not gated by feel-fun. perf is its own playtest-and-edit section immediately before that last stage, not gated by feel-fun. that last stage is `/gdp6-evalp-full` as a full-map full test (same scope as a direct call). it covers every current gdp5 eval and playtest this run includes, including `/gdp5-playtest-perf` in that skill's playtest group. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
+logic is its own playtest-and-edit section immediately before perf, not gated by feel-fun. perf is its own playtest-and-edit section immediately before the full test, not gated by feel-fun. that full test is `/gdp6-evalp-full`. code eval is last. see [full test](3-full-test.md). called skills have no default cap; honor a declared cap if you set one.
 
-the release check passes only if every section this run included passed: inventory eval, systems eval, and all playtest sections.
+the release check passes only if every section this run included passed: inventory eval, systems eval, all playtest sections, and code eval. a blast-radius ultimate from `/game-dev-mode` is not a release pass; run a distinct `/gdp6-evalp-ultimate` for that.
 
 hitting unfixable or a declared cap is not a pass for that section and not a release pass, even if later sections pass. only cannot playtest stops the check immediately.

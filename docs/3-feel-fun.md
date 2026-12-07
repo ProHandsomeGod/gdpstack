@@ -1,13 +1,16 @@
 # feel and fun
 
-`/gdp5-playtest-feel-fun` and `/gdp4-more-fun` are the feel and fun eval and improve path. they can go deep, and a run may take longer. they work on any game type, on a blast radius, one system or slice, or the whole game.
+`/gdp5-evalp-feel-fun` and `/gdp4-more-fun` are the feel and fun eval and improve path. they can go deep, and a run may take longer. they work on any game type, on a blast radius, one system or slice, or the whole game.
 
-the eval judges from a thorough play of that scope (notes, video, a real-time sample, the calling skill and `playtester`). a pass is both feel and fun. a fail names the broken observables. inconclusive is not a pass. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
+first a desk-review loop reads maps, codes, and scenes. that loop is a design and implementation review, not a feel pass. then a playtest loop judges feel and fun from a thorough play of that scope (notes, video, a real-time sample, the calling skill and `playtester`). a pass is desk review plus both feel and fun. a fail names the broken observables. inconclusive is not a pass. feel-fun cannot pass on headless alone. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
 
 ```mermaid
 flowchart TD
-    A["/gdp5-playtest-feel-fun"] --> B[lock scope and game type]
-    B --> C[play the scope thoroughly]
+    A["/gdp5-evalp-feel-fun"] --> B[lock scope and game type]
+    B --> DR[desk review maps, codes, scenes]
+    DR -->|fail| DRF["worker fixes"]
+    DRF --> DR
+    DR -->|passed| C[play the scope thoroughly]
     C --> D[judge oracle and lenses]
     D --> E{feel and fun pass?}
     E -->|no| F["/gdp4-more-fun: in scope"]
@@ -31,7 +34,7 @@ the same skills work for any game type. a visual novel, a fighting game, a cozy 
 
 ## eval
 
-`/gdp5-playtest-feel-fun` locks the scope and the game type, plays that scope thoroughly, and walks a lens catalog as observations, not as a score. in a shared playtest set, it starts from the shared play; if the lenses are not yet judgeable, it may play more in the scope before a verdict. feature, system, perf, and logic can still eval from the shared evidence.
+`/gdp5-evalp-feel-fun` locks the scope and the game type, desk-reviews maps and scenes, plays that scope thoroughly, and walks a lens catalog as observations, not as a score. in a shared playtest set, it starts from the shared play; if the lenses are not yet judgeable, it may play more in the scope before a verdict. feature, system, perf, and logic can still eval from the shared evidence.
 
 the gate is binary. feel: control is responsive and readable; the player can tell what happened and attribute it to their action; interface friction counts only when it blocked play or confidence. fun: the repeated real-play loop is itself satisfying; the session was engaged rather than bored or overwhelmed; play felt authored rather than the game playing the player; characters or player-made work are judged only when they exist.
 

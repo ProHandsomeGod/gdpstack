@@ -1,27 +1,27 @@
 ---
 name: gdp4-more-fun
-description: Maximize feel and fun in a named scope by changing real play, starting from a /gdp5-playtest-feel-fun diagnosis when one exists. Use for /gdp4-more-fun, when the game is not fun enough yet, or when a containing flow needs a fun pass after /gdp5-playtest-feel-fun failed. Containing flows include this skill only when the feel-fun setting is true; a direct call still runs. Scope may be the blast radius, one system or slice, or the whole game.
+description: Maximize feel and fun in a named scope by changing real play, starting from a /gdp5-evalp-feel-fun diagnosis when one exists. Use for /gdp4-more-fun, when the game is not fun enough yet, or when a containing flow needs a fun pass after /gdp5-evalp-feel-fun failed. Containing flows include this skill only when the feel-fun setting is true; a direct call still runs. Scope may be the blast radius, one system or slice, or the whole game.
 ---
 
 # more fun
 
 Run this in the game project, not in the gdpstack plugin folder. This skill revamps the current game to make it a lot more fun. It is a maximize pass on the named scope, not one juice change. A run has two sequenced waves, may take longer, and should when the diagnosis has several fitting levers.
 
-Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-playtest-feel-fun`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
+Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-evalp-feel-fun`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
 When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
 
 ## scope
 
-Use the same scope as the `/gdp5-playtest-feel-fun` run that produced the diagnosis. If this skill was called directly, take the scope from the user: blast radius, one named system, feature, or slice, or the whole game. Stay inside that scope. Do not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
+Use the same scope as the `/gdp5-evalp-feel-fun` run that produced the diagnosis. If this skill was called directly, take the scope from the user: blast radius, one named system, feature, or slice, or the whole game. Stay inside that scope. Do not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
 
 ## before you edit
 
-If `/gdp5-playtest-feel-fun` returned a diagnosis, start from it. If this skill was run with no diagnosis, play or review the current game in the scope enough to build the same kind of diagnosis (game type, N/A list, strengths to protect, named weaknesses, fitting levers). Call `/gdp2-view-feature-map`, `/gdp2-view-inventory`, and `/gdp2-view-system-map` if you need the current indexes. Do not start a systems or inventory architecture revamp from this skill. Those are `/gdp4-revamp-system` and `/gdp4-revamp-inventory`, unless a fun change has to move wiring or extract a reusable object.
+If `/gdp5-evalp-feel-fun` returned a diagnosis, start from it. If this skill was run with no diagnosis, play or review the current game in the scope enough to build the same kind of diagnosis (game type, N/A list, strengths to protect, named weaknesses, fitting levers). Call `/gdp2-view-feature-map`, `/gdp2-view-inventory`, and `/gdp2-view-system-map` if you need the current indexes. Do not start a systems or inventory architecture revamp from this skill. Those are `/gdp4-revamp-system` and `/gdp4-revamp-inventory`, unless a fun change has to move wiring or extract a reusable object.
 
 ## start from the fail
 
-If `/gdp5-playtest-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
+If `/gdp5-evalp-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
 
 If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true. Follow `docs/for-agent/settings.md`. A direct call still runs.
 
@@ -63,4 +63,4 @@ A skilled almost-win with readable feedback and a fair retry is ordinary dramati
 
 After both waves, when the final tree is settled, call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Do not patch maps between waves, so a rolled-back creative pass is not left in the maps.
 
-Say what you changed in the game. Point to `/gdp5-playtest-feel-fun` for the feel and fun playtest.
+Say what you changed in the game. Point to `/gdp5-evalp-feel-fun` for the feel and fun playtest.
