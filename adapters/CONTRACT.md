@@ -44,7 +44,7 @@ For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
 - The documented inspect/input mechanism only. If the engine has no documented agent-callable inspect/input path, the driver is not supported.
 - Debug-only templates. They must not ship in the player release.
 - If the engine documents a time-scale or slow-mo path, the adapter may allow it as debug bullet-time for real-time playtests. Cleanup must restore normal time. Do not invent one. Feel and fun still need a real-time sample, or those judgments are not a pass.
-- Do not invent a shared driver that claims to work on every engine. Always use a per-test driver for the windowed path, and delete it after that test. If real-time control is also available, that is one extra run; both must pass.
+- Do not invent a shared driver that claims to work on every engine. Keep one installed debug driver per project for the windowed path. Each test writes a plan for that driver, and deletes the plan after that test. If real-time control is also available, that is one extra run; both must pass.
 
 ### Editor add-on
 

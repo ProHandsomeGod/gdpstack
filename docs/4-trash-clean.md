@@ -6,7 +6,7 @@ a file is a candidate only if all three hold: it is useless for the project now,
 
 scan the project, including `.cursor` and `.cursor/gdpstack/`. be stricter under `.cursor`. never isolate or delete the project rule `.cursor/rules/gdpstack.mdc`, `.cursor/gdpstack/settings.md`, `project-rules.md`, inventory and systems-map trees, `inner-loop.md`, `trash-holding/` operational files (`restore-index.md`, `run-cleanup.md`, and currently held isolates still in process), or any other file that looks like project state, settings, rules, maps, or agent memory.
 
-under `.cursor`, isolate only what is clearly disposable (orphaned playtest recordings, leftover per-test drivers, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, obviously accidental junk). if there is any doubt, mark uncertain and wait. do not isolate.
+under `.cursor`, isolate only what is clearly disposable (orphaned playtest recordings, leftover per-test plans or analysis scripts, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, obviously accidental junk). if there is any doubt, mark uncertain and wait. do not isolate.
 
 do not put disposable artifacts into `.cursor`. playtest recordings, screenshots, and one-off test scripts must be deleted after the run that created them, using `.cursor/gdpstack/trash-holding/run-cleanup.md`, not left for trash-clean.
 

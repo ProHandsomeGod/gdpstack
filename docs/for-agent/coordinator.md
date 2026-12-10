@@ -12,8 +12,8 @@ any flow with multiple distinct jobs follows these rules. that includes `/game-d
 
 main only does these jobs:
 
-- writes a plain Markdown `# heading` before each state starts, so the user can see the current state and where `/gdp2-what-happened` tables sit in the run
-- writes the todo list after the rules read
+- writes a plain Markdown `# heading` immediately on entering each state, before any thinking or prose for that state, so the user can see the current state and where `/gdp2-what-happened` tables sit in the run
+- after the rules read, copies the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). do not paste the full checklist under the chat `# Todo` heading. the `# Todo` heading may still mark that phase
 - confirms macro direction (settle overall plan: scope, effort, and what is on the list; not do the work or load large diffs)
 - delegates
 - outputs `/gdp2-what-happened` to the user
@@ -32,6 +32,8 @@ do not let one agent play two roles in the same run. keep hook isolation, single
 when a long edit skill is run alone as one distinct job, the invoking thread still delegates that job to `worker`.
 
 ## headings
+
+write each state's `# heading` immediately on entering that state, before any thinking or prose for that state.
 
 `# Settings and rules` / `# Settings & rules` displays gdpstack pre-task rules and user-defined settings and rules in a very concise list. only display rules that may affect the current run.
 
@@ -55,7 +57,7 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval code` for `/gdp5-eval-code` last
 - `# Final todo & conclusion`
 
-`# Playtest set` is the stage those skills already have for the shared playtest group: feature, system, perf, and logic, plus feel-fun when that setting is true. skip `# Playtest feel & fun` when feel-fun is false. light skips feel-fun and perf when headless-only.
+`# Playtest set` is the stage those skills already have for the shared playtest group: feature, system, visual, perf, and logic, plus feel-fun when that setting is true. skip `# Playtest feel & fun` when feel-fun is false. light skips feel-fun, perf, and visual when headless-only.
 
 `/gdp6-evalp-full`:
 

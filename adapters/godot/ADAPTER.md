@@ -64,13 +64,13 @@ Official gdpstack adapter for Godot.
 
 - Supported: yes, in-process only
 - Mechanism: `Input.parse_input_event` and `Viewport.push_input`
-- Always use a per-test driver for the windowed path, and delete it after that test. If real-time control is also available, that is one extra run; both must pass. Do not reuse a leftover driver across tests. List disposable driver paths on `.cursor/gdpstack/trash-holding/run-cleanup.md`
+- Keep one installed debug driver for the windowed path. Each test writes a plan for that driver, and deletes the plan after that test. If real-time control is also available, that is one extra run; both must pass. Reset the driver between tests. List disposable plan and script paths on `.cursor/gdpstack/trash-holding/run-cleanup.md`
 - Do not use DAP or remote-debug as a scene-tree bus
 - Do not use OS-level input injection
 - Do not use `Input.action_press` if the game needs `_input()`
 - Templates: `adapters/godot/driver/TEMPLATE.md`
 - Editor add-on template: `adapters/godot/editor-addon/TEMPLATE.md`
-- Enable a per-test driver in a verify or debug export preset, not in the player release
+- Enable the installed debug driver in a verify or debug export preset, not in the player release
 
 ## pitfalls
 
@@ -92,7 +92,7 @@ One read-only check: is this instance worth driving? Read `.cursor/gdpstack/engi
 
 ### drive
 
-Always use a fresh in-process per-test driver for the windowed path (`Input.parse_input_event` / `Viewport.push_input`), and delete it after the test. If real-time control is also available, that is one extra run; both must pass. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that drive path, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
+Use the one installed in-process debug driver for the windowed path (`Input.parse_input_event` / `Viewport.push_input`), with a per-test plan, and delete that plan after the test. If real-time control is also available, that is one extra run; both must pass. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that drive path, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
 
 ### evidence
 
@@ -100,4 +100,4 @@ Capture only what is valid for the surface you launched. Append disposable paths
 
 ### cleanup
 
-Tear down instances this run started. Never kill by process name; kill what you started. Delete the per-test driver and other disposables on `run-cleanup.md`, then clear that list. Keep only artifacts the user requested as evidence. If `Engine.time_scale` was changed, restore it to `1` before cleanup finishes, and do not leave the game slowed down.
+Tear down instances this run started. Never kill by process name; kill what you started. Delete per-test plans, scripts, and other disposables on `run-cleanup.md`, then clear that list. Keep the installed debug driver. Keep only artifacts the user requested as evidence. If `Engine.time_scale` was changed, restore it to `1` before cleanup finishes, and do not leave the game slowed down.

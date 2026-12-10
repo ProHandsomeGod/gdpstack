@@ -14,13 +14,13 @@ Follow the project rule at `.cursor/rules/gdpstack.mdc` for in-task edit rules, 
 
 Three roles. Do not let one agent play two roles in the same run.
 
-- **Main** only does the coordinator duties: writes a `# heading` before each state, writes the todo list after the rules read, confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
+- **Main** only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
 - **Worker** is the `worker` plugin agent (`agents/worker.md`). Main spawns it for the assigned task, for map patches, for hook fixes, and for fixes of named issues. It reads settings, project-rules, the project `.mdc`, and maps on spawn, then applies the effort gate and does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop.
 - **Playtester / eval** is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. Scan evals (inventory, system, code-logic, code) run as those gdp5 skill procedures on the invoking thread. Verdicts only. No edits. Author-then-fresh-verifier still applies. Only both verdicts together are a pass.
 
 ## headings
 
-Write these headings before each state (you may add or change sections depending on context):
+Write these headings immediately on entering each state, before any thinking or prose for that state (you may add or change sections depending on context):
 
 - `# Settings & rules`
 - `# Todo`
@@ -41,7 +41,7 @@ Main reads `.cursor/gdpstack/project-rules.md`. If the file is missing or empty,
 
 Main also reads `.cursor/rules/gdpstack.mdc` for the in-task edit rules, hook isolation, and run-cleanup.
 
-Then write the `# Todo` list. Confirm macro direction (scope, effort, and what is on the list) before you delegate. Do not do the work or load large diffs on main.
+Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Confirm macro direction (scope, effort, and what is on the list) before you delegate. Do not do the work or load large diffs on main.
 
 The `worker` agent must read the same settings, project-rules, and `.mdc` again on spawn, before any edit, plus the maps the `.mdc` requires. A spawned agent does not inherit main's context.
 
@@ -74,7 +74,7 @@ Only after the worker returns and `.cursor/gdpstack/inner-loop.md` is gone.
    - full: run `/gdp6-evalp-full` on the blast radius. Follow that skill.
    - ultimate: run `/gdp6-evalp-ultimate` on the blast radius. Follow that skill. This is not a full-map release check; for that, run `/gdp6-evalp-ultimate` directly.
 
-Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` in a containing flow only when the feel-fun setting is true. A direct call of those skills still runs. Light headless-only skips feel-fun and perf.
+Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` in a containing flow only when the feel-fun setting is true. A direct call of those skills still runs. Light headless-only skips feel-fun, perf, and visual.
 
 Under `# Final todo & conclusion`, check that the todos are done. Run cleanup per `docs/for-agent/verify-playtest.md`. If a todo ended as cannot playtest, unfixable, or a declared cap, close it with that outcome.
 
@@ -82,7 +82,7 @@ Under `# Final todo & conclusion`, check that the todos are done. Run cleanup pe
 
 When a playtest or eval finds issues, main spawns one `worker` agent to fix them, then the matching playtester or eval runs again. The loop ends on pass, unfixable, cannot playtest, or a declared cap. If a mutating attempt broke a game that used to play at the checkpoint, restore first. Follow `docs/for-agent/edit-checkpoint.md`. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute the blast radius after every edit.
 
-Ultimate's playtest-edit order still applies: feature, then system, then feel-fun when on, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. Do not skip ahead in that edit order. Runs stay serial: one playtester at a time, one worker at a time. Scan evals stay on the calling thread.
+Ultimate's playtest-edit order still applies: feature, then system, then feel-fun when on, then visual, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. If feel-fun is off, visual still runs, after system and before logic. Do not skip ahead in that edit order. Runs stay serial: one playtester at a time, one worker at a time. Scan evals stay on the calling thread.
 
 In a light through ultimate hook, any early exit that still finishes that containing flow still runs `/gdp5-eval-code` before cleanup. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Loop that code eval until it passes, is unfixable, or hits a declared cap. Then run comment sicko if this run includes it, then cleanup, then go on with that earlier outcome. That is not a full pass. Ultimate may skip later playtest stages after cannot playtest or unfixable, but it still runs code eval before cleanup.
 

@@ -11,7 +11,7 @@ This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/co
 
 ## headings
 
-Write these headings before each state, in this order:
+Write these headings immediately on entering each state, before any thinking or prose for that state, in this order:
 
 - `# Settings and rules`
 - `# Todo`
@@ -20,11 +20,11 @@ Write these headings before each state, in this order:
 - `# Eval code`
 - `# Final todo & conclusion`
 
-Skip feel-fun and perf in this skill. When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
+Skip feel-fun, perf, and visual in this skill. When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
 
 ## read settings
 
-Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then write the `# Todo` list.
+Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
 Headless is not visual proof, and is not perf proof. Feel-fun cannot pass on headless. Perf has no headless run. Inconclusive is not a pass.
 
@@ -47,7 +47,9 @@ If an eval says something should be revamped or otherwise fails, spawn `worker` 
 
 ### 2. playtest feature, system, and logic at the same time, headless only
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-evalp-logic` together on this skill's scope. Headless only. Skip `/gdp5-evalp-feel-fun` and `/gdp5-playtest-perf`. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared headless play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill.
+Before this playtest stage, run a code optimization pass on this skill's scope. Name only likely performance costs in the code. It is not a perf pass, and it does not replace `/gdp5-playtest-perf` or `/gdp5-eval-code`.
+
+Still spawn `playtester` for the fresh verdict, including headless. In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-evalp-logic` together on this skill's scope. Headless only. Skip `/gdp5-evalp-feel-fun`, `/gdp5-playtest-perf`, and `/gdp5-playtest-visual`. Use the same round, not a sequential "feature must pass before system starts" order. Before the shared play, run the code-logic eval in `/gdp5-evalp-logic`. After the shared play, judge every metric in the set in one eval pass. The logic playtest then evals from the shared headless play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill.
 
 Collect named issues from the set. Spawn `worker` to fix them. Do not fix named issues in-thread. Then re-run the set together. The set passes only when every skill in the set passes. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 

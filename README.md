@@ -130,19 +130,20 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) to scan for useless files, isolate them, playtest before and after, restore suspicious if failed, pending delete if passed.
     - disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!
     - ~~ofc you can tell agent to yolo.~~
-### eval playtest (8)
+### eval playtest (9)
 - [`/gdp5-eval-inventory`](skills/gdp5-eval-inventory/SKILL.md) to eval whether objects should be reusable, and whether they are flexible enough.
 - [`/gdp5-eval-system`](skills/gdp5-eval-system/SKILL.md) to eval whether any system should be revamped, including similar purpose systems that should be combined.
 - [`/gdp5-eval-code`](skills/gdp5-eval-code/SKILL.md) to eval whether code is correct, readable, and can be reduced without changing logic.
 - [`/gdp5-playtest-feature`](skills/gdp5-playtest-feature/SKILL.md) to playtest existing features.
 - [`/gdp5-playtest-system`](skills/gdp5-playtest-system/SKILL.md) to playtest all playable, visible, and hearable systems.
 - [`/gdp5-playtest-perf`](skills/gdp5-playtest-perf/SKILL.md) to playtest frame time, hitches, and load spikes.
+- [`/gdp5-playtest-visual`](skills/gdp5-playtest-visual/SKILL.md) to judge polish and publishable visual quality from video and images.
 - [`/gdp5-evalp-logic`](skills/gdp5-evalp-logic/SKILL.md) to eval coding logics, then playtest game logics and place consistency against the feature and system maps.
 - [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
 ### eval playtest edit loop: project wide (4)
 - [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to eval inventory and systems, then headless playtests, then code eval.
-- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to eval inventory and systems, then playtest features, systems, fun, logic, and performance at the same time, then code eval.
-- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, then playtest and edit features, systems, fun, logic, and performance at the same time, then code eval.
+- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to eval inventory and systems, then playtest features, systems, fun, visual, logic, and performance at the same time, then code eval.
+- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, then in one playtest set, playtest and edit features, systems, fun, visual, logic, and performance, and eval those metrics one by one, then code eval.
 - [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then perform an extra full eval, then code eval.
 
 loops on edits until [all pass] or [agent determined unfixable] as default, you may set a cap on call to prevent ~~ultra rare~~ inf loop.
@@ -150,7 +151,7 @@ loops on edits until [all pass] or [agent determined unfixable] as default, you 
 ## agents (2)
 
 - [`worker`](agents/worker.md) is the editing agent for a task, a map update, or a eval fix. it reads settings and rules before it edits. Opening a PR happens only on the original task; later poteto runs still verify and do not open a PR.
-- [`playtester`](agents/playtester.md) is the independent playtest verifier. it play and eval with headless, then driver, then real-time control when available, with video recording where required.
+- [`playtester`](agents/playtester.md) is the independent playtest verifier for every fresh playtest, including headless. it play and eval with headless, then the installed debug driver, then real-time control when available, with video recording where required.
 
 ## tested environments
 

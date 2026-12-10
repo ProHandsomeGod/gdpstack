@@ -11,7 +11,7 @@ This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/co
 
 ## headings
 
-Write these headings before each state, in this order:
+Write these headings immediately on entering each state, before any thinking or prose for that state, in this order:
 
 - `# Settings and rules`
 - `# Todo`
@@ -20,13 +20,13 @@ Write these headings before each state, in this order:
 - `# Eval code`
 - `# Final todo & conclusion`
 
-`# Playtest set` is the stage this skill already has: feature, system, perf, and logic, plus feel-fun when that setting is true. Skip `# Playtest feel & fun` when feel-fun is false. When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
+`# Playtest set` is the stage this skill already has: feature, system, visual, perf, and logic, plus feel-fun when that setting is true. Skip `# Playtest feel & fun` when feel-fun is false. When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
 
 ## read settings
 
-Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then write the `# Todo` list.
+Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
-The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof. Use the control chain in `docs/for-agent/verify-playtest.md`: headless, then driver, then real-time when available. Use driver and real-time when headless cannot help that playtest, so feel-fun and perf do run.
+The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-perf`. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof. Use the control chain in `docs/for-agent/verify-playtest.md`: headless, then driver, then real-time when available. Use driver and real-time when headless cannot help that playtest, so feel-fun, perf, and visual do run.
 
 ## callers and scope
 
@@ -45,7 +45,9 @@ If an eval says something should be revamped or otherwise fails, spawn `worker` 
 
 ### 2. the playtest set
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-evalp-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. The code-logic eval in `/gdp5-evalp-logic` still runs as part of that skill, then the logic playtest evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the control chain, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass.
+Before this playtest stage, run a code optimization pass on this skill's scope. Name only likely performance costs in the code. It is not a perf pass, and it does not replace `/gdp5-playtest-perf` or `/gdp5-eval-code`.
+
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-visual`, `/gdp5-playtest-perf`, and `/gdp5-evalp-logic` together on this skill's scope, and `/gdp5-evalp-feel-fun` only if the feel-fun setting is true. Use the same round, not a sequential "feature must pass before system starts" order. Before the shared play, run the eval stages that do not need play together. Those stages are the code-logic eval in `/gdp5-evalp-logic`, and the desk review in `/gdp5-evalp-feel-fun` when feel-fun is in the set. After the shared play, judge every metric in the set in one eval pass. The logic playtest then evals from the shared play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the control chain, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass.
 
 Collect named issues from the set. Spawn `worker` to fix them. Do not fix named issues in-thread. Then re-run the set together. After a feel-fun fail, and only if feel-fun is in the set, spawn `worker` to run `/gdp4-more-fun`, then re-run the set. The set passes only when every skill in the set passes. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 
@@ -76,7 +78,7 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 
 **Go on** does not mean the skill is finished. Before you conclude, still run `# Eval code`, then comment sicko if this run includes it, then cleanup. This applies to every go-on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
 
-A full pass of this set also needs inventory eval, system eval, perf, logic, code eval, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
+A full pass of this set also needs inventory eval, system eval, visual, perf, logic, code eval, and feel-fun when that skill is in the set. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 A failed or unfixable section is not a pass. If a loop left the game broken, spawn `worker` to fix that first so it launches and is playable.
 

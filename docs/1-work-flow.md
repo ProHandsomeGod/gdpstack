@@ -8,7 +8,7 @@ the project `.mdc` keeps in-task edit rules, project-rules, hook isolation, sing
 
 `/gdp5-eval-inventory` and `/gdp5-eval-system` stay callable on their own. when run alone they only judge and may point at a revamp; they do not start a revamp unless you ask. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
 
-the light and medium playtests run criteria in the set at once from one shared play; see [verify playtest](3-verify-playtest.md). `/gdp6-evalp-light` is the light batch (evals, then headless playtests, then code eval); see [light test](3-light-test.md). `/gdp6-evalp-medium` is the medium batch; see [medium test](3-medium-test.md). `/gdp6-evalp-full` is a callable full eval; see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
+the light and medium playtests run criteria in the set at once from one shared play, and they judge those criteria in one eval pass. full is still one set and one run, but it evals the metrics one by one. see [verify playtest](3-verify-playtest.md). `/gdp6-evalp-light` is the light batch (evals, then headless playtests, then code eval); see [light test](3-light-test.md). `/gdp6-evalp-medium` is the medium batch; see [medium test](3-medium-test.md). `/gdp6-evalp-full` is a callable full eval; see [full test](3-full-test.md). the heavy eval edit is in [ultimate](4-ultimate.md).
 
 ```mermaid
 flowchart TD
@@ -30,11 +30,11 @@ flowchart TD
         HOOK -->|ultimate| ULT["/gdp6-evalp-ultimate on the blast radius"]
         LIGHT -->|failed| LFIX["main spawns one worker; playtester or eval re-runs"]
         LFIX --> LIGHT
-        MED -->|failed| MFIX["main spawns one worker; playtester or eval re-runs"]
+        MED -->|failed| MFIX["one worker, playtester per re-runs"]
         MFIX --> MED
-        FULL -->|failed| FFIX["main spawns one worker; playtester or eval re-runs"]
+        FULL -->|failed| FFIX["one worker, playtester per re-runs"]
         FFIX --> FULL
-        ULT -->|failed| UFIX["main spawns one worker; playtester or eval re-runs"]
+        ULT -->|failed| UFIX["one worker, playtester per re-runs"]
         UFIX --> ULT
     end
     HOOK -->|minimal| DONE["run cleanup"]
@@ -69,11 +69,11 @@ if pstack is not available, the worker agent always does the task without `/pote
 
 ## roles
 
-- main only does the coordinator duties: writes a `# heading` before each state, writes the todo list after the rules read, confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. it owns scheduling, and does not review or edit. see [coordinator](for-agent/coordinator.md) (agents use that path).
+- main only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. it owns scheduling, and does not review or edit. see [coordinator](for-agent/coordinator.md) (agents use that path).
 - worker is the `worker` agent in `agents/worker.md`. main spawns it for the task, for map patches, for hook fixes, and for fixes of named issues. it reads settings, project-rules, gdpstack rules, and maps on spawn, applies the effort gate, then does the assigned work (and `/poteto-mode` when gated). Opening a PR happens only on the original task. only one editing worker at a time.
-- playtester / eval is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. scan evals run as those gdp5 skill procedures on the invoking thread. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
+- playtester / eval is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict, including headless. scan evals run as those gdp5 skill procedures on the invoking thread. verdicts only. no edits. author-then-fresh-verifier still applies. only both verdicts together are a pass.
 
-runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review. ultimate's playtest-edit order stays: feature, then system, then feel-fun if on, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. do not skip ahead in that edit order. in a light through ultimate hook, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then comment sicko if that run includes it, then cleanup, then go on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
+runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review. ultimate's playtest-edit order stays: feature, then system, then feel-fun if on, then visual, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. if feel-fun is off, visual still runs, after system and before logic. do not skip ahead in that edit order. in a light through ultimate hook, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then comment sicko if that run includes it, then cleanup, then go on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 - during the work:
     - follow user project rules at `.cursor/gdpstack/project-rules.md`. they add constraints and cannot waive gdpstack gates.
@@ -89,7 +89,7 @@ runs stay serial: one playtester at a time, one worker at a time. a playtest set
     - before a mutating edit, the agent checkpoints and may roll back if the game breaks. see [edit checkpoint](1-edit-checkpoint.md).
 
 - during the eval:
-    - from `/game-dev-mode`, light through ultimate are blast-radius scoped. light is headless-only for playtests and skips feel-fun and perf. medium and above use driver and real-time when headless cannot help.
+    - from `/game-dev-mode`, light through ultimate are blast-radius scoped. light is headless-only for playtests and skips feel-fun, perf, and visual. medium and above use driver and real-time when headless cannot help.
     - the calling skill and `playtester` both playtest. only both passing is a pass. see [verify playtest](3-verify-playtest.md).
     - for real-time games, agents may slow the game so it can finish an action, then set speed back.
     - feel and fun: see [feel and fun](3-feel-fun.md).

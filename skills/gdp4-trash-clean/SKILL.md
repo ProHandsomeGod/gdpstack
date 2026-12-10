@@ -35,7 +35,7 @@ Never isolate or delete these, even if they look unused:
 
 ### disposable under `.cursor`
 
-Under `.cursor`, isolate only what is clearly disposable: orphaned playtest recordings, leftover per-test drivers, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, and obviously accidental junk. If there is any doubt, mark uncertain and wait. Do not isolate.
+Under `.cursor`, isolate only what is clearly disposable: orphaned playtest recordings, leftover per-test plans or analysis scripts, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, and obviously accidental junk. If there is any doubt, mark uncertain and wait. Do not isolate.
 
 Do not delete, and do not candidate as trash outside those disposable cases:
 

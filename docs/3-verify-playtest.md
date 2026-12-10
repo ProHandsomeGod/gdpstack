@@ -41,9 +41,11 @@ scan evals stay on the calling thread. runs stay serial: one playtester at a tim
 
 ## playtester
 
-`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, `/gdp5-playtest-perf`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"`.
+`/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, `/gdp5-playtest-perf`, `/gdp5-playtest-visual`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), each do one author play pass, then spawn `Task` with `subagent_type: "playtester"` for every fresh playtest, including headless.
 
-when they run as one shared set (`/game-dev-mode` at light or medium, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). light is headless-only and skips feel-fun and perf. this agent is not a user-facing command.
+when they run as one shared set (`/game-dev-mode` at light or medium, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. before the shared play, light and medium run the eval stages that do not need play together, and full runs those stages one by one. those stages are the code-logic eval and the desk review when feel-fun is in the set. after that play, light and medium judge every criterion in one eval pass. full is still one set and one run. for an evidence-based eval, full records all evidence for the set, then evals each criterion one by one from that recorded evidence. for a playtesting-based eval, full stays in the same playtest gameplay and evals each criterion one by one. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). light is headless-only and skips feel-fun, perf, and visual. this agent is not a user-facing command.
+
+before playtest, name likely performance costs in the code. that naming pass is not a perf pass, and `/gdp5-eval-code` stays last. cover target items in one run; shortcut middle steps that are not under test, and record those shortcuts in the notes. keep one installed debug driver; each test writes a plan for it.
 
 pass the test plan, launch and controls from `verify-<game>`. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
@@ -54,13 +56,13 @@ this flow is for both the author play pass and the `playtester` pass, independen
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video on windowed runs. `/gdp5-playtest-perf` needs no video: evidence is testing notes plus an in-engine timing log.
 
 1. play first on the control chain that applies, and write notes as observations. record video only for the playtests that need it on windowed runs.
-    - for feature, system, feel-fun, and logic: headless edit loop, then driver edit loop, then real-time control edit loop if available. after a later-loop fix, re-run earlier gates. driver always runs in the windowed path. real-time control is an extra run when available; both must pass. create a per-test driver for the driver loop and delete it after the test.
+    - for feature, system, feel-fun, visual, and logic: headless edit loop, then driver edit loop, then real-time control edit loop if available. after a later-loop fix, re-run earlier gates. driver always runs in the windowed path. real-time control is an extra run when available; both must pass. use the one installed debug driver with a per-test plan for the driver loop, and delete that plan after the test.
     - perf: one windowed run only (driver or real-time), no headless.
 
 2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed.
 
 3. then the existing playtest -> eval loop if needed. playtester never patches.
 
-append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
+append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. keep the installed debug driver. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
 
 feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md). agent procedure is in `docs/for-agent/verify-playtest.md`.
