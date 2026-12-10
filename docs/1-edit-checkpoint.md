@@ -1,8 +1,8 @@
 # edit checkpoint
 
-before a mutating edit, the agent takes a local git snapshot. if that edit breaks the game (it will not boot, crashes, or cannot be played), the agent rolls back and tries a different approach, up to 3 times, then stays on the last working tree.
+before a mutating edit, the agent requests a local git snapshot with a job file, and the open engine add-on runs git. if that edit breaks the game (it will not boot, crashes, or cannot be played), the agent rolls back and tries a different approach, up to 3 times, then stays on the last working tree.
 
-this does not need GitHub. if the project already has git, that repo is left alone. if it does not, the agent may create a temporary local git repo, and deletes it when the edit run finishes.
+this does not need GitHub. if the project already has git, that repo is left alone. if it does not, the open engine add-on may create a temporary local git repo, and deletes it when the edit run finishes.
 
 ```mermaid
 flowchart TD

@@ -46,6 +46,17 @@ For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
 - If the engine documents a time-scale or slow-mo path, the adapter may allow it as debug bullet-time for real-time playtests. Cleanup must restore normal time. Do not invent one. Feel and fun still need a real-time sample, or those judgments are not a pass.
 - Do not invent a shared driver that claims to work on every engine. Always use a per-test driver for the windowed path, and delete it after that test. If real-time control is also available, that is one extra run; both must pass.
 
+### Editor add-on
+
+- Supported or not
+- A debug-only editor add-on that runs while the editor is open
+- It reads the job file, writes the result file, and keeps the status file fresh, as in `docs/for-agent/verify-playtest.md`
+- It runs git for a `checkpoint` or `restore` job
+- It deletes the one-time job file and result file after they are no longer used
+- Use only an editor add-on mechanism that the engine documents. Do not invent one.
+- Do not invent one add-on that claims to work on every engine
+- Template: `adapters/<id>/editor-addon/TEMPLATE.md` when the pack ships one
+
 ### Pitfalls
 
 - Fail-closed rules for this engine

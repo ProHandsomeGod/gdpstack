@@ -81,11 +81,33 @@ this flow is for both the author play pass and the `playtester` pass, independen
 
 3. then the existing playtest -> eval loop if needed. playtester never patches.
 
+## engine job files
+
+engine work uses three files, for any engine:
+
+- status: `.cursor/gdpstack/engine-jobs/status`
+- job: `.cursor/gdpstack/engine-jobs/job`
+- result: `.cursor/gdpstack/engine-jobs/result`
+
+a debug editor add-on runs while the editor is open. it writes the status file while the editor is open, and it deletes the status file when the editor closes. the status file records the time of its last write. `verify-<game>` states how often the add-on refreshes that time.
+
+read the status file to see whether the engine is open. do not use a terminal command to check whether the engine process is running.
+
+if the status file is missing, or its recorded time is older than the refresh interval in `verify-<game>`, the engine is not open. open the engine only as the last option, with the launch recipe in `verify-<game>`. after the engine is open, continue with the job file.
+
+write one verb in the job file to request doctor, drive, `drive suite`, cleanup, composition pin, or packed export. do not use a terminal command for those requests.
+
+the add-on does that job inside the open engine, then writes the result file. read the result file.
+
+the job file and the result file are one-time files. the add-on deletes the job file after it reads the job. the add-on deletes the result file when it starts the next job, when it runs cleanup, and when the editor closes. when either file is created, append its path to `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not use a terminal command to delete them.
+
+do not use a terminal command to append an audit log, to copy evidence, or to scan inventory or composition. use file read and write for those. do not create an audit log unless the run requires one.
+
 ## run cleanup
 
-do not leave disposable playtest artifacts under `.cursor/` after the run. append each disposable path (images, test scripts, per-test drivers, playtest recordings, timing logs) to `.cursor/gdpstack/trash-holding/run-cleanup.md` when you create it. store those files outside `.cursor/` when practical, or under `trash-holding/` only for the duration of the run. do not commit them.
+do not leave disposable playtest artifacts under `.cursor/` after the run. append each disposable path (images, test scripts, per-test drivers, playtest recordings, timing logs, the job file, and the result file) to `.cursor/gdpstack/trash-holding/run-cleanup.md` when you create it. store those files outside `.cursor/` when practical, or under `trash-holding/` only for the duration of the run. do not commit them.
 
-when the run ends, including a fail, cannot playtest, or unfixable exit, delete every path on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. this is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list before clearing. main and every playtest-included flow own cleanup at end of run.
+when the run ends, including a fail, cannot playtest, or unfixable exit, the debug editor add-on deletes the job file and the result file. delete every other path on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. this is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list before clearing. main and every playtest-included flow own cleanup at end of run.
 
 missing notes, or a missing video on a playtest that needs one, or a missing timing log for perf, is a named fail, not cannot playtest, unless they also could not play. no artifact means the play pass is incomplete; do not pass. inconclusive is not a pass.
 

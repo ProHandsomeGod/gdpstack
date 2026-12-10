@@ -22,6 +22,8 @@ a mutating attempt is one pass of `/gdp4-more-fun` (each wave is its own attempt
 
 only the agent that made the edit takes the checkpoint and rolls back. `playtester` never takes a checkpoint and never rolls back.
 
+the agent does not run git in the terminal. write `checkpoint` in the job file to take the snapshot, and write `restore` in the job file to roll back. the debug editor add-on runs git for those jobs. follow the engine job files in [verify playtest](verify-playtest.md). if the status file shows the engine is not open, open the engine only as the last option, then write the job. if the engine is still not open, say so and skip this path.
+
 if `git` is not available, say so and skip this path. do not invent a second backup system.
 
 ## snapshot

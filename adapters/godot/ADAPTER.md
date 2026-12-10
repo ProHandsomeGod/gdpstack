@@ -69,6 +69,7 @@ Official gdpstack adapter for Godot.
 - Do not use OS-level input injection
 - Do not use `Input.action_press` if the game needs `_input()`
 - Templates: `adapters/godot/driver/TEMPLATE.md`
+- Editor add-on template: `adapters/godot/editor-addon/TEMPLATE.md`
 - Enable a per-test driver in a verify or debug export preset, not in the player release
 
 ## pitfalls
@@ -83,11 +84,11 @@ Official gdpstack adapter for Godot.
 
 ### launch
 
-Use the exact editor or export commands for this project, and say how to tell the instance is ready. Include teardown. Pick the surface that matches the work: logic (headless editor), packed smoke (exported binary), or visual (non-headless editor or debug build).
+Use the exact editor or export commands for this project, and say how to tell the instance is ready. Include teardown. Use this launch only as the last option, when the status file is missing or old. Pick the surface that matches the work: logic (headless editor), packed smoke (exported binary), or visual (non-headless editor or debug build).
 
 ### doctor
 
-One read-only check: is this instance worth driving? Process up, Godot version as expected, project path, log, display name, and any feature flags the interview found.
+One read-only check: is this instance worth driving? Read `.cursor/gdpstack/engine-jobs/status` as a file. If that status file is fresh, the engine is open. Also check the Godot version, project path, log, display name, and any feature flags the interview found. Follow the engine job files in `docs/for-agent/verify-playtest.md`.
 
 ### drive
 
