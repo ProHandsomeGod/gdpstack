@@ -19,8 +19,8 @@ Main publishes the table from notes under the run's headings. Do not rewrite wor
 
 Otherwise output a markdown table with three columns:
 
-- **what changed.** Paths of the files or objects that were edited, added, or removed
-- **purpose.** Why that change was made
-- **blast radius.** Scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. Use the same blast-radius idea as the main-thread playtest set and `/gdp5-playtest-feature`. If the change hits input, the player, a save path, or a scene change, use the full map. If the radius is uncertain, or the mapped set is small, use the full map. This table can feed the later playtest radius.
+- **what changed.** Say changed from [original] to [after edit]. Do not list only paths.
+- **purpose.** Why, in plain words that are easy to understand.
+- **blast radius.** Which scripts, scenes, and other assets, and which features or systems, are affected in which part. Use the same blast-radius idea as the main-thread playtest set and `/gdp5-playtest-feature`. If the change hits input, the player, a save path, or a scene change, use the full map. If the radius is uncertain, or the mapped set is small, use the full map. This table can feed the later playtest radius.
 
-Present the table and stop. Do not start a playtest, a map update, or another edit from this skill.
+Keep the table simple and concise. Present the table and stop. Do not start a playtest, a map update, or another edit from this skill.

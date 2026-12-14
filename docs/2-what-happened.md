@@ -14,10 +14,10 @@ flowchart TD
     C --> D[next step]
 ```
 
-the table has three columns:
+the table has three columns. keep it simple and concise:
 
-- what changed: paths of the files or objects that were edited, added, or removed
-- purpose: why that change was made
-- blast radius: scenes, scripts, autoloads, and resources touched, and which features and systems that expands to. same idea as the main-thread playtest set and `/gdp5-playtest-feature`. a shared primitive expands to the full map. this table can feed the later playtest radius.
+- what changed: say changed from [original] to [after edit]. do not list only paths.
+- purpose: why, in plain words that are easy to understand.
+- blast radius: which scripts, scenes, and other assets, and which features or systems, are affected in which part. same idea as the main-thread playtest set and `/gdp5-playtest-feature`. a shared primitive expands to the full map. this table can feed the later playtest radius.
 
 if nothing was edited in the current stage, say so and stop. do not invent rows.

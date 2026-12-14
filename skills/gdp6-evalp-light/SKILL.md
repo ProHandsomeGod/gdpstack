@@ -1,11 +1,11 @@
 ---
 name: gdp6-evalp-light
-description: Run a light eval and playtest batch on a game project; all scan evals together, then headless-only playtests that headless can do, then code eval last. Use for /gdp6-evalp-light, or when the main thread at light effort runs this after a task.
+description: Run a light eval and playtest batch on a game project; all scan evals together, then headless-only playtests that headless can do, then code eval, then rules eval last. Use for /gdp6-evalp-light, or when the main thread at light effort runs this after a task.
 ---
 
 # evalp light
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the light post-task batch. `/game-dev-mode` at light effort uses this after a task. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the light post-task batch. It runs code eval before rules eval. `/game-dev-mode` at light effort uses this after a task. A user can also run it alone.
 
 This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Fixes spawn `worker`. Scan evals stay on the calling thread. Fresh play goes to `playtester`.
 
@@ -18,11 +18,10 @@ Write these headings immediately on entering each state, before any thinking or 
 - `# Eval inventory & system`
 - `# Playtest feature & system & logic`
 - `# Eval code`
+- `# Eval rules`
 - `# Final todo & conclusion`
 
-Skip feel-fun, perf, and visual in this skill. When `# Comment sicko` runs, place it after `# Eval code`, and before the final check.
-
-## read settings
+Skip feel-fun, perf, and visual in this skill. ## read settings
 
 Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
@@ -55,19 +54,17 @@ Collect named issues from the set. Spawn `worker` to fix them. Do not fix named 
 
 If this task or a fix adds or changes a feature, spawn `worker` to write or update that feature map entry and its observable end state before the feature playtest can pass.
 
-### 3. code eval last
+### 3. code eval, then rules eval last
 
 Under `# Eval code`, call `/gdp5-eval-code` on this skill's scope. Follow that skill. On fail, spawn `worker` to fix named issues and retry. Loop until it passes, or until unfixable or a declared cap.
 
-## comment sicko
-
-If this skill is the one the user invoked, or the gdp6 hook `/game-dev-mode` called, and pstack is available, under `# Comment sicko` call `/no-comments` after `# Eval code`, and before the final check. If pstack is missing, skip. If another gdp6 skill called this skill, skip (the outer skill runs it).
+Under `# Eval rules`, call `/gdp5-eval-rules` on this skill's scope. Follow that skill. On fail, spawn `worker` to fix named rules issues and retry. Loop until it passes, or until unfixable or a declared cap.
 
 ## rounds and when you may go on
 
 There is no default cap. Honor a cap only if the user declared one on this call. Loop until the gates pass, or until unfixable, cannot playtest, or that declared cap. Caps are in `docs/for-agent/verify-playtest.md`.
 
-**A full pass of this skill** is only when inventory eval, system eval, every playtest in the set, and `/gdp5-eval-code` all passed.
+**A full pass of this skill** is only when inventory eval, system eval, every playtest in the set, `/gdp5-eval-code`, and `/gdp5-eval-rules` all passed.
 
 **Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/game-dev-mode` called this set: finish the outer gdpstack wrap-up) only if:
 
@@ -76,15 +73,15 @@ There is no default cap. Honor a cap only if the user declared one on this call.
 - a section is unfixable, or
 - a declared cap stopped an earlier section.
 
-**Go on** does not mean the skill is finished. Before you conclude, still run `# Eval code`, then comment sicko if this run includes it, then cleanup. This applies to every go-on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
+**Go on** does not mean the skill is finished. Before you conclude, still run `# Eval code`, then `# Eval rules`, then cleanup. This applies to every go-on: cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass.
 
-A full pass also needs inventory eval, system eval, logic, and code eval. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then comment sicko if this run includes it, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
+A full pass also needs inventory eval, system eval, logic, and code eval. If those have not passed but feature and system playtest have, go on as not a full pass only when the exit is unfixable or a declared cap. If this containing flow still finishes after an early exit, still run `# Eval code`, then `# Eval rules`, then cleanup, then go on with that earlier outcome, not as a pass. That early exit is cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 Under `# Final todo & conclusion`, check that the todos are done. Run cleanup per `docs/for-agent/verify-playtest.md`.
 
 ## cannot playtest
 
-Cannot playtest is an exit gate in a playtest stage only. Follow `docs/for-agent/verify-playtest.md`. Any early exit that still finishes this containing flow still runs `/gdp5-eval-code` (loop until that code-eval loop passes, is unfixable, or hits a declared cap), then comment sicko if this run includes it, then cleanup. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working if you can. Go on with that earlier outcome, not as a pass.
+Cannot playtest is an exit gate in a playtest stage only. Follow `docs/for-agent/verify-playtest.md`. Any early exit that still finishes this containing flow still runs `/gdp5-eval-code` (loop until that code-eval loop passes, is unfixable, or hits a declared cap), then `/gdp5-eval-rules` (loop until that rules-eval loop passes, is unfixable, or hits a declared cap), then cleanup. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. Leave the game working if you can. Go on with that earlier outcome, not as a pass.
 
 ## bullet-time
 

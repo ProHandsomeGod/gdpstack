@@ -22,12 +22,18 @@ flowchart TD
   H -->|feature, system, feel-fun, or logic| CH[control chain]
   H -->|perf| L[one windowed run: notes and timing log]
   subgraph chain["control chain except perf"]
-    CH --> HL[headless edit loop]
-    HL --> DR[driver edit loop]
-    DR --> RT{real-time control available?}
-    RT -->|yes| RTC[real-time control edit loop]
+    CH --> HL{headless edit loop}
+    HL -->|failed| HLF[worker fixes]
+    HLF --> HL
+    HL -->|passed| DR{driver edit loop}
+    DR -->|failed| DRF[worker fixes]
+    DRF --> DR
+    DR -->|passed| RT{real-time control available?}
+    RT -->|yes| RTC{real-time control edit loop}
     RT -->|no| EV
-    RTC --> EV[eval from notes and artifact]
+    RTC -->|failed| RTCF[worker fixes]
+    RTCF --> RTC
+    RTC -->|passed| EV[eval from notes and artifact]
   end
   L --> EV
   EV --> CU[run cleanup]
@@ -45,7 +51,7 @@ scan evals stay on the calling thread. runs stay serial: one playtester at a tim
 
 when they run as one shared set (`/game-dev-mode` at light or medium, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. before the shared play, light and medium run the eval stages that do not need play together, and full runs those stages one by one. those stages are the code-logic eval and the desk review when feel-fun is in the set. after that play, light and medium judge every criterion in one eval pass. full is still one set and one run. for an evidence-based eval, full records all evidence for the set, then evals each criterion one by one from that recorded evidence. for a playtesting-based eval, full stays in the same playtest gameplay and evals each criterion one by one. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). light is headless-only and skips feel-fun, perf, and visual. this agent is not a user-facing command.
 
-before playtest, name likely performance costs in the code. that naming pass is not a perf pass, and `/gdp5-eval-code` stays last. cover target items in one run; shortcut middle steps that are not under test, and record those shortcuts in the notes. keep one installed debug driver; each test writes a plan for it.
+before playtest, name likely performance costs in the code. that naming pass is not a perf pass. `/gdp5-eval-code` runs before `/gdp5-eval-rules`, and rules eval stays last. cover target items in one run; shortcut middle steps that are not under test, and record those shortcuts in the notes. keep one installed debug driver; each test writes a plan for it.
 
 pass the test plan, launch and controls from `verify-<game>`. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
@@ -63,6 +69,6 @@ this flow is for both the author play pass and the `playtester` pass, independen
 
 3. then the existing playtest -> eval loop if needed. playtester never patches.
 
-append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. keep the installed debug driver. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
+append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. keep the installed debug driver. treat evidence as temporary unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
 
 feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md). agent procedure is in `docs/for-agent/verify-playtest.md`.

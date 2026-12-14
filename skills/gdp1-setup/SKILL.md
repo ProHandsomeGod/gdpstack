@@ -1,6 +1,6 @@
 ---
 name: gdp1-setup
-description: Write a project-local always-applied gdpstack rule in a game project. pstack is optional. Use for /gdp1-setup, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
+description: Write a project-local always-applied gdpstack rule and edit-rules file in a game project. pstack is optional. Use for /gdp1-setup, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
 ---
 
 # setup gdpstack
@@ -51,33 +51,59 @@ If a generated skill already exists at `.cursor/skills/verify-*/SKILL.md` in thi
 
 ## write the rule
 
-Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the template below. Fill the slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none). Then write the systems map, the inventory, the settings file, and the project-rules file as the next sections say.
+Create `.cursor/rules/` in the game project if needed. Write `.cursor/rules/gdpstack.mdc` as an always-applied rule from the mdc template below. Fill the slots. Keep the mdc short: always-on pointers, roles, hook isolation, outer playbook pointer, proof gates, and a pointer to the edit-rules file.
 
-If the file already exists, keep any already-filled `verify-<game>` name unless the user asked to reset it. Do not silently overwrite a filled name with the placeholder. Re-run `/gdp1-setup` when this rule template changes so existing projects pick up roles, hook isolation, project-rules, and the pointer to `/game-dev-mode`. Setup still must not overwrite existing `settings.md` or `project-rules.md`.
+Then write `.cursor/gdpstack/edit-rules.md` from the edit-rules template below. Fill the same slots. For the Composition section, keep only the branch that applies (the project has a place-and-tune document, or it has none). Setup always overwrites an existing edit-rules file with the current template. Then write the systems map, the inventory, the settings file, and the project-rules file as the next sections say.
+
+### mdc template
 
 ```markdown
 ---
-description: gdpstack working rules for this game project
+description: gdpstack always-on pointers for this game project
 alwaysApply: true
 ---
 
 # gdpstack
 
-This is a game project. Use `verify-<game>` as the matching control surface. When a pstack playbook says `control-ui`, `control-cli`, or "control skill", use `verify-<game>` instead. Do not open a browser to drive this game.
+In-task edit rules live at `.cursor/gdpstack/edit-rules.md`. Before any edit, the worker reads that file, plus `.cursor/gdpstack/settings.md` and `.cursor/gdpstack/project-rules.md`. It does not need to read this whole rule for those edit constraints.
 
-`/game-dev-mode` is the outer gdpstack playbook. Use it for main-thread game work after setup. This rule does not auto-run the outer after-task hook. Direct `/gdp*` commands still run their own skill procedures.
+When a pstack playbook asks for `control-ui`, `control-cli`, or a "control skill", use `verify-<game>` instead. Do not open a browser to drive the game.
 
 ## roles
 
 Three roles. Do not let one agent play two roles in the same run. Shared main-thread duties are in `docs/for-agent/coordinator.md`.
 
 - **Main** only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
-- **Worker** is the `worker` plugin agent (`agents/worker.md`). `/game-dev-mode` reads settings, project-rules, and this rule, then spawns that agent for the assigned task, for map patches, for hook fixes, and for fixes of named issues. The agent reads those files and the maps again on spawn, applies the effort gate, then does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Opening a PR happens only on the original task. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop. New comments are banned when writing code.
-- **Playtester / eval** is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. Scan evals (inventory, system, code-logic, code) run as those gdp5 skill procedures on the invoking thread. Verdicts only. No edits. Author-then-fresh-verifier still applies. Only both verdicts together are a pass.
-
-## user project rules
+- **Worker** is the `worker` plugin agent (`agents/worker.md`). `/game-dev-mode` reads settings, project-rules, edit-rules, and this rule, then spawns that agent for the assigned task, for map patches, for hook fixes, and for fixes of named issues. The agent reads settings, project-rules, edit-rules, and the maps again on spawn, applies the effort gate, then does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Opening a PR happens only on the original task. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop. New comments are banned when writing code.
+- **Playtester / eval** is the eval and playtest path: the calling skill runs the author play pass, then `playtester` for the fresh verdict. Scan evals (inventory, system, rules, code-logic, code) run as those gdp5 skill procedures on the invoking thread. Verdicts only. No edits. Author-then-fresh-verifier still applies. Only both verdicts together are a pass.
 
 Read `.cursor/gdpstack/project-rules.md` before editing. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates: eval and playtest hooks, cannot playtest, unfixable, checkpoints, hook isolation, and single-thread editing.
+
+## outer playbook
+
+For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, edit-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop; Opening a PR only on the original task), then runs the task-done check, `/gdp2-what-happened`, the map patch, the effort hook, the final task eval and rules eval loop, and cleanup. That loop uses a fresh subagent to check both that the user's assigned tasks are all done after all eval and playtest, and that edits follow gdpstack edit-rules and project-rules. This rule does not auto-run those outer steps after every task.
+
+## hook isolation
+
+Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. While that file exists, do not run `/gdp2-what-happened`, the incremental map patch, or the effort hook. An inner playbook task ended, not the outer task. After the child returns, the worker deletes the marker. Then `/game-dev-mode` continues its outer wrap-up.
+
+## playtest and eval roles
+
+Scan evals stay on the calling thread. Runs stay serial: one playtester at a time, one worker at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then `/gdp5-eval-rules` (loop each until it passes, is unfixable, or hits a declared cap), then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
+
+## proof
+
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proved once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Before you release the game, run `/gdp6-evalp-ultimate`.
+```
+
+### edit-rules template
+
+Write or overwrite `.cursor/gdpstack/edit-rules.md` with this body. Fill the slots the same way as the mdc. Always overwrite an existing edit-rules file.
+
+```markdown
+# gdpstack edit rules
+
+Workers read this file before any edit. Do not waive these rules from project-rules.
 
 ## before any edit
 
@@ -105,23 +131,13 @@ For new work and for edits, take the minimum change. Deletion has no size cap on
 
 After each edit that creates, changes, moves, or removes a reusable object, system, or feature, patch only those entries and their index path, including a local 30/15 split or merge of that leaf. Leave unrelated maps and leaves alone. Follow `docs/for-agent/map-storage.md`. Adding a new system to the map before it is written is that same patch. Adding a new reusable object when you make it is that same patch. Writing a feature entry and its observable end state before that feature can pass is that same patch. Do not call a full `/gdp3-update-*` for this.
 
-During a run, especially when creating files, append each disposable path to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Include images, test plans, analysis or control scripts, and playtest recordings. Delete each disposable as soon as the test that used it is done. Keep fewer than 30 files for that test. Keep the installed debug driver. When the run ends, including a fail, cannot playtest, or unfixable exit, delete every path still on that list, then clear the list. Do not leave those artifacts in the project or in `.cursor`. This list is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test.
+## checkpoint
 
-## outer playbook
+Before a mutating edit, follow `docs/for-agent/edit-checkpoint.md`. Snapshot once at the start of the attempt. If a mutating attempt broke a game that used to play at the checkpoint, restore first.
 
-For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop; Opening a PR only on the original task), then runs `/gdp2-what-happened`, the map patch, and the effort hook. This rule does not auto-run those outer steps after every task.
+## run cleanup
 
-## hook isolation
-
-Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. While that file exists, do not run `/gdp2-what-happened`, the incremental map patch, or the effort hook. An inner playbook task ended, not the outer task. After the child returns, the worker deletes the marker. Then `/game-dev-mode` continues its outer wrap-up.
-
-## playtest and eval roles
-
-Scan evals stay on the calling thread. Runs stay serial: one playtester at a time, one worker at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-eval-code` (loop until that code-eval loop passes, is unfixable, or hits a declared cap), then comment sicko if that run includes it, then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
-
-## proof
-
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proven once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Before you release the game, run `/gdp6-evalp-ultimate`.
+During a run, especially when creating files, append each disposable path to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Include images, test plans, analysis or control scripts, playtest recordings, and other evidence. Delete each disposable as soon as the test that used it is done. Keep fewer than 30 files for that test. Keep the installed debug driver. Treat evidence as temporary unless the user said to keep it. In a shared playtest set, do not delete a shared artifact before the last metric that needs it. Delete when the set, or the last needing metric, finishes, unless the user needs it. When the run ends, including a fail, cannot playtest, or unfixable exit, delete every path still on that list, then clear the list. Do not leave those artifacts in the project or in `.cursor`. This list is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test.
 ```
 
 For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tune document is a scene; `<reusable_instance>` is instance. The inventory file lists reusable nodes and scenes.
@@ -213,6 +229,6 @@ user rules add constraints. they cannot waive gdpstack gates.
 
 If the file already exists, leave it. Never overwrite existing project-rules.
 
-## after the rule, map, inventory, settings, and project-rules are written
+## after the rule, edit-rules, map, inventory, settings, and project-rules are written
 
-Tell the user the path of the rule, the systems map, the inventory, the settings file, and the project-rules file. Say that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Say whether you wrote `.cursor/gdpstack/settings.md` with defaults, or left an existing settings file unchanged. Say whether you wrote `.cursor/gdpstack/project-rules.md` as a starter, or left an existing project-rules file unchanged. Say whether pstack is available for the `/poteto-mode` inner path, or missing so the `worker` agent does the task without `/poteto-mode`. Point them to `/gdp1-settings` to change effort and feel-fun, and to help edit project rules when asked. Point them to `/game-dev-mode` as the outer playbook after setup. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path. Remind them to reload Cursor after this setup when the rule template changed.
+Tell the user the path of the rule, the edit-rules file, the systems map, the inventory, the settings file, and the project-rules file. Say that all are project-local, and which adapter matched, or that the engine is unknown and was bound from the project. Say that setup overwrote edit-rules with the current template. Say that the systems map must list every system, that every new system must be added there, and that the inventory must list every reusable object. Say that the inventory is entered at `.cursor/gdpstack/inventory/inventory.md`, and the systems map at `.cursor/gdpstack/systems-map/systems-map.md`. Say whether you wrote `.cursor/gdpstack/settings.md` with defaults, or left an existing settings file unchanged. Say whether you wrote `.cursor/gdpstack/project-rules.md` as a starter, or left an existing project-rules file unchanged. Say that `.cursor/gdpstack/edit-rules.md` was written or overwritten. Say whether pstack is available for the `/poteto-mode` inner path, or missing so the `worker` agent does the task without `/poteto-mode`. Point them to `/gdp1-settings` to change effort and feel-fun, and to help edit project rules when asked. Point them to `/game-dev-mode` as the outer playbook after setup. Point them to `docs/2-map-storage.md` for how the three maps are stored. Say if you had to ask anything. Offer `/gdp1-setup-proj-verify` next. Do not run that skill unless they ask. Do not invent a Cursor plugin install click-path. Remind them to reload Cursor after this setup when the rule template changed.

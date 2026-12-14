@@ -2,7 +2,7 @@
 
 shared main-thread duties for any multi-job gdpstack flow. skills may point here instead of pasting the same long rules. agent procedure stays in `docs/for-agent/` and in the skill. do not point agents at numbered `docs/N-*.md` files for procedure.
 
-also follow [settings](settings.md), [verify playtest](verify-playtest.md), and [edit checkpoint](edit-checkpoint.md). new comments are banned when writing code (project `.mdc` and `agents/worker.md`). for existing comments, `/gdp6-evalp-*` may call pstack `/no-comments` once per run when that section applies.
+also follow [settings](settings.md), [verify playtest](verify-playtest.md), and [edit checkpoint](edit-checkpoint.md). new comments are banned when writing code (`.cursor/gdpstack/edit-rules.md` and `agents/worker.md`).
 
 ## which flows
 
@@ -17,14 +17,14 @@ main only does these jobs:
 - confirms macro direction (settle overall plan: scope, effort, and what is on the list; not do the work or load large diffs)
 - delegates
 - outputs `/gdp2-what-happened` to the user
-- at the end, checks that the todos are done
+- at the end, checks that the todos are done. in `/game-dev-mode`, after that check, after all eval and playtest loops, and before cleanup, spawn a fresh subagent that checks whether the user's assigned tasks are all done. this extra pass catches a later eval or playtest edit that changed something so it no longer matches the user's assigned tasks. it edit-loops until the assigned tasks strictly pass, or until unfixable, cannot playtest, or a declared cap
 
 if a todo ends as cannot playtest, unfixable, or a declared cap, main may close that todo with that outcome. the final check is not stuck waiting for a pass.
 
 large or distinct jobs go to subagents:
 
 - `worker` for the assigned task, map patches, hook fixes, ultimate's map update stage, long edit skills when they are a distinct job (`/gdp4-more-fun`, `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-trash-clean`), and fixes of named issues
-- the calling skill runs author play and scan evals (inventory, system, code-logic, code) as those skill procedures
+- the calling skill runs author play and scan evals (inventory, system, rules, code-logic, code) as those skill procedures
 - `playtester` for the fresh play verdict after author play
 
 do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one playtester at a time, one worker at a time.
@@ -43,7 +43,7 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 
 - `# Settings & rules`
 - `# Todo`
-- `# Main quests`
+- `# Main tasks`
 - `# Map updates`
 - `# Eval [what]` or `# Playtest [what]` for each eval or playtest, or `# Eval x & y` / `# Playtest x & y` when several share a section
 - `# Final todo & conclusion`
@@ -54,6 +54,7 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Todo`
 - `# Eval [what]` when that skill has an eval batch
 - `# Playtest [what]` or `# Playtest x & y`
+- `# Eval code` for `/gdp5-eval-code`, then `# Eval rules` for `/gdp5-eval-rules` after code eval
 - `# Eval code` for `/gdp5-eval-code` last
 - `# Final todo & conclusion`
 
@@ -65,6 +66,7 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Todo`
 - `# Eval [what]` or `# Eval x & y`
 - `# Playtest [what]` or `# Playtest x & y`
+- `# Eval rules`
 - `# Eval code`
 - `# Final todo & conclusion`
 
@@ -75,6 +77,7 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval [what]` or `# Eval x & y`
 - `# Playtest [what]` or `# Playtest x & y`
 - `# Eval playtest full`
+- `# Eval rules`
 - `# Eval code`
 - `# Final todo & conclusion`
 
@@ -87,8 +90,6 @@ a playtest skill run alone:
 
 `/gdp2-what-happened` after a fix that edited the game or the maps. name which eval or playtest the table belongs to when more than one is in the section.
 
-comment-sicko heading, when that section runs, is `# Comment sicko`. place it after the eval and playtest work, including `/gdp5-eval-code`, and before the final check.
-
 ## spawn brief
 
 main does not pre-decide `/poteto-mode`. the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task (so the worker knows whether Opening a PR is in scope). do not put the effort-gate result in the brief.
@@ -96,6 +97,8 @@ main does not pre-decide `/poteto-mode`. the brief names the task, the effort le
 ## reading flow
 
 main and each spawned agent read what they need, because a spawned agent does not inherit context. keep map reads before any edit.
+
+before any edit, workers read `.cursor/gdpstack/edit-rules.md`, plus settings and project-rules. they do not need the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
 
 spawned playtesters and workers still read what they need on spawn.
 
@@ -109,12 +112,4 @@ main-to-sub and sub-to-main is very concise. do not copy large chunks of words, 
 
 for every output to the user, including `/gdp2-what-happened`: no jargon unless really necessary, and speak coherently. state simply and concisely, sometimes wittily, like one human talking to another. do not turn the report into a joke. do not invent a new table format if one already exists.
 
-## comment sicko
-
-new comments are banned when writing code.
-
-for existing comments, each `/gdp6-evalp-*` skill gets a section that calls pstack `/no-comments` if pstack is available (that skill spawns Comment Sicko). do not invent a `/comment-sicko` wrapper or a fake API. if pstack is missing, skip that section.
-
-heading is `# Comment sicko`. place it after the eval and playtest work, including `/gdp5-eval-code`, and before the final check.
-
-a gdp6 skill runs comment-sicko only when this skill is the one the user invoked, or the gdp6 hook `/game-dev-mode` called. if this skill was called by another gdp6 skill, skip it (the outer skill runs it). when `/gdp6-evalp-ultimate` calls `/gdp6-evalp-full`, do not run that section twice in the same run.
+`/gdp2-what-happened` columns: what changed says from [original] to [after edit]; purpose says why in plain words; blast radius names which scripts, scenes, and other assets, and which features or systems, are affected in which part.

@@ -7,7 +7,7 @@ first a desk-review loop reads maps, codes, and scenes. that loop is a design an
 ```mermaid
 flowchart TD
     A["/gdp5-evalp-feel-fun"] --> B[lock scope and game type]
-    B --> DR[desk review maps, codes, scenes]
+    B --> DR{desk review maps, codes, scenes}
     DR -->|fail| DRF["worker fixes"]
     DRF --> DR
     DR -->|passed| C[play the scope thoroughly]

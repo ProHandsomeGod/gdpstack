@@ -22,12 +22,18 @@ flowchart TD
   H -->|feature, system, feel-fun, or logic| CH[control chain]
   H -->|perf| L[one windowed run: notes and timing log]
   subgraph chain["control chain except perf"]
-    CH --> HL[headless edit loop]
-    HL --> DR[driver edit loop]
-    DR --> RT{real-time control available?}
-    RT -->|yes| RTC[real-time control edit loop]
+    CH --> HL{headless edit loop}
+    HL -->|failed| HLF[worker fixes]
+    HLF --> HL
+    HL -->|passed| DR{driver edit loop}
+    DR -->|failed| DRF[worker fixes]
+    DRF --> DR
+    DR -->|passed| RT{real-time control available?}
+    RT -->|yes| RTC{real-time control edit loop}
     RT -->|no| EV
-    RTC --> EV[eval from notes and artifact]
+    RTC -->|failed| RTCF[worker fixes]
+    RTCF --> RTC
+    RTC -->|passed| EV[eval from notes and artifact]
   end
   L --> EV
   EV --> CU[run cleanup]
@@ -37,7 +43,7 @@ if the agent does not know how to play, it figures it out. if it cannot, fail cl
 
 ## roles
 
-main owns scheduling (see [coordinator](coordinator.md)). the calling skill runs the author play pass and scan evals; `playtester` is the fresh play verdict. playtester and desk evals return verdicts only; they do not edit. any editing agent is a single-threaded worker. fixes spawn `worker`. scan evals stay on the calling thread. there is no scan-only eval agent. runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review. ultimate's playtest-edit order still applies: feature, then system, then feel-fun when on, then visual, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`. if feel-fun is off, visual still runs, after system and before logic. do not skip ahead in that edit order. do not invent an MCP API.
+main owns scheduling (see [coordinator](coordinator.md)). the calling skill runs the author play pass and scan evals; `playtester` is the fresh play verdict. playtester and desk evals return verdicts only; they do not edit. any editing agent is a single-threaded worker. fixes spawn `worker`. scan evals stay on the calling thread. there is no scan-only eval agent. runs stay serial: one playtester at a time, one worker at a time. a playtest set is still one shared play per review. ultimate's playtest-edit order still applies: feature, then system, then feel-fun when on, then visual, then logic, then perf, then `/gdp6-evalp-full`, then `/gdp5-eval-code`, then `/gdp5-eval-rules`. if feel-fun is off, visual still runs, after system and before logic. do not skip ahead in that edit order. do not invent an MCP API.
 
 ## playtester
 
@@ -119,9 +125,9 @@ do not use a terminal command to append an audit log, to copy evidence, or to sc
 
 do not leave disposable playtest artifacts under `.cursor/` after the run. append each disposable path (images, test plans, analysis or control scripts, playtest recordings, timing logs, the job file, and the result file) to `.cursor/gdpstack/trash-holding/run-cleanup.md` when you create it. store those files outside `.cursor/` when practical, or under `trash-holding/` only for the duration of the run. do not commit them. the installed debug driver stays installed; do not list it as a disposable.
 
-delete each disposable as soon as the test that used it is done, not only at the end of the outer run. for a playtest, keep fewer than 30 files for that test. delete the rest after that test is done. required evidence (notes, video, timing log) stays until that test's eval is done. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list. prefer the engine add-on and the job or file path for deletes. do not use a terminal command to delete engine job files or result files.
+delete each disposable as soon as the test that used it is done, not only at the end of the outer run. for a playtest, keep fewer than 30 files for that test. delete the rest after that test is done. treat evidence as temporary unless the user said to keep it. required evidence (notes, video, timing log) stays until that test's eval is done, then delete it unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. delete when the set, or the last needing metric, finishes, unless the user needs it. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list. prefer the engine add-on and the job or file path for deletes. do not use a terminal command to delete engine job files or result files.
 
-when the run ends, including a fail, cannot playtest, or unfixable exit, the debug editor add-on deletes the job file and the result file. delete every other path still on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. this is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. main and every playtest-included flow own cleanup at end of run.
+when the run ends, including a fail, cannot playtest, or unfixable exit, the debug editor add-on deletes the job file and the result file. delete every other path still on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. leave no leftovers from the run. this is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. main and every playtest-included flow own cleanup at end of run.
 
 missing notes, or a missing video on a playtest that needs one, or a missing timing log for perf, is a named fail, not cannot playtest, unless they also could not play. no artifact means the play pass is incomplete; do not pass. inconclusive is not a pass.
 
@@ -158,4 +164,4 @@ a missing drive path is not cannot playtest. unattended loops stay off, and the 
 
 if this attempt broke a game that used to play at the checkpoint, restore first from [edit checkpoint](edit-checkpoint.md). cannot playtest is not the exit after a successful restore. a mutating fix in an eval or edit loop that changes the game, including a worker fix of named issues, takes one snapshot at the start of that attempt, per that doc. if the game was never playable, cannot playtest is still the exit; do not invent a rollback.
 
-code eval is the containing flow's wrap-up for the code itself. it is not a reward for earlier evals or playtests passing. so in `/game-dev-mode` hooks and in `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`, any early exit that still finishes that containing flow still runs code eval before cleanup. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. after that exit, run `/gdp5-eval-code`, and loop that code-eval loop until it passes, is unfixable, or hits a declared cap. then run comment sicko if this run includes it. then cleanup. then go on with that earlier outcome. that is not a full pass. a declared cap on an earlier section still starts code eval. a declared cap or unfixable inside the code-eval loop itself ends that loop after it ran, and the flow then continues to comment sicko, if this run includes it, and to cleanup. ultimate may skip later playtest stages after cannot playtest or unfixable, but it still runs code eval before cleanup. a lone playtest or eval skill that does not include code eval stays as it is.
+code eval and rules eval are the containing flow's wrap-up for the code itself and for rules alignment. they are not a reward for earlier evals or playtests passing. so in `/game-dev-mode` hooks and in `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then `/gdp5-eval-rules`, before cleanup. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass. after that exit, run `/gdp5-eval-code`, and loop that code-eval loop until it passes, is unfixable, or hits a declared cap. then run `/gdp5-eval-rules`, and loop that rules-eval loop until it passes, is unfixable, or hits a declared cap. then cleanup. then go on with that earlier outcome. that is not a full pass. a declared cap on an earlier section still starts code eval and rules eval. a declared cap or unfixable inside either of those loops ends that loop after it ran, and the flow then continues to the next wrap-up step and to cleanup. ultimate may skip later playtest stages after cannot playtest or unfixable, but it still runs code eval and rules eval before cleanup. a lone playtest or eval skill that does not include those wrap-ups stays as it is. a lone `/gdp5-eval-code` call does not run rules eval.

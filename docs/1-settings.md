@@ -8,7 +8,7 @@ user project rules live at `.cursor/gdpstack/project-rules.md`. setup writes tha
   - true or false.
   - default false.
 - main thread effort: minimal, light, medium, full, or ultimate.
-  - minimal: after the task, no eval or playtest. `/gdp2-what-happened` and the map patch still run. never call `/poteto-mode`. this is the old light behavior.
+  - minimal: after the task-done check, `/gdp2-what-happened`, and the map patch, no gdp6 playtest hook. the final task-and-rules check in `/game-dev-mode` still runs `/gdp5-eval-rules` on the blast radius. never call `/poteto-mode`.
   - light: after the task, `/gdp6-evalp-light` on the blast radius. never call `/poteto-mode`.
   - medium: after the task, `/gdp6-evalp-medium` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
   - full: after the task, `/gdp6-evalp-full` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
@@ -22,4 +22,4 @@ from `/game-dev-mode`, light through ultimate are blast-radius scoped. recompute
 
 when feel fun is off, those flows skip the feel fun evalp and `/gdp4-more-fun`. you can still call `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` directly.
 
-`/game-dev-mode` reads these settings, project-rules, and the project `.mdc` before it spawns the `worker` agent. the worker reads them again on spawn before it edits. see [work flow](1-work-flow.md).
+`/game-dev-mode` reads these settings, project-rules, edit-rules, and the project `.mdc` before it spawns the `worker` agent. the worker reads settings, project-rules, and edit-rules again on spawn before it edits. see [work flow](1-work-flow.md).

@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, hook fix, long edit skill, or named-issue fix. Reads settings, project-rules, gdpstack rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
+description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, hook fix, long edit skill, or named-issue fix. Reads settings, project-rules, edit-rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
 is_background: true
 ---
 
@@ -14,8 +14,8 @@ Before any edit, read:
 
 1. `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: full) and say so.
 2. `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
-3. `.cursor/rules/gdpstack.mdc` for the in-task edit rules, hook isolation, single-thread editing, checkpoints, run-cleanup, and the comment ban.
-4. Inventory and systems map through `/gdp2-view-inventory` and `/gdp2-view-system-map` before any edit, as the `.mdc` requires. Start at each index; open only the path you need. Do not read whole map trees, including `leaves/`, unless this job needs them.
+3. `.cursor/gdpstack/edit-rules.md` for the in-task edit rules: before-any-edit, composition, presentation, minimum change, the comment ban, checkpoints, and run-cleanup. Do not read the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
+4. Inventory and systems map through `/gdp2-view-inventory` and `/gdp2-view-system-map` before any edit, as edit-rules requires. Start at each index; open only the path you need. Do not read whole map trees, including `leaves/`, unless this job needs them.
 
 Then apply the effort gate to this job, before you edit. The spawn brief names the effort level and whether pstack is available. It does not pre-decide `/poteto-mode`. Easy-fast definition and gate:
 
@@ -29,6 +29,6 @@ If `/poteto-mode` runs, write `.cursor/gdpstack/inner-loop.md` first. Leave the 
 
 New comments are banned when writing code.
 
-Then do only the assigned task. Follow `docs/for-agent/edit-checkpoint.md` before a mutating edit. Follow `docs/for-agent/coordinator.md` for communication.
+Then do only the assigned task. Follow `docs/for-agent/edit-checkpoint.md` before a mutating edit. Follow `docs/for-agent/coordinator.md` for communication. Follow edit-rules for run-cleanup: delete temporary files right after use; treat evidence as temporary unless the user said to keep it.
 
 Return notes to main for `/gdp2-what-happened`. Reply in very concise notes, plus a git diff when that is necessary. Do not reply with long errors, debug logs, or other long unnecessary context. When a pointer is needed, give a file path and line numbers. Do not publish that report yourself.

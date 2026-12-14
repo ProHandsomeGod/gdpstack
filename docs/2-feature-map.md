@@ -14,7 +14,7 @@ flowchart TD
     A[before a playtest] --> B["/gdp2-view-feature-map"]
     B --> C{map complete for this scope?}
     C -->|missing or incomplete| D["/gdp3-update-feature-map"]
-    D --> E["/gdp5-playtest-feature"]
+    D --> E{"/gdp5-playtest-feature"}
     C -->|yes| E
     E -->|fail| F[fix named issues]
     F --> E

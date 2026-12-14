@@ -1,11 +1,11 @@
 ---
 name: gdp5-playtest-visual
-description: Judge polish and publishable visual quality from playtest video and images, or during play. Use for /gdp5-playtest-visual, a visual polish check, or when a viewable playtest flow includes it. Does not replace feature, system, or feel-fun.
+description: Judge polish and publishable visual quality from playtest video and images, or during play. Treat the game as a published game. Find all problems and weaknesses. Judge strictly. Use for /gdp5-playtest-visual, a visual polish check, or when a viewable playtest flow includes it. Does not replace feature, system, or feel-fun.
 ---
 
 # playtest visual
 
-Run this in the game project, not in the gdpstack plugin folder. This skill judges publishable visual quality from video and images captured in play, or by reading those artifacts during play. It does not replace `/gdp5-playtest-feature`, `/gdp5-playtest-system`, or `/gdp5-evalp-feel-fun`. Headless is not visual proof. Do not invent a video-reading API. Use only tools and artifacts this environment already has.
+Run this in the game project, not in the gdpstack plugin folder. This skill judges publishable visual quality from video and images captured in play, or by reading those artifacts during play. Treat the game as a published game. Find all problems and weaknesses. Judge strictly. Do not soft-pass a prototype that would fail as a published game. Name every visible weakness in scope. It does not replace `/gdp5-playtest-feature`, `/gdp5-playtest-system`, or `/gdp5-evalp-feel-fun`. Headless is not visual proof. Do not invent a video-reading API. Use only tools and artifacts this environment already has.
 
 When this skill is run alone as a multi-job flow (author play, fresh playtest, and a fix loop), the invoking thread is main. Follow `docs/for-agent/coordinator.md`. Write headings `# Settings and rules`, `# Todo`, `# Playtest loop [number]`, and `# Final todo & conclusion` immediately on entering each state, before any thinking or prose for that state. Put the todo checklist in the session todolist tool (`TodoWrite` if offered; otherwise keep it in the reply). Do not paste the full checklist under the chat `# Todo` heading. The calling skill runs the author play pass. Fresh play goes to `playtester`, including headless. Fixes spawn `worker`. Do not fix named issues in-thread.
 
@@ -18,12 +18,13 @@ Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`.
 
 ## what to judge
 
-Judge only what a real renderer shows in the required artifact:
+Judge only what a real renderer shows in the required artifact. Use a published-game bar:
 
 1. Clarity: can the player read the scene, UI, and important targets without guessing.
 2. Consistency: lighting, scale, and style hold across the path you played.
 3. Polish: no obvious glitches, clipping, missing textures, or broken cameras that a publishable build would still show.
 4. Presentation: first moments and key transitions look intentional, not placeholder.
+5. Weaknesses: name every visible problem or weakness in scope. Do not soft-pass a prototype look that would fail as a published game.
 
 You may not skip this, and you may not pass with no evidence. A compile, a unit-test green, and headless logs are not a pass. Inconclusive is not a pass.
 
@@ -37,4 +38,4 @@ If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/veri
 
 ## evidence
 
-Need testing notes plus video or images from a real renderer. Headless captures are not visual proof. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Delete each disposable when this test is done. Keep fewer than 30 files for this test. Required evidence stays until this test's eval is done.
+Need testing notes plus video or images from a real renderer. Headless captures are not visual proof. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Delete each disposable when this test is done, unless the user said to keep it. Keep fewer than 30 files for this test. Treat evidence as temporary unless the user said to keep it. In a shared set, do not delete a shared artifact before the last metric that needs it.
