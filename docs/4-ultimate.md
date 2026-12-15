@@ -2,59 +2,72 @@
 
 `/gdp6-evalp-ultimate`. you may declare a loop cap when calling.
 
-inventory and system evals stay on the calling thread. runs stay serial: one playtester at a time, one worker at a time. playtest-and-edit order stays sequential as below. a distinct call is a full-map pre-release check. when `/game-dev-mode` at ultimate calls this skill, scope is blast radius only; recompute after every edit.
+inventory and system evals run in an owning eval-and-fix subagent. runs stay serial: one owning eval-and-fix subagent at a time. playtest-and-edit order stays sequential as below. a distinct call with no declared scope is a full-map pre-release check. a declared scope wins. when `/game-dev-mode` at ultimate calls this skill with no declared scope, scope is blast radius only; recompute after every edit.
 
 the flow, in this order: eval-revamp inventory, then systems; update the feature, inventory, and systems maps; a code optimization naming pass (likely performance costs only; not a perf pass); then playtest-and-edit features, systems, fun when feel-fun is on, then visual, then logic, then perf, then the full game; then code eval, then rules eval last. if feel-fun is off, visual still runs, after system and before logic. after each edit section that changed something, call `/gdp2-what-happened` and name which section the table belongs to. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
 ```mermaid
 flowchart TD
-    A["/gdp6-evalp-ultimate"] --> I{"/gdp5-eval-inventory"}
-    I -->|revamp| IR["/gdp4-revamp-inventory"]
-    IR --> I
-    I -->|"passed || unfixable || declared cap"| S{"/gdp5-eval-system"}
-    S -->|revamp| SR["/gdp4-revamp-system"]
-    SR --> S
-    S -->|"passed || unfixable || declared cap"| U["/gdp3-update-feature-map, /gdp3-update-inventory, /gdp3-update-system-map"]
-    U --> FG1{"/gdp5-playtest-feature"}
-    subgraph playtestEdit["playtest-and-edit"]
-        FG1 -->|failed| FFIX[fix named issues]
-        FFIX --> FG1
-        FG1 -->|"passed || unfixable || declared cap"| PS{"/gdp5-playtest-system"}
-        PS -->|failed| PSFIX[fix named issues]
-        PSFIX --> PS
-        PS -->|"passed || unfixable || declared cap"| S1{"/gdp5-evalp-feel-fun, if on"}
-        S1 -->|failed| FUN["/gdp4-more-fun, and named feel/fun fixes"]
-        FUN --> S1
-        S1 -->|"passed || unfixable || declared cap, or skipped"| VIS{"/gdp5-playtest-visual"}
-        VIS -->|failed| VFIX[fix named visual issues]
-        VFIX --> VIS
-        VIS -->|"passed || unfixable || declared cap"| LOGIC{"/gdp5-evalp-logic"}
-        LOGIC -->|failed| LFIX[fix named issues]
-        LFIX --> LOGIC
-        LOGIC -->|"passed || unfixable || declared cap"| PERF{"/gdp5-playtest-perf"}
-        PERF -->|failed| PFIX[fix named issues]
-        PFIX --> PERF
-        PERF -->|"passed || unfixable || declared cap"| S3{"/gdp6-evalp-full"}
-        S3 -->|failed| S3FIX[fix named issues]
-        S3FIX --> S3
-        S3 -->|"passed || unfixable || declared cap"| CODE{"/gdp5-eval-code"}
-        CODE -->|failed| CFIX[fix named issues]
-        CFIX --> CODE
-        CODE -->|done| RULES{"/gdp5-eval-rules"}
-        RULES -->|failed| RFIX[fix named rules issues]
-        RFIX --> RULES
-    end
-    PS -->|cannot playtest| CODE
-    S1 -->|cannot playtest| CODE
-    VIS -->|cannot playtest| CODE
-    LOGIC -->|cannot playtest| CODE
-    PERF -->|cannot playtest| CODE
-    S3 -->|cannot playtest| CODE
-    RULES -->|all sections passed| OK["passed"]
-    RULES -->|cannot playtest, unfixable, declared cap, or an earlier section did not pass| NR["failed"]
-    OK --> CU["run cleanup"]
-    NR --> CU
+  A["/gdp6-evalp-ultimate"] --> INV{"eval-revamp inventory"}
+  INV -->|finished after a fix| INVNEW["spawn new subagent"]
+  INVNEW --> INV
+  INV -->|pass, no fix| SYS{"eval-revamp systems"}
+  INV -->|unfixable or declared cap| SYS
+  SYS -->|finished after a fix| SYSNEW["spawn new subagent"]
+  SYSNEW --> SYS
+  SYS -->|pass, no fix| MAP["worker updates maps"]
+  SYS -->|unfixable or declared cap| MAP
+  MAP --> OPT["code optimization naming pass"]
+  OPT --> FEAT{"feature playtest-edit"}
+  FEAT -->|finished after a fix| FEATNEW["spawn new playtester"]
+  FEATNEW --> FEAT
+  FEAT -->|pass, no fix| SYSP{"system playtest-edit"}
+  FEAT -->|unfixable or declared cap| SYSP
+  FEAT -->|cannot playtest| CODE
+  SYSP -->|finished after a fix| SYSPNEW["spawn new playtester"]
+  SYSPNEW --> SYSP
+  SYSP -->|pass, no fix, and feel-fun on| FUN{"feel-fun when on"}
+  SYSP -->|unfixable or declared cap, and feel-fun on| FUN
+  SYSP -->|pass, no fix, and feel-fun off| VIS
+  SYSP -->|unfixable or declared cap, and feel-fun off| VIS
+  SYSP -->|cannot playtest| CODE
+  FUN -->|finished after a fix| FUNNEW["spawn new playtester"]
+  FUNNEW --> FUN
+  FUN -->|pass, no fix| VIS{"visual playtest-edit"}
+  FUN -->|unfixable or declared cap| VIS
+  FUN -->|cannot playtest| CODE
+  VIS -->|finished after a fix| VISNEW["spawn new playtester"]
+  VISNEW --> VIS
+  VIS -->|pass, no fix| LOG{"logic playtest-edit"}
+  VIS -->|unfixable or declared cap| LOG
+  VIS -->|cannot playtest| CODE
+  LOG -->|finished after a fix| LOGNEW["spawn new playtester"]
+  LOGNEW --> LOG
+  LOG -->|pass, no fix| PERF{"perf playtest-edit"}
+  LOG -->|unfixable or declared cap| PERF
+  LOG -->|cannot playtest| CODE
+  PERF -->|finished after a fix| PERFNEW["spawn new playtester"]
+  PERFNEW --> PERF
+  PERF -->|pass, no fix| FULL{"/gdp6-evalp-full"}
+  PERF -->|unfixable or declared cap| FULL
+  PERF -->|cannot playtest| CODE
+  FULL -->|finished after a fix| FULLNEW["spawn new subagent"]
+  FULLNEW --> FULL
+  FULL -->|pass, no fix| CODE{"/gdp5-eval-code"}
+  FULL -->|unfixable or declared cap| CODE
+  FULL -->|cannot playtest| CODE
+  CODE -->|finished after a fix| CNEW["spawn new subagent"]
+  CNEW --> CODE
+  CODE -->|pass, no fix| RULES{"/gdp5-eval-rules"}
+  CODE -->|unfixable or declared cap| RULES
+  RULES -->|finished after a fix| RUNEW["spawn new subagent"]
+  RUNEW --> RULES
+  RULES -->|all sections passed| OK["passed"]
+  RULES -->|cannot playtest, unfixable, declared cap, or an earlier section did not pass| NR["failed"]
+  OK --> CU["whole-run what-happened; run cleanup"]
+  NR --> CU
 ```
+
 
 edits during earlier playtests can change later results, so the final stages re-check what this run includes.
 

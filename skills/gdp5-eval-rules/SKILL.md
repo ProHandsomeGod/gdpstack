@@ -9,6 +9,8 @@ Run this in the game project, not in the gdpstack plugin folder. This skill is "
 
 ## scope
 
+The user can declare the scope when they call this skill. A declared scope wins over the default. A declared scope is a folder, a system, a feature, or a file set, as the user names it.
+
 - **From `/game-dev-mode`.** Blast radius. Recompute after every edit when this run is blast-radius scoped.
 - **Direct call of this skill, or of `/gdp6-evalp-full` or another skill that includes it.** Full project, unless the caller named a folder, system, or file set.
 - Items outside the scope stay unevaled this run: name them, and do not treat them as passes.
@@ -34,9 +36,9 @@ Do not invent rules. Do not waive a gate because a user rule asks to. Cannot pla
 
 ## callers
 
-- **When run alone.** This skill owns the loop: eval, spawn `worker` to fix named rules issues, re-eval, until pass, unfixable, or a declared cap. Leave the game working.
+- **When run alone.** This skill owns the loop: eval, the owning subagent edits named rules issues, re-eval, until pass, unfixable, or a declared cap. Leave the game working.
 - **`/game-dev-mode` at any effort, including minimal.** From that outer playbook, the final task-and-rules subagent runs this skill on the blast radius after all eval and playtest loops. At light and above, the matching `/gdp6-evalp-*` skill also calls it after `/gdp5-eval-code`. At minimal, there is no gdp6 hook, so that final subagent is the rules check.
-- **Any `/gdp6-evalp-*`.** Call this skill after `/gdp5-eval-code`. Return the verdict so the caller can spawn `worker` to fix and re-run this skill. That caller owns the outer loop and go-on.
+- **Any `/gdp6-evalp-*`.** Call this skill after `/gdp5-eval-code`. Return the verdict so the caller can run the eval-and-fix loop. That caller owns the outer loop and go-on.
 
 A lone `/gdp5-eval-code` call does not run this skill.
 

@@ -7,13 +7,15 @@ description: Judge polish and publishable visual quality from playtest video and
 
 Run this in the game project, not in the gdpstack plugin folder. This skill judges publishable visual quality from video and images captured in play, or by reading those artifacts during play. Treat the game as a published game. Find all problems and weaknesses. Judge strictly. Do not soft-pass a prototype that would fail as a published game. Name every visible weakness in scope. It does not replace `/gdp5-playtest-feature`, `/gdp5-playtest-system`, or `/gdp5-evalp-feel-fun`. Headless is not visual proof. Do not invent a video-reading API. Use only tools and artifacts this environment already has.
 
-When this skill is run alone as a multi-job flow (author play, fresh playtest, and a fix loop), the invoking thread is main. Follow `docs/for-agent/coordinator.md`. Write headings `# Settings and rules`, `# Todo`, `# Playtest loop [number]`, and `# Final todo & conclusion` immediately on entering each state, before any thinking or prose for that state. Put the todo checklist in the session todolist tool (`TodoWrite` if offered; otherwise keep it in the reply). Do not paste the full checklist under the chat `# Todo` heading. The calling skill runs the author play pass. Fresh play goes to `playtester`, including headless. Fixes spawn `worker`. Do not fix named issues in-thread.
+When this skill is run alone as a multi-job flow, the invoking thread is main. Follow `docs/for-agent/coordinator.md` and the eval-and-fix loop in `docs/for-agent/verify-playtest.md`. Write headings `# Settings and rules`, `# Todo`, `# Playtest loop [number]`, and `# Final todo & conclusion` immediately on entering each state, before any thinking or prose for that state. Put the todo checklist in the session todolist tool (`TodoWrite` if offered; otherwise keep it in the reply). Do not paste the full checklist under the chat `# Todo` heading. Spawn `playtester` as the owning eval-and-fix subagent, including headless. Do not fix named issues on main.
 
 ## callers
 
+The user can declare the scope when they call this skill. A declared scope wins over the default. A declared scope is a folder, a system, a feature, or a file set, as the user names it.
+
 Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`.
 
-- **When run alone.** Use the blast-radius scope from `/gdp5-playtest-feature` unless the user named a scope. This skill owns the loop: loop until the visual gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working.
+- **When run alone.** Use the full map / full project unless the user declared a scope. A declared scope wins. This skill owns the outer eval-and-fix loop until the visual gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working.
 - **Containing flows.** Included in every viewable playtest flow: `/gdp6-evalp-medium`, `/gdp6-evalp-full`, `/gdp6-evalp-ultimate`, and `/game-dev-mode` when that hook is medium or above. In ultimate's sequential playtest-edit order, run it after feel-fun and before logic. If feel-fun is off, run it after system and before logic. In the medium and full playtest sets, run it in the same round as the other playtests. Light is headless-only, and headless is not visual proof, so light skips this skill.
 
 ## what to judge
@@ -30,9 +32,9 @@ You may not skip this, and you may not pass with no evidence. A compile, a unit-
 
 ## each round: two stages
 
-The calling skill runs the author play: play and write notes first, then eval from the notes and the video or images. Then spawn `Task` with `subagent_type: "playtester"`. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the one installed debug driver and plan, shortcuts, caps, and how verdicts combine. Do not restate those rules or the agent's rules. Only both the author verdict and the `playtester` verdict together are a pass.
+Spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the one installed debug driver and plan, shortcuts, caps, and the eval-and-fix loop. Do not restate those rules or the agent's rules. A direct pass is when that subagent passes on its first eval and fixed nothing.
 
-If the visual gate fails and this skill owns the loop (run alone), spawn `worker` to fix the named visual issues. That fix starts the next round. After a fix that edited the game or the maps, main outputs `/gdp2-what-happened` and names which playtest the table belongs to. Playtest again, and both stages run again, with a new `playtester`.
+If the visual gate fails and this skill owns the loop (run alone), the owning `playtester` edits the named visual issues in the same run and re-evals. After that subagent finishes, spawn a new `playtester`. The loop ends on a direct pass with no fix. After a fix that edited the game or the maps, main outputs `/gdp2-what-happened` and names which playtest the table belongs to.
 
 If the failure is cannot playtest, that is the exit. Follow `docs/for-agent/verify-playtest.md`. The visual gate is not a pass.
 

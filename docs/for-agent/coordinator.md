@@ -6,7 +6,7 @@ also follow [settings](settings.md), [verify playtest](verify-playtest.md), and 
 
 ## which flows
 
-any flow with multiple distinct jobs follows these rules. that includes `/game-dev-mode`, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, `/gdp6-evalp-ultimate`, and any other multi-stage skill (example: a playtest skill run alone that does author play, a fresh playtest, and a fix loop). the invoking thread is main for that run.
+any flow with multiple distinct jobs follows these rules. that includes `/game-dev-mode`, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, `/gdp6-evalp-ultimate`, and any other multi-stage skill (example: a playtest skill run alone that owns an eval-and-fix loop). the invoking thread is main for that run.
 
 ## main-thread duties
 
@@ -17,19 +17,21 @@ main only does these jobs:
 - confirms macro direction (settle overall plan: scope, effort, and what is on the list; not do the work or load large diffs)
 - delegates
 - outputs `/gdp2-what-happened` to the user
-- at the end, checks that the todos are done. in `/game-dev-mode`, after that check, after all eval and playtest loops, and before cleanup, spawn a fresh subagent that checks whether the user's assigned tasks are all done. this extra pass catches a later eval or playtest edit that changed something so it no longer matches the user's assigned tasks. it edit-loops until the assigned tasks strictly pass, or until unfixable, cannot playtest, or a declared cap
+- at the end, checks that the todos are done. in `/game-dev-mode`, after that check, after all eval and playtest loops, and before cleanup, spawn a fresh subagent that checks both whether the user's assigned tasks are all done and whether edits follow gdpstack edit-rules and project-rules (`/gdp5-eval-rules`, blast radius unless a scope was declared). that subagent runs the eval-and-fix loop from [verify playtest](verify-playtest.md). if either check fails, that subagent edits the fix itself. then spawn a new subagent that checks both again. the loop ends on a direct pass with no fix, or on unfixable, cannot playtest, or a declared cap
 
 if a todo ends as cannot playtest, unfixable, or a declared cap, main may close that todo with that outcome. the final check is not stuck waiting for a pass.
 
+main controls the flow. main does not run heavy work. heavy work includes headless play, scan evals, and the code optimization pass before playtest. main does not rerun a headless check after a subagent returns. a direct pass from a subagent is enough.
+
 large or distinct jobs go to subagents:
 
-- `worker` for the assigned task, map patches, hook fixes, ultimate's map update stage, long edit skills when they are a distinct job (`/gdp4-more-fun`, `/gdp4-revamp-inventory`, `/gdp4-revamp-system`, `/gdp4-trash-clean`), and fixes of named issues
-- the calling skill runs author play and scan evals (inventory, system, rules, code-logic, code) as those skill procedures
-- `playtester` for the fresh play verdict after author play
+- `worker` for the assigned task, map patches, ultimate's map update stage, and long edit skills when they are a distinct job outside an eval-and-fix loop (`/gdp4-trash-clean` when run alone)
+- `playtester` as the owning eval-and-fix subagent for a playtest check
+- a Task subagent with the skill procedure as the owning eval-and-fix subagent for a scan eval, code eval, or rules eval
 
-do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one playtester at a time, one worker at a time.
+do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one owning eval-and-fix subagent at a time, and only one editing agent at a time.
 
-when a long edit skill is run alone as one distinct job, the invoking thread still delegates that job to `worker`.
+when a long edit skill is run alone as one distinct job and is not inside an eval-and-fix loop, the invoking thread still delegates that job to `worker`.
 
 ## headings
 
@@ -54,8 +56,8 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Todo`
 - `# Eval [what]` when that skill has an eval batch
 - `# Playtest [what]` or `# Playtest x & y`
-- `# Eval code` for `/gdp5-eval-code`, then `# Eval rules` for `/gdp5-eval-rules` after code eval
-- `# Eval code` for `/gdp5-eval-code` last
+- `# Eval code` for `/gdp5-eval-code`
+- `# Eval rules` for `/gdp5-eval-rules` after code eval
 - `# Final todo & conclusion`
 
 `# Playtest set` is the stage those skills already have for the shared playtest group: feature, system, visual, perf, and logic, plus feel-fun when that setting is true. skip `# Playtest feel & fun` when feel-fun is false. light skips feel-fun, perf, and visual when headless-only.
@@ -66,8 +68,8 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Todo`
 - `# Eval [what]` or `# Eval x & y`
 - `# Playtest [what]` or `# Playtest x & y`
-- `# Eval rules`
 - `# Eval code`
+- `# Eval rules`
 - `# Final todo & conclusion`
 
 `/gdp6-evalp-ultimate`:
@@ -77,8 +79,8 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval [what]` or `# Eval x & y`
 - `# Playtest [what]` or `# Playtest x & y`
 - `# Eval playtest full`
-- `# Eval rules`
 - `# Eval code`
+- `# Eval rules`
 - `# Final todo & conclusion`
 
 a playtest skill run alone:
@@ -88,17 +90,17 @@ a playtest skill run alone:
 - `# Playtest loop [number]`
 - `# Final todo & conclusion`
 
-`/gdp2-what-happened` after a fix that edited the game or the maps. name which eval or playtest the table belongs to when more than one is in the section.
+`/gdp2-what-happened` after a fix that edited the game or the maps. name which eval or playtest the table belongs to when more than one is in the section. keep the per-stage tables. at the conclusion of `/game-dev-mode`, and at the conclusion of each gdp6 skill when that skill runs alone, also print every what-happened row from the whole run. columns stay what changed, purpose, and blast radius. rows stay in run order, tables separated by section sub headings.
 
 ## spawn brief
 
-main does not pre-decide `/poteto-mode`. the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task (so the worker knows whether Opening a PR is in scope). do not put the effort-gate result in the brief.
+main does not pre-decide `/poteto-mode`. the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, whether this job is the original task (so the worker knows whether Opening a PR is in scope), and the scope when the user declared one. do not put the effort-gate result in the brief.
 
 ## reading flow
 
 main and each spawned agent read what they need, because a spawned agent does not inherit context. keep map reads before any edit.
 
-before any edit, workers read `.cursor/gdpstack/edit-rules.md`, plus settings and project-rules. they do not need the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
+before any edit, workers and owning eval-and-fix subagents that edit read `.cursor/gdpstack/edit-rules.md`, plus settings and project-rules. they do not need the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
 
 spawned playtesters and workers still read what they need on spawn.
 

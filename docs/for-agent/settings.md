@@ -36,7 +36,7 @@ effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mo
 - full: `/gdp6-evalp-full` on the blast radius.
 - ultimate: `/gdp6-evalp-ultimate` on the blast radius.
 
-from `/game-dev-mode`, light through ultimate are blast-radius scoped, including ultimate. recompute the blast radius after every edit, including edits inside eval and playtest loops. a distinct (direct) call of a `/gdp6-evalp-*` skill still uses the whole project / full map. `/gdp6-evalp-ultimate` on a distinct call stays a full-map pre-release check.
+from `/game-dev-mode`, light through ultimate are blast-radius scoped, including ultimate, unless the user declared a scope. a declared scope wins. recompute the blast radius after every edit, including edits inside eval and playtest loops. a distinct (direct) call of a `/gdp6-evalp-*` skill with no declared scope still uses the whole project / full map. `/gdp6-evalp-ultimate` on a distinct call stays a full-map pre-release check.
 
 when `feel-fun eval and edits` is false, containing flows skip `/gdp5-evalp-feel-fun` and `/gdp4-more-fun`: `/game-dev-mode` at light, medium, full, or ultimate, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`. minimal has no post-task playtest hook, so the flag does not add one. a direct user call of `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` still runs.
 

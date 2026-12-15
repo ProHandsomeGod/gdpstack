@@ -14,11 +14,11 @@ flowchart TD
     A[before a playtest] --> B["/gdp2-view-feature-map"]
     B --> C{map complete for this scope?}
     C -->|missing or incomplete| D["/gdp3-update-feature-map"]
-    D --> E{"/gdp5-playtest-feature"}
+    D --> E{"/gdp5-playtest-feature: same playtester eval-and-fix"}
     C -->|yes| E
-    E -->|fail| F[fix named issues]
-    F --> E
-    E -->|pass| G[continue]
+    E -->|finished after a fix| ENEW["spawn new playtester"]
+    ENEW --> E
+    E -->|pass, no fix| G[continue]
     E -->|cannot playtest| H[cannot playtest]
 ```
 

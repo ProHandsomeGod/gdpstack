@@ -2,28 +2,27 @@
 
 `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` are the feel and fun eval and improve path. they can go deep, and a run may take longer. they work on any game type, on a blast radius, one system or slice, or the whole game.
 
-first a desk-review loop reads maps, codes, and scenes. that loop is a design and implementation review, not a feel pass. then a playtest loop judges feel and fun from a thorough play of that scope (notes, video, a real-time sample, the calling skill and `playtester`). a pass is desk review plus both feel and fun. a fail names the broken observables. inconclusive is not a pass. feel-fun cannot pass on headless alone. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
+first a desk-review loop reads maps, codes, and scenes. that loop is a design and implementation review, not a feel pass. then a playtest loop judges feel and fun from a thorough play of that scope (notes, video, a real-time sample, and `playtester`). a pass is desk review plus both feel and fun. a fail names the broken observables. inconclusive is not a pass. feel-fun cannot pass on headless alone. the improve skill starts from that diagnosis and changes real play in the same scope, not only presentation chrome. playtest evidence and shared play are in [verify playtest](3-verify-playtest.md).
 
 ```mermaid
 flowchart TD
     A["/gdp5-evalp-feel-fun"] --> B[lock scope and game type]
-    B --> DR{desk review maps, codes, scenes}
-    DR -->|fail| DRF["worker fixes"]
-    DRF --> DR
-    DR -->|passed| C[play the scope thoroughly]
-    C --> D[judge oracle and lenses]
-    D --> E{feel and fun pass?}
-    E -->|no| F["/gdp4-more-fun: in scope"]
-    F --> G["/gdp2-what-happened, patch maps"]
-    G --> A
-    E -->|yes| H[passed, with diagnosis]
+    B --> DR{"desk review: same subagent eval-and-fix"}
+    DR -->|finished after a fix| DRNEW["spawn new subagent"]
+    DRNEW --> DR
+    DR -->|pass, no fix| PT{"playtest: same subagent eval-and-fix"}
+    PT -->|finished after a fix| PTNEW["spawn new subagent"]
+    PTNEW --> DR
+    PT -->|pass, no fix| H[passed, with diagnosis]
     H --> I{user asked to improve anyway?}
-    I -->|yes| F
+    I -->|yes| F["/gdp4-more-fun: in scope"]
+    F --> A
     I -->|no| J[stop]
 ```
 
 ## scope
 
+- the user can declare a scope. a declared scope wins over the default.
 - blast radius, when the main thread runs feel-fun after a task.
 - one named system, feature, or slice, when you name it.
 - the whole game, on a direct whole-game call, a direct `/gdp6-evalp-medium` call, a direct `/gdp6-evalp-full` call, or a distinct ultimate call.

@@ -21,3 +21,6 @@ the table has three columns. keep it simple and concise:
 - blast radius: which scripts, scenes, and other assets, and which features or systems, are affected in which part. same idea as the main-thread playtest set and `/gdp5-playtest-feature`. a shared primitive expands to the full map. this table can feed the later playtest radius.
 
 if nothing was edited in the current stage, say so and stop. do not invent rows.
+
+
+at the conclusion of `/game-dev-mode`, and at the conclusion of each gdp6 skill when that skill runs alone, also print every what-happened row from the whole run. columns stay what changed, purpose, and blast radius. rows stay in run order, tables separated by section sub headings. keep the per-stage tables.

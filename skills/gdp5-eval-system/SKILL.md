@@ -5,9 +5,13 @@ description: Read the game project and evaluate whether any system should be rev
 
 # eval system
 
-When a multi-job caller runs this skill, the invoking thread runs this eval procedure. Fixes and revamps spawn `worker` on the caller. Follow `docs/for-agent/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them (completeness repair or a full-map reconcile may).
+When a multi-job caller runs this skill, the caller spawns a Task subagent that runs this eval as an eval-and-fix loop. Follow `docs/for-agent/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them (completeness repair or a full-map reconcile may).
 
 Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of systems. It is not a playtest, and not a compile. Do not revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-system`.
+
+## scope
+
+The user can declare the scope when they call this skill. A declared scope wins over the default. A declared scope is a folder, a system, a feature, or a file set, as the user names it.
 
 ## read first
 

@@ -26,3 +26,7 @@ This is test infrastructure for `verify-<game>`. Add it only to a verify or debu
 ## Placement
 
 Install one debug driver under the game project, not inside the gdpstack plugin folder. Prefer a path under a debug folder that the generated skill documents. Do not create a new driver script per test. Each test writes a plan for this driver; list that plan on `.cursor/gdpstack/trash-holding/run-cleanup.md`, and delete the plan when the test is done. The installed driver stays. Always use this installed driver for the windowed path when a documented inspect/input path exists. Real-time control, when available, is an extra run; both must pass. The driver must not ship in the player release. The generated `verify-<game>` skill must say how to enable drive, how to invoke it, and where the per-test plan goes.
+
+## expected behavior
+
+the driver plays and captures evidence. it is not the rule. do not treat a hardcoded string in this driver or in a driver plan as the pass or fail rule unless the assigned task, the feature map, or project rules required that wording.

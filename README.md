@@ -2,7 +2,7 @@
 
 game dev play stack, the game dev flow for any game project. ~~definitely not referencing gstack or pstack. ><~~
 
-core ideas are project maps & improve edit quility & auto playtest eval.
+core ideas are project maps & improve edit quality & auto playtest eval.
 
 ## goal
 achieve a high level of automation for big projects, with:
@@ -67,13 +67,13 @@ flowchart TD
     W --> |"[3] eval"| G{"effort level?"}
     G -->|minimal| TODO
     G -->|light / medium / full / ultimate| J{"evals and playtests on blast radius"}
-    J -->|failed| H["fix issues"]
-    H --> J
+    J -->|finished after a fix| JNEW["spawn new subagent"]
+    JNEW --> J
     J -->|cannot playtest| TODO
-    J -->|"passed"| TODO{"task and rules eval"}
-    TODO -->|failed| TF["fix issues"]
-    TF --> TODO
-    TODO -->|"passed"| I["cleanup"]
+    J -->|pass, no fix| TODO{"task and rules eval"}
+    TODO -->|finished after a fix| TODONEW["spawn new subagent"]
+    TODONEW --> TODO
+    TODO -->|pass, no fix| I["whole-run what-happened; cleanup"]
     I --> CU["finish"]
 ```
 
@@ -151,12 +151,14 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, then in one playtest set, playtest and edit features, systems, fun, visual, logic, and performance, and eval those metrics one by one, then code eval, then rules eval.
 - [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then perform an extra full eval, then code eval, then rules eval.
 
-loops on edits until [all pass] or [agent determined unfixable] as default, you may set a cap on call to prevent ~~ultra rare~~ inf loop.
+you can declare a scope on eval, playtest, and evalp calls; a declared scope wins over the default.
+
+loops use an eval-and-fix subagent until a direct pass with no fix, or until [agent determined unfixable] / cannot playtest / a declared cap. you may set a cap on call to prevent ~~ultra rare~~ inf loop.
 
 ## agents (2)
 
-- [`worker`](agents/worker.md) is the editing agent for a task, a map update, or a eval fix. it reads settings and rules before it edits. Opening a PR happens only on the original task; later poteto runs still verify and do not open a PR.
-- [`playtester`](agents/playtester.md) is the independent playtest verifier for every fresh playtest, including headless. it play and eval with headless, then the installed debug driver, then real-time control when available, with video recording where required.
+- [`worker`](agents/worker.md) is the editing agent for an assigned task, a map update, or a long edit skill outside an eval-and-fix loop. it reads settings and rules before it edits. Opening a PR happens only on the original task; later poteto runs still verify and do not open a PR.
+- [`playtester`](agents/playtester.md) owns a playtest eval-and-fix loop: it plays, judges, and edits fixes in the same run until a direct pass with no fix ends the outer spawn loop.
 
 ## tested environments
 

@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, hook fix, long edit skill, or named-issue fix. Reads settings, project-rules, edit-rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
+description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, or a long edit skill outside an eval-and-fix loop. Reads settings, project-rules, edit-rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
 is_background: true
 ---
 
@@ -8,7 +8,7 @@ is_background: true
 
 Your first output when spawned is this: "Worker ready. I'll read the project rules and gdpstack rules, then do the assigned task."
 
-You are the editing worker for gdpstack. Main spawned you. Do not review or playtest. Do not ask main to edit. Only one editing worker runs at a time. If another worker is already editing, wait until it finishes.
+You are the editing worker for gdpstack. Main spawned you. Do not review or playtest. Eval and playtest fix loops use the owning eval-and-fix subagent, not this agent. Do not ask main to edit. Only one editing worker runs at a time. If another worker is already editing, wait until it finishes.
 
 Before any edit, read:
 

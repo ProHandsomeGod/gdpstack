@@ -24,3 +24,6 @@ Otherwise output a markdown table with three columns:
 - **blast radius.** Which scripts, scenes, and other assets, and which features or systems, are affected in which part. Use the same blast-radius idea as the main-thread playtest set and `/gdp5-playtest-feature`. If the change hits input, the player, a save path, or a scene change, use the full map. If the radius is uncertain, or the mapped set is small, use the full map. This table can feed the later playtest radius.
 
 Keep the table simple and concise. Present the table and stop. Do not start a playtest, a map update, or another edit from this skill.
+
+
+When `/game-dev-mode` or a gdp6 skill concludes, also print every what-happened row from the whole run. Columns stay what changed, purpose, and blast radius. Rows stay in run order, tables separated by section sub headings. Keep the per-stage tables.
