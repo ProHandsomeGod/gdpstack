@@ -1,6 +1,6 @@
 ---
 name: game-dev-mode
-description: Run the outer gdpstack playbook for a game task. Optional inner /poteto-mode when the worker's effort gate says to and pstack is available. Use for /game-dev-mode, or when starting main-thread game work after setup.
+description: assign tasks. read rules -> do tasks -> eval.
 disable-model-invocation: true
 ---
 

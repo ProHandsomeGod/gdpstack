@@ -1,6 +1,6 @@
 ---
 name: gdp6-evalp-full
-description: Eval and playtest everything in a game project; every current gdp5 eval and playtest, including visual, with feel-fun only when that setting is true, then code eval, then rules eval last. Use for /gdp6-evalp-full, when the main thread at full effort runs this after a task, or when /gdp6-evalp-ultimate runs the final full test.
+description: eval and playtest everything in a game project. eval-edit loop.
 ---
 
 # evalp full

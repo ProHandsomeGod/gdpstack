@@ -1,6 +1,6 @@
 ---
 name: gdp2-view-feature-map
-description: Read and present the project's feature map in verify-<game> without changing it. Use for /gdp2-view-feature-map, or when you need to see the mapped features and their observable end states.
+description: present the project's feature map in verify-<game>.
 ---
 
 # view feature map

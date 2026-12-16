@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-system
-description: Read the game project and evaluate whether any system should be revamped so systems are distinct, written once, and used by everyone related. Use for /gdp5-eval-system, or when /gdp6-evalp-light, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill. Architecture eval, not a playtest.
+description: evaluate whether any system should be revamped so systems are distinct, written once, and used by everyone related.
 ---
 
 # eval system

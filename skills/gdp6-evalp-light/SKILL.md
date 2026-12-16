@@ -1,6 +1,6 @@
 ---
 name: gdp6-evalp-light
-description: Run a light eval and playtest batch on a game project; all scan evals together, then headless-only playtests that headless can do, then code eval, then rules eval last. Use for /gdp6-evalp-light, or when the main thread at light effort runs this after a task.
+description: light eval and playtest on a game project. eval-edit loop.
 ---
 
 # evalp light

@@ -1,6 +1,7 @@
 ---
 name: gdp4-trash-clean
-description: On demand, scan a game project including .cursor for files that are useless now, will not affect the project if removed, and will not be used in the future; classify with a strict never-trash list under .cursor, wait on uncertain files, playtest before and after isolate, move only suspicious files back on fail, then hold for confirm delete. Use for /gdp4-trash-clean. Do not auto-run this after every task.
+description: scan for files that are useless. isolated -> playtest -> wait.
+disable-model-invocation: true
 ---
 
 # trash clean

@@ -1,6 +1,6 @@
 ---
 name: gdp3-update-system-map
-description: Scan the game project and refresh the systems map so it lists every distinct system, then show the updated map. Use for /gdp3-update-system-map, or when the systems map is missing or incomplete.
+description: scan the game project and refresh the systems map of distinct systems.
 ---
 
 # update system map

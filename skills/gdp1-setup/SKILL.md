@@ -1,6 +1,6 @@
 ---
 name: gdp1-setup
-description: Write a project-local always-applied gdpstack rule and edit-rules file in a game project. pstack is optional. Use for /gdp1-setup, or when setting up gdpstack in a game repo. Auto-invoke only when a known engine marker is present, such as project.godot.
+description: setup a project local mdc, gdpstack edit rules, maps template files.
 ---
 
 # setup gdpstack

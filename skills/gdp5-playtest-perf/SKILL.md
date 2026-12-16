@@ -1,6 +1,6 @@
 ---
 name: gdp5-playtest-perf
-description: Playtest frame time, hitches, and load spikes on a real renderer. Use for /gdp5-playtest-perf, a performance-only check, or when the main-thread playtest set, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill.
+description: playtest frame time, hitches, and load spikes on a real renderer.
 ---
 
 # playtest perf

@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-inventory
-description: Read the game project and evaluate whether anything should be a reusable object, and whether current reusable objects are flexible enough for variable edits. Use for /gdp5-eval-inventory, or when /gdp6-evalp-light, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill. Architecture eval, not a playtest.
+description: evaluate whether anything should be a reusable object, and whether current reusable objects are flexible enough for variable edits.
 ---
 
 # eval inventory

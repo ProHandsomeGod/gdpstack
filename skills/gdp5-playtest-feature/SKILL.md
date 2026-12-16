@@ -1,6 +1,6 @@
 ---
 name: gdp5-playtest-feature
-description: Run the feature gate on a game project; the checkable goal plus a blast-radius regression, or the full feature map when asked or required. Use for /gdp5-playtest-feature, a feature-only check, or when the main-thread playtest set, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill.
+description: playtest the feature map on the project.
 ---
 
 # playtest feature

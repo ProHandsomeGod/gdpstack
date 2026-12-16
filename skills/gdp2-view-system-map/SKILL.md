@@ -1,6 +1,6 @@
 ---
 name: gdp2-view-system-map
-description: Read and present the project's systems map without changing it. Use for /gdp2-view-system-map, or when you need to see the systems already listed.
+description: present the project's systems map.
 ---
 
 # view system map

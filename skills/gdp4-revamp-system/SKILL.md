@@ -1,6 +1,6 @@
 ---
 name: gdp4-revamp-system
-description: Revamp the current game so systems are distinct, written once, and used by everyone related, then refresh the systems map. Use for /gdp4-revamp-system, or when systems are tied to one object or forked.
+description: revamp so systems are distinct, written once, and used by everyone related, then refresh the systems map.
 ---
 
 # revamp system

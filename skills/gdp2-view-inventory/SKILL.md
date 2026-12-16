@@ -1,6 +1,6 @@
 ---
 name: gdp2-view-inventory
-description: Read and present the project's reusable-object inventory without changing it. Use for /gdp2-view-inventory, or when you need to see what reusable objects already exist.
+description: present the project's reusable objects inventory.
 ---
 
 # view inventory

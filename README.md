@@ -104,7 +104,8 @@ above is simplified flow. for more details, files in /docs:
 - efforts: minimal/light/medium/`*full*`/ultimate.
     - affect eval/playtest effort, `/poteto-mode` calling.
     - with maps, medium- should use fewer token than usual in big projects.
-    - ultimate if you are rich; normally, below full + sometimes [eval full skill call] is enough.
+    - ultimate if you are rich; normally, minimal/light + sometimes [eval full skill call] is enough.
+    - medium+ is for bigger tasks.
 - user project rules: `.cursor/gdpstack/project-rules.md`.
     - set the rules and settings of your project.
 
@@ -163,8 +164,9 @@ loops use an eval-and-fix subagent until a direct pass with no fix, or until [ag
 ## tested environments
 
 this plugin was developed and tested with:
-- Cursor
 - Godot (with mcp)
+- Cursor / Grok Build
+- DeepSeek Harness dsh
 
 ## ex
 

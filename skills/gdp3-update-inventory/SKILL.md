@@ -1,6 +1,6 @@
 ---
 name: gdp3-update-inventory
-description: Scan the game project and refresh the reusable-object inventory so it lists every reusable object, then show the updated inventory. Use for /gdp3-update-inventory, or when the inventory is missing or incomplete.
+description: scan the project and refresh the reusable object inventory.
 ---
 
 # update inventory

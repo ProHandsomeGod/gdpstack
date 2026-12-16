@@ -1,6 +1,6 @@
 ---
 name: gdp5-playtest-system
-description: Playtest all playable, visible, hearable, and otherwise observable systems in the game project. Use for /gdp5-playtest-system, a systems playtest, or when the main-thread playtest set, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill.
+description: playtest all observable systems in the project.
 ---
 
 # playtest system

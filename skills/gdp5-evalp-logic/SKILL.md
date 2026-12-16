@@ -1,6 +1,6 @@
 ---
 name: gdp5-evalp-logic
-description: Eval coding logics from a developer perspective, then playtest game logics from a player's perspective against the feature and system maps. Use for /gdp5-evalp-logic, a logic-only check, or when the main-thread playtest set, /gdp6-evalp-medium, /gdp6-evalp-full, or /gdp6-evalp-ultimate calls this skill.
+description: eval coding logics from a developer perspective, then playtest game logics from a player's perspective against the feature and system maps.
 ---
 
 # evalp logic

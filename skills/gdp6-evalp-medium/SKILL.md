@@ -1,6 +1,6 @@
 ---
 name: gdp6-evalp-medium
-description: Run a medium eval and playtest batch on a game project; all scan evals together, then playtests with driver and real-time when headless cannot help, then code eval, then rules eval last. Use for /gdp6-evalp-medium, or when the main thread at medium effort runs this set.
+description: medium eval and playtest on a game project. eval-edit loop.
 ---
 
 # evalp medium

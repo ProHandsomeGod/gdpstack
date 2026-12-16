@@ -1,6 +1,6 @@
 ---
 name: gdp5-evalp-feel-fun
-description: Desk-review then playtest feel and fun on a game project, and return a diagnosis for /gdp4-more-fun. Use for /gdp5-evalp-feel-fun, a feel or fun-only check, or when a containing flow includes this skill (only if the feel-fun setting is true). Scope may be the blast radius, one system or slice, or the whole game. A direct call still runs.
+description: review then playtest feel and fun in game.
 ---
 
 # evalp feel and fun

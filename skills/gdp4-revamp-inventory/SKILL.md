@@ -1,6 +1,6 @@
 ---
 name: gdp4-revamp-inventory
-description: Revamp reusable-object composition in the current game project, then refresh the inventory so it still lists every reusable object. Use for /gdp4-revamp-inventory, or when duplicated nodes or scenes should become reusable objects.
+description: revamp reusable object composition in the current project, then refresh the inventory.
 ---
 
 # revamp inventory

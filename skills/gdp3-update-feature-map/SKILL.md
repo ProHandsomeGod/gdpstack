@@ -1,6 +1,6 @@
 ---
 name: gdp3-update-feature-map
-description: Scan the game project and refresh the feature map in verify-<game> so it lists every feature and its observable end state, then show the updated map. Use for /gdp3-update-feature-map, or when the feature map is missing or incomplete.
+description: scan the project and refresh the feature map in verify-<game>.
 ---
 
 # update feature map

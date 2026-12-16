@@ -1,6 +1,6 @@
 ---
 name: gdp2-what-happened
-description: After a stage that edited the game or its maps, present a table of what changed, the purpose, and the blast radius. Use for /gdp2-what-happened, or when an edit stage has just finished.
+description: present a table of what changed, the purpose, and the blast radius.
 ---
 
 # what happened

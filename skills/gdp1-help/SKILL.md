@@ -1,6 +1,6 @@
 ---
 name: gdp1-help
-description: Map gdpstack skills, the pstack connection, and common pitfalls. Type /gdp1-help with a question.
+description: questions about gdpstack.
 disable-model-invocation: true
 ---
 

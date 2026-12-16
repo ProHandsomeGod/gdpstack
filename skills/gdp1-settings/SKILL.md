@@ -1,6 +1,6 @@
 ---
 name: gdp1-settings
-description: Ask for gdpstack project settings and write them to .cursor/gdpstack/settings.md. Help edit project-rules when asked. Use for /gdp1-settings, or when changing feel-fun-in-flows, main-thread effort, or project rules.
+description: set gdpstack project settings and write them to .cursor/gdpstack/settings.md (eval fun, effort, project rules).
 disable-model-invocation: true
 ---
 

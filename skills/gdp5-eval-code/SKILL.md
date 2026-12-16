@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-code
-description: Eval whether code in scope is correct, readable, and can be reduced without changing logic. Named issues only. Use for /gdp5-eval-code, or when /game-dev-mode at light+ or any /gdp6-evalp-* skill runs this loop after other evals and playtests and before /gdp5-eval-rules. A lone call does not run rules eval.
+description: eval whether code is correct, readable, and can be reduced.
 ---
 
 # eval code

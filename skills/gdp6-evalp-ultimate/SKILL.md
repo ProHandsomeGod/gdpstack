@@ -1,6 +1,6 @@
 ---
 name: gdp6-evalp-ultimate
-description: Run a full pre-release eval and edit on a game project; inventory and systems eval-revamp, updated maps, then playtest of features, systems, feel and fun when that setting is true, then visual, then logic, then perf, a full test, then code eval, then rules eval last. Use for /gdp6-evalp-ultimate, "ready to release", "before shipping the game", a full-map check, or when the main thread at ultimate effort runs this after a task. Loop on edits until all pass, or stop as not ready to release.
+description: cross eval and playtest everything in a game project multiple times. eval-edit loop.
 ---
 
 # evalp ultimate

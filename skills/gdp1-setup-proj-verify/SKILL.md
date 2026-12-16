@@ -1,6 +1,6 @@
 ---
 name: gdp1-setup-proj-verify
-description: "Generate a project-local game verification skill that must be proved once before handoff. Use for /gdp1-setup-proj-verify, or when a game project has no verify-<game> control surface."
+description: "setup a project local game verification skill and write feature map."
 disable-model-invocation: true
 ---
 

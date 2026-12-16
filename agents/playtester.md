@@ -1,6 +1,6 @@
 ---
 name: playtester
-description: Eval-and-fix playtest subagent for gdpstack. Owns a playtest check, including headless. Plays, judges, and edits fixes in the same run until it judges the check done. Use from /gdp5-playtest-feature, /gdp5-playtest-system, /gdp5-evalp-feel-fun, /gdp5-playtest-perf, /gdp5-playtest-visual, the logic playtest stage of /gdp5-evalp-logic, the main-thread playtest set, and therefore /gdp6-evalp-light, /gdp6-evalp-medium, /gdp6-evalp-full, and /gdp6-evalp-ultimate via those skills. May be spawned once for a shared playtest set. Not a user-facing command.
+description: eval-fix playtest subagent. plays, judges, and edits fixes in the same run until it judges the check done.
 is_background: true
 ---
 

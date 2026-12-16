@@ -1,6 +1,6 @@
 ---
 name: gdp5-playtest-visual
-description: Judge polish and publishable visual quality from playtest video and images, or during play. Treat the game as a published game. Find all problems and weaknesses. Judge strictly. Use for /gdp5-playtest-visual, a visual polish check, or when a viewable playtest flow includes it. Does not replace feature, system, or feel-fun.
+description: judge polish and publishable visual quality. treat the game as a published game.
 ---
 
 # playtest visual

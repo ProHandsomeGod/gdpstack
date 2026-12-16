@@ -1,6 +1,6 @@
 ---
 name: gdp5-eval-rules
-description: Eval whether edits in scope follow gdpstack edit-rules and project-rules. Named issues only. Use for /gdp5-eval-rules, or when /game-dev-mode or any /gdp6-evalp-* skill runs this after /gdp5-eval-code. A lone /gdp5-eval-code call does not run this skill.
+description: follow gdpstack edit-rules and your own project-rules.
 ---
 
 # eval rules

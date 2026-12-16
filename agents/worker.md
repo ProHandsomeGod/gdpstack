@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Editing agent spawned by /game-dev-mode and other multi-job flows to do an assigned task, map patch, or a long edit skill outside an eval-and-fix loop. Reads settings, project-rules, edit-rules, and maps before any edit. Applies the effort gate, then may call /poteto-mode when that gate says to. Not a user-facing command.
+description: editing agent to do an assigned task, map patch, or a long edit outside an eval-fix loop. Reads settings, rules, and maps before edit.
 is_background: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: gdp4-more-fun
-description: Maximize feel and fun in a named scope by changing real play, starting from a /gdp5-evalp-feel-fun diagnosis when one exists. Use for /gdp4-more-fun, when the game is not fun enough yet, or when a containing flow needs a fun pass after /gdp5-evalp-feel-fun failed. Containing flows include this skill only when the feel-fun setting is true; a direct call still runs. Scope may be the blast radius, one system or slice, or the whole game.
+description: improve "feel and fun" of the game.
 ---
 
 # more fun
