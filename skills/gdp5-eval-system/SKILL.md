@@ -7,7 +7,7 @@ description: evaluate whether any system should be revamped so systems are disti
 
 When a multi-job caller runs this skill, the caller spawns a Task subagent that runs this eval as an eval-and-fix loop. Follow `docs/for-agent/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them (completeness repair or a full-map reconcile may).
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of systems. It is not a playtest, and not a compile. Do not revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-system`.
+Run this in the game project, not in the gdpstack plugin folder. This skill is an architecture eval of systems. Do not revamp the game from this skill. If a revamp is needed, point to `/gdp4-revamp-system`.
 
 ## scope
 
@@ -15,9 +15,9 @@ The user can declare the scope when they call this skill. A declared scope wins 
 
 ## read first
 
-Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. A scoped check starts at the index and opens only the path it needs. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project for distinct systems, including behavior that still lives in one object script.
+Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project for distinct systems, including behavior that still lives in one object script.
 
-The systems map must list every distinct system in the project, not a sample. Layout, split, and read rules are in `docs/for-agent/map-storage.md`. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
+The systems map must list every distinct system in the project. Layout, split, and read rules are in `docs/for-agent/map-storage.md`. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
 
 Also check the layout against `docs/for-agent/map-storage.md`, including its named fails. "30 objects" here means systems. Do not invent an unused tree. Point to `/gdp3-update-system-map`, and do not silently pass. If `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, or `/gdp6-evalp-ultimate` called this skill, complete and repair the map with the same procedure as `/gdp3-update-system-map`, then continue this eval.
 

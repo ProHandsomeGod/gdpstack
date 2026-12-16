@@ -7,7 +7,7 @@ description: eval coding logics from a developer perspective, then playtest game
 
 Run this in the game project, not in the gdpstack plugin folder. This skill has two stages, in this order: a code-logic eval from a developer perspective, then a logic playtest from a player's perspective. Both stages must pass. This skill is not gated by the feel-fun setting. A direct call always runs. Containing flows include this in the shared playtest set when main-thread effort is light or medium, on the blast radius. `/gdp6-evalp-medium` and `/gdp6-evalp-full` also call it in that set. `/gdp6-evalp-ultimate` also calls it as its own playtest-edit section immediately before `/gdp5-playtest-perf`, and again through the final `/gdp6-evalp-full`. Follow `docs/for-agent/settings.md`. A user can also run it alone.
 
-The code-logic eval is a project scan, like `/gdp5-eval-inventory` and `/gdp5-eval-system`: no playtester, and no required play session. The logic playtest is a playtest pass or fail, not a compile or unit-test green. Evidence for that stage is the playtest plus notes and video. You may not skip a stage, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. This skill is not a psychology or HCI checklist, not a feel or fun pass, and not the inventory or systems architecture gate.
+The code-logic eval is a project scan, like `/gdp5-eval-inventory` and `/gdp5-eval-system`: no playtester, and no required play session. The logic playtest is a playtest pass or fail, not a compile or unit-test green. Evidence for that stage is the playtest plus notes and video. You may not skip a stage, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass.
 
 When this skill is run alone as a multi-job flow, the invoking thread is main. Follow `docs/for-agent/coordinator.md` and the eval-and-fix loop in `docs/for-agent/verify-playtest.md`. Write headings `# Settings and rules`, `# Todo`, `# Playtest loop [number]`, and `# Final todo & conclusion` immediately on entering each state, before any thinking or prose for that state. Put the todo checklist in the session todolist tool (`TodoWrite` if offered; otherwise keep it in the reply). Do not paste the full checklist under the chat `# Todo` heading. Spawn `playtester` as the owning eval-and-fix subagent, including headless. Do not fix named issues on main.
 
@@ -31,7 +31,7 @@ Call `/gdp2-view-feature-map` and `/gdp2-view-system-map` to read the current in
 
 ## stage 1: code-logic eval
 
-Scan the scope's code and the related feature and system maps for logical inconsistency. This is a developer-perspective project scan. No playtester, and no required play session. Named issues, not a score, and not a psychology or HCI checklist.
+Scan the scope's code and the related feature and system maps for logical inconsistency. This is a developer-perspective project scan. No playtester, and no required play session. Named issues, not a score.
 
 Judge whether the code and the maps agree on expected behavior, and whether the code is internally consistent in this scope. Also flag place-consistency issues that show up in code or maps (duplicated UI patterns or control paths that should be shared). An incomplete map is a named fail, not cannot playtest. A consistency fail is a named fail, not cannot playtest.
 

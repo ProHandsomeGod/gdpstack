@@ -5,7 +5,7 @@ description: eval whether code is correct, readable, and can be reduced.
 
 # eval code
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is a code eval on correctness, readability, and reduction without changing logic. It is not a playtest, not a logic playtest, not trash-clean, and not a substitute for `/gdp5-eval-rules` or the comment ban in edit-rules. Containing flows run this loop after all other evals and playtests, then run `/gdp5-eval-rules` last, at light and above in `/game-dev-mode` and in every `/gdp6-evalp-*` skill. A lone call of this skill does not run rules eval.
+Run this in the game project, not in the gdpstack plugin folder. This skill is a code eval on correctness, readability, and reduction without changing logic. Containing flows run this loop after all other evals and playtests, then run `/gdp5-eval-rules` last, at light and above in `/game-dev-mode` and in every `/gdp6-evalp-*` skill. A lone call of this skill does not run rules eval.
 
 When a multi-job caller runs this skill, the owning eval-and-fix subagent runs this eval procedure and edits fixes itself. Follow `docs/for-agent/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them.
 
@@ -33,7 +33,6 @@ Conservative rules:
 
 - named issues only. no taste-only rewrites.
 - no behavior change. if a shrink would change logic, skip it or name it as out of scope for this skill.
-- do not replace `/gdp5-eval-rules`, `/gdp5-evalp-logic`, playtests, or `/gdp4-trash-clean`.
 - do not invent engine APIs.
 
 Cannot playtest does not apply in this skill.

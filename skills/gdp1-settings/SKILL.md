@@ -22,7 +22,7 @@ Ask the user both questions. Do not change settings without asking.
 
 1. Feel-fun eval and edits included in every flow that contains them: true or false. Default false.
 2. Main thread effort: minimal, light, medium, full, or ultimate. Default full.
-   - minimal: after the task there is no eval or playtest. Still run `/gdp2-what-happened` and the incremental map patch after related edits. Never call `/poteto-mode`. Checkpoints and in-task rules still apply. This is the old light behavior.
+   - minimal: after the task there is no eval or playtest. Still run `/gdp2-what-happened` and the incremental map patch after related edits. Never call `/poteto-mode`. Checkpoints and in-task rules still apply.
    - light: after the task, run `/gdp6-evalp-light` on the blast radius. Never call `/poteto-mode`.
    - medium: after the task, run `/gdp6-evalp-medium` on the blast radius. Call `/poteto-mode` when pstack is available and the task is not an easy fast task.
    - full: after the task, run `/gdp6-evalp-full` on the blast radius. Call `/poteto-mode` when pstack is available and the task is not an easy fast task.

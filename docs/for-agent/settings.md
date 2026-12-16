@@ -20,7 +20,7 @@ main thread effort: full
 
 effort gate for `/poteto-mode` (only when pstack is available), at "do the task":
 
-- minimal or light: never call `/poteto-mode`. the worker agent does the task without `/poteto-mode`.
+- minimal or light: never call `/poteto-mode`.
 - medium or full: call `/poteto-mode` when the task is not an easy fast task.
 - ultimate: always call `/poteto-mode`.
 
@@ -30,7 +30,7 @@ before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mode` outer wrap-up only):
 
-- minimal: no gdp6 post-task eval or playtest. the final task-and-rules check in `/game-dev-mode` still runs `/gdp5-eval-rules` on the blast radius. checkpoints and in-task rules still apply. this is the old light behavior.
+- minimal: no gdp6 post-task eval or playtest. the final task-and-rules check in `/game-dev-mode` still runs `/gdp5-eval-rules` on the blast radius. checkpoints and in-task rules still apply.
 - light: `/gdp6-evalp-light` on the blast radius.
 - medium: `/gdp6-evalp-medium` on the blast radius.
 - full: `/gdp6-evalp-full` on the blast radius.

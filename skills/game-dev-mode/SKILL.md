@@ -59,7 +59,7 @@ If the task is not big, spawn one `worker` for the whole assigned task with the 
 
 The worker applies the effort gate after it reads settings and rules, and before it edits:
 
-- minimal or light: do not call `/poteto-mode`. The worker does the task without `/poteto-mode`.
+- minimal or light: do not call `/poteto-mode`.
 - medium or full: call `/poteto-mode` when the task is not an easy fast task.
 - ultimate: always call `/poteto-mode`.
 

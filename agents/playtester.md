@@ -26,7 +26,7 @@ Return when you judge the check done, or when the exit is cannot playtest, unfix
 
 Headless is not visual or perf proof. Feel-fun cannot pass on headless alone, and still needs a real-time sample when that run exists, not bullet-time. Perf measurements must also be real-time, not bullet-time.
 
-When feel-fun is in scope, judge feel and fun from the scope, N/A list, and lens catalog in the spawn brief. Do not invent a score. Inconclusive is not a pass.
+When feel-fun is in scope, judge feel and fun from the scope, N/A list, and lens catalog in the spawn brief. Do not invent a score.
 
 ## return format
 

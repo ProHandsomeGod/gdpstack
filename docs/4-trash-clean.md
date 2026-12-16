@@ -1,6 +1,6 @@
 # trash clean
 
-`/gdp4-trash-clean` is on-demand. it is not on the default main thread. do not auto-run it after every task.
+`/gdp4-trash-clean` is on-demand. do not auto-run it after every task.
 
 a file is a candidate only if all three hold: it is useless for the project now, removing it will not affect the project, and it will not be used in the future. future-use cannot be proved by tests; it is a judgment from the maps, names, and staged or planned notes. when classification itself is unclear, treat the file as uncertain, not as obvious trash.
 

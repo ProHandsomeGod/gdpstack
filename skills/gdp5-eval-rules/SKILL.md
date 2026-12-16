@@ -5,7 +5,7 @@ description: follow gdpstack edit-rules and your own project-rules.
 
 # eval rules
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is "does edits follow rules?". It checks alignment with `.cursor/gdpstack/edit-rules.md` and `.cursor/gdpstack/project-rules.md`. It is not a playtest, not a code-correctness eval, and not a substitute for `/gdp5-eval-code`.
+Run this in the game project, not in the gdpstack plugin folder. This skill is "does edits follow rules?". It checks alignment with `.cursor/gdpstack/edit-rules.md` and `.cursor/gdpstack/project-rules.md`.
 
 ## scope
 

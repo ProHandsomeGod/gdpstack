@@ -59,7 +59,7 @@ there is no default cap. the main thread still finishes so work does not hang. d
 
 ## effort gate for poteto-mode
 
-- minimal or light: do not call `/poteto-mode`. the worker agent does the task without `/poteto-mode`.
+- minimal or light: do not call `/poteto-mode`.
 - medium or full: call `/poteto-mode` when pstack is available and the task is not an easy fast task.
 - ultimate: always call `/poteto-mode` when pstack is available.
 

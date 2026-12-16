@@ -14,7 +14,7 @@ This skill has two loops, in this order:
 
 When the caller is light headless-only, skip this skill (feel-fun cannot pass on headless). When the caller is the main thread at medium, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, run the playtest loop in the same playtest round as the other playtests in that group after the desk-review loop has passed for this round. Do not wait for the feature playtest to have already passed. When the caller is `/gdp6-evalp-ultimate` in the playtest-edit stage, start this skill after `/gdp5-playtest-system` has finished, even if `/gdp5-playtest-feature` or `/gdp5-playtest-system` was unfixable or hit a declared cap. Do not start it if the run already exited for cannot playtest. When run alone, do not require another playtest skill to have finished first.
 
-Evaluate continuous feel (visual, response, and the rest) and evaluate fun in the playtest loop. Judge those from the playtest using the oracle and lens catalog in this skill, not a score and not an auto-pass from logs. You may not skip this, and you may not pass with no evidence. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. A compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. A run may take longer; play the scope thoroughly.
+Evaluate continuous feel (visual, response, and the rest) and evaluate fun in the playtest loop. Judge those from the playtest using the oracle and lens catalog in this skill, not a score and not an auto-pass from logs. You may not skip this, and you may not pass with no evidence. A compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. A run may take longer; play the scope thoroughly.
 
 ## scope
 
@@ -44,7 +44,7 @@ Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When 
 
 ## feel and fun oracle
 
-Judge feel and fun from the play, the notes, and the video. These are qualitative judgments, not a score, not a psychology or HCI checklist, and not an auto-pass from logs. A pass is both feel and fun after desk review has passed. A fail must name every broken observable in scope so `/gdp4-more-fun` has a target. If a prompt does not apply to this game or this scope, mark it N/A; N/A is not a fail. Inconclusive is not a pass.
+Judge feel and fun from the play, the notes, and the video. These are qualitative judgments, not a psychology or HCI checklist. A pass is both feel and fun after desk review has passed. A fail must name every broken observable in scope so `/gdp4-more-fun` has a target. If a prompt does not apply to this game or this scope, mark it N/A; N/A is not a fail.
 
 ### feel
 
@@ -85,7 +85,7 @@ Always return a diagnosis `/gdp4-more-fun` can use: scope, game type, N/A list w
 
 ## each round
 
-Desk-review loop first in an owning Task subagent: read maps, codes, and scenes in scope; name issues; that subagent edits fixes if this skill owns the loop, or returns issues to the caller. After desk review passes for the round, spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent for the feel and fun playtest, unless this is a shared set and `playtester` was already spawned for the set. That `playtester` plays, writes notes, and evals from the notes and the video(s). Hands and feel go in the notes. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the control chain, the call, and how verdicts combine. Do not restate those rules or the agent's rules. Feel and fun still need a real-time sample, or those judgments are not a pass.
+Desk-review loop first in an owning Task subagent: read maps, codes, and scenes in scope; name issues; that subagent edits fixes if this skill owns the loop, or returns issues to the caller. After desk review passes for the round, spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent for the feel and fun playtest, unless this is a shared set and `playtester` was already spawned for the set. That `playtester` plays, writes notes, and evals from the notes and the video(s). Hands and feel go in the notes. Follow `docs/for-agent/verify-playtest.md` for the evidence flow, the control chain, the call, and how verdicts combine. Do not restate those rules or the agent's rules.
 
 When you spawn `playtester` (including the one `playtester` for a shared set), pass the scope, the game-type N/A list, and this skill's oracle and lens catalog in the brief. Do not pass a verdict from main.
 

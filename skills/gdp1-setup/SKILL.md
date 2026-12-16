@@ -93,7 +93,7 @@ Scan evals, code eval, and rules eval run in owning eval-and-fix subagents. Runs
 
 ## proof
 
-Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proved once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. The feature check is a playtest pass or fail, not a compile or unit-test green. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. Before you release the game, run `/gdp6-evalp-ultimate`.
+Inconclusive is not a pass. A compile, an editor play click, and a unit-test green are not a ship verdict, including for `/gdp5-playtest-feature`. Feel and fun are not checkable oracles like logs or packed smoke. Do not treat physics as deterministic unless the project has a documented, proven exception. Unattended loops stay off until `verify-<game>` has a documented drive path that has been proved once. Once that path exists, the calling skill and `playtester` may run the playtest and the feature, feel, fun, and perf eval without a human. Player-eval-only proof does not enable unattended loops. A logic or assertion pass is not a player test. Before you release the game, run `/gdp6-evalp-ultimate`.
 ```
 
 ### edit-rules template
@@ -146,7 +146,7 @@ For Godot, `<inventory_objects>` is nodes, scenes, and scripts; the place-and-tu
 
 Create `.cursor/gdpstack/systems-map/` in the game project if needed, and create an empty `leaves/` inside it if that folder is missing. Write or update `.cursor/gdpstack/systems-map/systems-map.md`. Setup of a new project starts as a single file (index and entries together) at that root path, never in `leaves/`. If a type tree already exists in that folder, do not wipe it; keep that shape and add missing entries there. If only the old root `.cursor/gdpstack/systems-map.md` still sits beside the folder, do not wipe it and do not migrate during setup; `/gdp3-update-system-map` owns moving it into the folder. Do not split or merge during setup; `/gdp3-update-system-map` owns migration to the type tree.
 
-Walk the whole project carefully. List every distinct system that already exists, not a sample, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user. Still list it.
+Walk the whole project carefully. List every distinct system that already exists, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user.
 
 If the file already exists, do not wipe it. Keep existing entries, and add any system you find in the project that is missing. Fill or correct Where, Interface, Users, Variants, and Exceptions from what you observe.
 
@@ -176,7 +176,7 @@ An incomplete map is not done. Do not finish setup until the index includes ever
 
 Write or update `.cursor/gdpstack/inventory/inventory.md`. Create `.cursor/gdpstack/inventory/` if needed, and create an empty `leaves/` inside it if that folder is missing. Setup of a new project starts as a single file (index and entries together) at that root path, never in `leaves/`. If a type tree already exists in that folder, do not wipe it; keep that shape and add missing entries there. If only the old root `.cursor/gdpstack/inventory.md` still sits beside the folder, do not wipe it and do not migrate during setup; `/gdp3-update-inventory` owns moving it into the folder. Do not split or merge during setup; `/gdp3-update-inventory` owns migration to the type tree.
 
-Walk the whole project carefully. List every reusable object that already exists, not a sample, and not only the ones already extracted or already shared. In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
+Walk the whole project carefully. List every reusable object that already exists, and not only the ones already extracted or already shared. In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. If an object is used more than once, or is built to be instanced, it is a reusable object and must be listed, even if it still lives in only one place.
 
 If the file already exists, do not wipe it. Keep existing entries, and add any reusable object you find in the project that is missing. Fill or correct Where, What it is, Users, Variants, and Exceptions or notes from what you observe.
 

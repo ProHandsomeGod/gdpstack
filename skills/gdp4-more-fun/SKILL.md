@@ -39,7 +39,7 @@ A new system must be added to the systems map before it is written. A new reusab
 
 ## levers
 
-Use only the levers that match the named fail, or the weakest real-play problems in the diagnosis. Do not apply the whole list.
+Do not apply the whole list.
 
 - Tighten the core loop: the repeating action, response, and feedback should have rhythm, and the reason to repeat should be the activity itself.
 - Rebalance challenge and feedback.
