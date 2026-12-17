@@ -2,7 +2,7 @@
 
 `/gdp6-evalp-ultimate` is the pre-release check. it evals and playtests everything distinctly, then runs an extra full evalp. inventory and system evals run in an owning eval-and-fix subagent. runs stay serial: one owning eval-and-fix subagent at a time.
 
-the flow, in this order: inventory eval; systems eval; update the feature, inventory, and systems maps; non-play eval parts one by one (feel-fun desk review when feel-fun is on, logic code-logic eval, eval performance, code eval); playtests one by one (feature, system, feel-fun when on, visual, logic, performance); auto evalp; rules eval; full evalp. do not run code eval and rules eval again after the extra full evalp. if feel-fun is off, visual still runs, after system and before logic. after each edit section that changed something, call `/gdp2-what-happened` and name which section the table belongs to. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
+the flow, in this order: inventory eval; systems eval; update the feature, inventory, and systems maps; non-play eval parts one by one (feel-fun desk review when feel-fun is on, logic code-logic eval, eval performance, code eval); playtests one by one (feature, system, feel-fun when on, visual, logic, performance); auto evalp; rules eval; full evalp. if feel-fun is off, visual still runs, after system and before logic. after each edit section that changed something, call `/gdp2-what-happened` and name which section the table belongs to. if that section did not edit, skip it or let that skill say nothing was edited and stop. see [what happened](2-what-happened.md). feel-fun playtest and `/gdp4-more-fun` are skipped in this flow when that setting is off; see [settings](1-settings.md).
 
 ```mermaid
 flowchart TD
@@ -73,7 +73,7 @@ flowchart TD
   AUTO -->|cannot playtest, unfixable, or declared cap| RULES
   RULES -->|finished after a fix| RUNEW["spawn new subagent"]
   RUNEW --> RULES
-  RULES -->|pass, no fix| FULL["8. /gdp6-evalp-full; skip code eval and rules eval again"]
+  RULES -->|pass, no fix| FULL["8. /gdp6-evalp-full"]
   RULES -->|unfixable or declared cap| FULL
   RULES -->|earlier cannot playtest| CU
   FULL --> CU["whole-run what-happened; run cleanup"]

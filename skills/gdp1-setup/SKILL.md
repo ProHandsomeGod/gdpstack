@@ -7,7 +7,7 @@ description: setup a project local mdc, gdpstack edit rules, maps template files
 
 Run this in the game project you want to work on, not in the gdpstack plugin folder.
 
-This skill writes a project-local always-applied rule so game work uses `verify-<game>` instead of `control-ui`, `control-cli`, or a browser. `/game-dev-mode` is the outer playbook. pstack `/poteto-mode` is an optional inner child when that playbook's effort gate says to. This skill does not replace `/setup-pstack`. Formal verification, shipping, and independent review stay pstack's when pstack is used.
+This skill writes a project-local always-applied rule so game work uses `verify-<game>` instead of `control-ui`, `control-cli`, or a browser. `/game-dev-mode` is the outer playbook. pstack `/poteto-mode` is an optional inner child when that playbook's effort gate says to. Formal verification, shipping, and independent review stay pstack's when pstack is used.
 
 ## when to run, and when to stay quiet
 

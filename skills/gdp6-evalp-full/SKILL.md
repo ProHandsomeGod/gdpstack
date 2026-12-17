@@ -21,15 +21,13 @@ Write these headings immediately on entering each state, before any thinking or 
 - `# Eval rules`
 - `# Final todo & conclusion`
 
-`# Eval set` is the eval group this skill already has. `# Playtest set` is the playtest group when several playtests share a section.
-
 ## read settings
 
 Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
 Shared-play rules still apply when the set uses one shared play. Follow the control chain in `docs/for-agent/verify-playtest.md`: headless, then driver, then real-time when available. Perf is one windowed run only. Runs stay serial: one owning eval-and-fix subagent at a time.
 
-The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-performance`. The inventory and systems evals are architecture evals, not playtests. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
+The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Judge feel and fun from the playtest. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-performance`. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof.
 
 ## callers and scope
 
@@ -45,7 +43,7 @@ Tell each called skill which scope to use, including a user-declared scope when 
 
 ## flow
 
-Run these phases, in this order. When a new gdp5 eval or playtest is added, include it in the matching phase: evals in the eval set, playtests in the playtest set, then `/gdp5-evalp-auto`, then `/gdp5-eval-rules` last. Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true. The inventory and system eval skills, when run alone, still only judge and may point at a revamp; they do not start a revamp unless the user asks. This gdp6 caller owns the eval-then-revamp-then-eval loop. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
+Run these phases, in this order. When a new gdp5 eval or playtest is added, include it in the matching phase: evals in the eval set, playtests in the playtest set, then `/gdp5-evalp-auto`, then `/gdp5-eval-rules` last. Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true. This gdp6 caller owns the eval-then-revamp-then-eval loop. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 
 ### 1. eval set
 

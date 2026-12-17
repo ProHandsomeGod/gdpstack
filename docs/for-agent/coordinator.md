@@ -104,8 +104,6 @@ for eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-impr
 
 `/gdp4-auto-improve` gets only the rules paths, plus that assigned-task list when `/game-dev-mode` calls it.
 
-evalp skills still accept a user-declared scope on a direct call.
-
 ## reading flow
 
 main and each spawned agent read what they need, because a spawned agent does not inherit context. keep map reads before any edit.

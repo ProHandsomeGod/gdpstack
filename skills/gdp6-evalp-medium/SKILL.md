@@ -21,13 +21,11 @@ Write these headings immediately on entering each state, before any thinking or 
 - `# Eval rules`
 - `# Final todo & conclusion`
 
-`# Playtest set` is the stage this skill already has: feature, system, and the logic playtest. Headless only. Skip `/gdp5-evalp-feel-fun`, `/gdp5-playtest-performance`, and `/gdp5-playtest-visual`.
-
 ## read settings
 
 Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
-The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Feel and fun have no fixed rubric yet. Judge those from the playtest when that skill runs. Perf measures frame time, hitches, and load spikes on a real renderer; follow `/gdp5-playtest-performance`. Evidence is the playtest plus notes. You may not skip an included playtest, and you may not pass with no evidence. Inconclusive is not a pass. Headless is not visual proof, and is not perf proof. This skill's playtest set is headless only. Skip playtests headless cannot do: feel-fun, performance, and visual.
+The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Evidence is the playtest plus notes. You may not skip an included playtest, and you may not pass with no evidence. Inconclusive is not a pass. This skill's playtest set is headless only. Skip playtests headless cannot do: feel-fun, performance, and visual.
 
 ## callers and scope
 
@@ -50,7 +48,7 @@ Run on this skill's scope as one eval-and-fix set. Spawn one Task subagent for t
 
 That subagent runs the evals in this order:
 
-1. `/gdp5-eval-inventory` and `/gdp5-eval-system` as one first-scan batch. If an eval says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` or `/gdp4-revamp-system` when that is the remedy. The inventory and system eval skills, when run alone, still only judge and may point at a revamp; they do not start a revamp unless the user asks.
+1. `/gdp5-eval-inventory` and `/gdp5-eval-system` as one first-scan batch. If an eval says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` or `/gdp4-revamp-system` when that is the remedy.
 2. When the feel-fun setting is true, the desk-review loop of `/gdp5-evalp-feel-fun`. Follow that skill for the desk review only.
 3. The code-logic eval stage of `/gdp5-evalp-logic`. Follow that skill for the code-logic eval only.
 4. `/gdp5-eval-performance`. Follow that skill.
@@ -105,4 +103,4 @@ Cannot playtest is an exit gate in a playtest stage only, including when auto ev
 
 ## bullet-time
 
-Headless-only runs in this skill do not use bullet-time. If a later caller upgrades the control path, follow `docs/for-agent/verify-playtest.md`.
+Headless-only runs in this skill do not use bullet-time.

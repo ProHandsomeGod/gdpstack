@@ -49,7 +49,7 @@ Run on this skill's scope as one eval-and-fix set. Spawn one Task subagent for t
 
 That subagent runs the evals in this order:
 
-1. `/gdp5-eval-inventory` and `/gdp5-eval-system` as one first-scan batch. If an eval says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` or `/gdp4-revamp-system` when that is the remedy. The inventory and system eval skills, when run alone, still only judge and may point at a revamp; they do not start a revamp unless the user asks.
+1. `/gdp5-eval-inventory` and `/gdp5-eval-system` as one first-scan batch. If an eval says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` or `/gdp4-revamp-system` when that is the remedy.
 2. When the feel-fun setting is true, the desk-review loop of `/gdp5-evalp-feel-fun`. Follow that skill for the desk review only. Do not run its playtest loop in this skill.
 3. The code-logic eval stage of `/gdp5-evalp-logic`. Follow that skill for the code-logic eval only. Do not run its logic playtest in this skill.
 4. `/gdp5-eval-performance`. Follow that skill.

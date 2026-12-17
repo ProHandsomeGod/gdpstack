@@ -28,7 +28,7 @@ flowchart TD
     CTRL --> VIS["visual"]
     CTRL --> PPERF["performance"]
     CTRL --> LPT["logic"]
-    PF & PS & FFPT & VIS & PPERF & LPT --> R{"same playtester eval-and-fix; judge feature, then system, then feel-fun if on, then visual, then performance, then logic"}
+    PF & PS & FFPT & VIS & PPERF & LPT --> R{"same playtester eval-and-fix; judge metrics one by one"}
     R -->|finished after a fix| RNEW["spawn new playtester"]
     RNEW --> R
   end

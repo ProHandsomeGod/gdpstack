@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This skill generates a project-local verification skill at `.cursor/skills/verify-<game>/` in the game repo. You write it for the next agent, not for a human: it will be read cold, mid-task.
 
-This is not a pstack playbook fork. Formal verification, shipping, and independent review stay pstack's.
+Formal verification, shipping, and independent review stay pstack's.
 
 Run this in the game project, not in the gdpstack plugin folder. If `.cursor/rules/gdpstack.mdc` is missing, tell the user to run `/gdp1-setup` first, then stop unless they ask you to run setup now.
 
