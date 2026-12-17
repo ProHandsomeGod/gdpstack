@@ -28,10 +28,10 @@ flowchart TD
     subgraph outer["task done"]
         WH --> UM["spawn worker, update maps"]
         UM --> HOOK{"main thread effort"}
-        HOOK -->|light| LIGHT{"/gdp6-evalp-light on scope"}
-        HOOK -->|medium| MED{"/gdp6-evalp-medium on scope"}
-        HOOK -->|full| FULL{"/gdp6-evalp-full on scope"}
-        HOOK -->|ultimate| ULT{"/gdp6-evalp-ultimate on scope"}
+        HOOK -->|light| LIGHT{"/gdp6-evalp-light on blast radius"}
+        HOOK -->|medium| MED{"/gdp6-evalp-medium on blast radius"}
+        HOOK -->|full| FULL{"/gdp6-evalp-full on blast radius"}
+        HOOK -->|ultimate| ULT{"/gdp6-evalp-ultimate on blast radius"}
     end
     HOOK -->|minimal| DONE["whole-run what-happened; run cleanup"]
     LIGHT -->|cannot playtest| DONE
@@ -68,7 +68,7 @@ if pstack is not available, the worker agent always does the task without `/pote
 
 - main only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. it owns scheduling, and does not review or edit. see [coordinator](for-agent/coordinator.md) (agents use that path).
 - worker is the `worker` agent in `agents/worker.md`. main spawns it for the assigned task, for map patches, and for a long edit skill outside an eval-and-fix loop. it reads settings, project-rules, gdpstack rules, and maps on spawn, applies the effort gate, then does the assigned work (and `/poteto-mode` when gated). Opening a PR happens only on the original task. only one editing worker at a time.
-- playtester / eval owns each eval or playtest check as an eval-and-fix subagent. for playtests that subagent is `playtester`. for scan evals, code eval, and rules eval, spawn a Task subagent with that skill's procedure. the owning subagent evals, edits fixes itself when needed, and re-evals until it judges the check done. then spawn a new subagent for the same check. the loop ends on a direct pass with no fix. main does not run heavy work such as headless play, scan evals, or eval performance.
+- playtester / eval owns each eval or playtest check, or a whole set when that caller groups one, as an eval-and-fix subagent. for playtests that subagent is `playtester`. for scan evals, eval performance, code eval, and rules eval, spawn a Task subagent with that skill's procedure. light, medium, and full spawn one Task for the whole eval set and recheck the whole set after a fix. the owning subagent evals, edits fixes itself when needed, and re-evals until it judges the check or set done. then spawn a new subagent for the same check or set. the loop ends on a direct pass with no fix. main does not run heavy work such as headless play, scan evals, or eval performance.
 
 runs stay serial: one owning eval-and-fix subagent at a time. a playtest set is still one shared play per review. ultimate's order stays: inventory eval, systems eval, update the three maps, non-play eval parts one by one, playtests one by one, auto evalp, rules eval, then full evalp. if feel-fun is off, visual still runs, after system and before logic. do not skip ahead in that edit order. in a light through ultimate hook, any early exit that still finishes that containing flow still runs `/gdp5-evalp-auto` if needed, then `/gdp5-eval-rules`, then cleanup, then go on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 

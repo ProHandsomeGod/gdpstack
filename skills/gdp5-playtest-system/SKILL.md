@@ -5,7 +5,7 @@ description: playtest all observable systems in the project.
 
 # playtest system
 
-Run this in the game project, not in the gdpstack plugin folder. This skill playtests all playable, visible, hearable, and otherwise observable systems. Containing flows include this in the shared playtest set when main-thread effort is light or medium, on the blast radius. `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` also call it. Follow `docs/for-agent/settings.md`. A user can also run it alone. This skill playtests whether systems work in play. Systems architecture consistency is `/gdp5-eval-system`.
+Run this in the game project, not in the gdpstack plugin folder. This skill playtests all playable, visible, hearable, and otherwise observable systems. Containing flows include this in the shared playtest set when main-thread effort is medium, on the blast radius. `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` also call it. Follow `docs/for-agent/settings.md`. A user can also run it alone. This skill playtests whether systems work in play. Systems architecture consistency is `/gdp5-eval-system`.
 
 Use `verify-<game>` as the bind and launch path, the same way the other playtest skills do.
 

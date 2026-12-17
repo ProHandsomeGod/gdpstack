@@ -7,7 +7,7 @@ description: eval and playtest everything in a game project. eval-edit loop.
 
 Run this in the game project, not in the gdpstack plugin folder. This skill playtests and evals everything. It runs one eval set, then one playtest set, then auto evalp, then rules eval. Every current gdp5 eval and playtest skill is included here, and every future gdp5 eval and playtest will be included when added, except `/gdp5-evalp-feel-fun` is included only when the feel-fun setting is true. `/gdp5-playtest-visual` is in the playtest set. `/game-dev-mode` calls this after the outer task when main-thread effort is full. `/gdp6-evalp-ultimate` calls it as the final full test. A user can also run it alone.
 
-This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `docs/for-agent/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For scan evals, eval performance, code eval, and rules eval, spawn a Task subagent with that skill's procedure. Map patches still use `worker`.
+This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `docs/for-agent/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For the eval set in this skill, spawn one Task subagent for the whole set. For auto evalp and rules eval, spawn an owning Task subagent for that skill's procedure. Map patches still use `worker`.
 
 ## headings
 
@@ -15,11 +15,13 @@ Write these headings immediately on entering each state, before any thinking or 
 
 - `# Settings and rules`
 - `# Todo`
-- `# Eval [what]` or `# Eval x & y`
+- `# Eval set`
 - `# Playtest [what]` or `# Playtest x & y`
 - `# Auto evalp`
 - `# Eval rules`
 - `# Final todo & conclusion`
+
+`# Eval set` is the eval group this skill already has. `# Playtest set` is the playtest group when several playtests share a section.
 
 ## read settings
 
@@ -49,12 +51,17 @@ Run these phases, in this order. When a new gdp5 eval or playtest is added, incl
 
 The eval set is every eval skill except rules and auto. Include each evalp skill's eval part. The set includes code eval and eval performance. Cannot playtest does not apply in the eval stage. An incomplete inventory, feature map, or systems map is a named fail, not cannot playtest: the owning eval subagent completes it with the same procedure as `/gdp3-update-inventory`, `/gdp3-update-feature-map`, or `/gdp3-update-system-map`, then continues the eval.
 
-1. Spawn a Task subagent that runs `/gdp5-eval-inventory` first, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` when that is the remedy, then re-evals. Follow the eval-and-fix loop until a direct pass, unfixable, or a declared cap for the inventory eval. Do not fix named issues on main.
-2. Then spawn a Task subagent that runs `/gdp5-eval-system`, on this skill's scope. Follow that skill. If it says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-system` when that is the remedy, then re-evals. Follow the eval-and-fix loop until a direct pass, unfixable, or a declared cap for the systems eval. Start the systems eval even if the inventory eval did not pass; that is not an inventory pass, and not a full eval pass.
-3. When the feel-fun setting is true, spawn a Task subagent that runs the desk-review loop of `/gdp5-evalp-feel-fun`. Follow that skill for the desk review only.
-4. Spawn a Task subagent that runs the code-logic eval stage of `/gdp5-evalp-logic`. Follow that skill for the code-logic eval only.
-5. Spawn a Task subagent that runs `/gdp5-eval-performance`. Follow that skill.
-6. Spawn a Task subagent that runs `/gdp5-eval-code`. Follow that skill.
+Run on this skill's scope as one eval-and-fix set. Spawn one Task subagent for the whole eval set in that eval-and-fix round, not one per eval. Do not spawn a playtester for these.
+
+That subagent runs the evals in this order:
+
+1. `/gdp5-eval-inventory` first, then `/gdp5-eval-system`, on this skill's scope. Follow those skills. If an eval says something should be revamped or otherwise fails, the owning eval subagent fixes the named issues in the same run, including running `/gdp4-revamp-inventory` or `/gdp4-revamp-system` when that is the remedy.
+2. When the feel-fun setting is true, the desk-review loop of `/gdp5-evalp-feel-fun`. Follow that skill for the desk review only.
+3. The code-logic eval stage of `/gdp5-evalp-logic`. Follow that skill for the code-logic eval only.
+4. `/gdp5-eval-performance`. Follow that skill.
+5. `/gdp5-eval-code`. Follow that skill.
+
+Collect named issues from the set. The owning eval subagent fixes those in the same run and rechecks the whole eval set, not only the eval that failed. Do not fix named issues on main. After that subagent finishes, spawn a new Task subagent for the same whole eval set. The set loop ends on a direct pass with no fix. A direct pass means the first check of the whole set passed and nothing was fixed. The set passes only when every eval in the set passes. This gdp6 caller owns the outer eval-and-fix spawn loop.
 
 After a fix that edited the game or the maps, output `/gdp2-what-happened`.
 

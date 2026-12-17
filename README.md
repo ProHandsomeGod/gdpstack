@@ -65,15 +65,12 @@ flowchart TD
     E -->|done| W["maps updates"]
     E2 -->|done| W
     W --> |"[3] eval"| G{"effort level?"}
-    G -->|minimal| TODO
+    G -->|minimal| I["output, cleanup"]
     G -->|light / medium / full / ultimate| J{"evals and playtests on blast radius"}
     J -->|finished after a fix| JNEW["spawn new subagent"]
     JNEW --> J
-    J -->|cannot playtest| TODO
-    J -->|pass, no fix| TODO{"task and rules eval"}
-    TODO -->|finished after a fix| TODONEW["spawn new subagent"]
-    TODONEW --> TODO
-    TODO -->|pass, no fix| I["whole-run what-happened; cleanup"]
+    J -->|cannot playtest| I
+    J -->|pass, no fix| I
     I --> CU["finish"]
 ```
 

@@ -2,15 +2,24 @@
 
 `/gdp6-evalp-light` is the light batch: one eval set, then auto evalp, then `/gdp5-eval-rules`. the eval set is every eval skill except rules and auto, including each evalp skill's eval part, code eval, and eval performance. this skill drops every playtest skill. `/gdp5-evalp-auto` may still playtest; see [verify playtest](3-verify-playtest.md).
 
-the flow: [eval set] -> [auto evalp] -> [rules eval last] -> [run cleanup]. inventory and system evals run in an owning eval-and-fix subagent.
+the flow: [eval set] -> [auto evalp] -> [rules eval last] -> [run cleanup]. the eval set runs in one owning Task eval-and-fix subagent. after a fix, that subagent rechecks the whole set.
 
 ```mermaid
 flowchart TD
-  A["/gdp6-evalp-light"] --> E{"eval set"}
-  E -->|finished after a fix| ENEW["spawn new subagent"]
-  ENEW --> E
-  E -->|pass, no fix| AUTO{"/gdp5-evalp-auto"}
-  E -->|unfixable or declared cap| AUTO
+  A["/gdp6-evalp-light"] --> ESET
+  subgraph eset["1. eval set"]
+    ESET["1. eval set"] --> EINV["/gdp5-eval-inventory"]
+    ESET --> ESYS["/gdp5-eval-system"]
+    ESET --> EFF["feel-fun desk review if on"]
+    ESET --> ELOGIC["/gdp5-evalp-logic code-logic eval"]
+    ESET --> EPERF["/gdp5-eval-performance"]
+    ESET --> ECODE["/gdp5-eval-code"]
+    EINV & ESYS & EFF & ELOGIC & EPERF & ECODE --> ER{"set: same Task eval-and-fix"}
+    ER -->|finished after a fix| ERNEW["spawn new subagent"]
+    ERNEW --> ER
+  end
+  ER -->|pass, no fix| AUTO{"/gdp5-evalp-auto"}
+  ER -->|unfixable or declared cap| AUTO
   AUTO -->|finished after a fix| ANEW["spawn new subagent"]
   ANEW --> AUTO
   AUTO -->|pass, no fix| RULES{"/gdp5-eval-rules"}

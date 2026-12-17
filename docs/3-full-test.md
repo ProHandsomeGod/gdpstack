@@ -2,31 +2,36 @@
 
 `/gdp6-evalp-full` is the full batch: one eval set, then one playtest set, then auto evalp, then `/gdp5-eval-rules`. the eval set is every eval skill except rules and auto, including each evalp skill's eval part, code eval, and eval performance. playtests run headless, then driver, then real time. judge the metrics distinctly; see [verify playtest](3-verify-playtest.md).
 
-the flow: [eval set] -> [one playtest set: feature, system, visual, performance, logic, and feel fun if on] -> [auto evalp] -> [rules eval last] -> [run cleanup]. inventory and system evals run in an owning eval-and-fix subagent. runs stay serial: one owning eval-and-fix subagent at a time.
+the flow: [eval set] -> [one playtest set: feature, system, visual, performance, logic, and feel fun if on] -> [auto evalp] -> [rules eval last] -> [run cleanup]. the eval set runs in one owning Task eval-and-fix subagent. after a fix, that subagent rechecks the whole set. runs stay serial: one owning eval-and-fix subagent at a time.
 
 ```mermaid
 flowchart TD
-  A["/gdp6-evalp-full"] --> INV{"eval inventory"}
-  INV -->|finished after a fix| INVNEW["spawn new subagent"]
-  INVNEW --> INV
-  INV -->|pass, no fix| SYS{"eval system"}
-  INV -->|unfixable or declared cap| SYS
-  SYS -->|finished after a fix| SYSNEW["spawn new subagent"]
-  SYSNEW --> SYS
-  SYS -->|pass, no fix| EVAL["other eval-set skills"]
-  SYS -->|unfixable or declared cap| EVAL
-  EVAL --> P["one playtest set"]
-  subgraph play["one playtest round"]
-    P --> PF["/gdp5-playtest-feature"]
-    P --> PS["/gdp5-playtest-system"]
-    P --> FF["/gdp5-evalp-feel-fun if on"]
-    P --> VIS["/gdp5-playtest-visual"]
-    P --> PERF["/gdp5-playtest-performance"]
-    P --> LOGIC["/gdp5-evalp-logic playtest"]
+  A["/gdp6-evalp-full"] --> ESET
+  subgraph eset["1. eval set"]
+    ESET["1. eval set"] --> EINV["inventory"]
+    ESET --> ESYS["system"]
+    ESET --> EFF["feel-fun desk review if on"]
+    ESET --> ELOGIC["code-logic eval"]
+    ESET --> EPERF["eval performance"]
+    ESET --> ECODE["code eval"]
+    EINV & ESYS & EFF & ELOGIC & EPERF & ECODE --> ER{"set: same Task eval-and-fix"}
+    ER -->|finished after a fix| ERNEW["spawn new subagent"]
+    ERNEW --> ER
   end
-  PF & PS & FF & VIS & PERF & LOGIC --> R{"set: same playtester eval-and-fix"}
-  R -->|finished after a fix| RNEW["spawn new playtester"]
-  RNEW --> R
+  ER -->|pass, no fix| P["2. one playtest set"]
+  ER -->|unfixable or declared cap| P
+  subgraph play["one playtest round"]
+    P --> CTRL["headless, then driver, then real time"]
+    CTRL --> PF["feature"]
+    CTRL --> PS["system"]
+    CTRL --> FFPT["feel-fun playtest if on"]
+    CTRL --> VIS["visual"]
+    CTRL --> PPERF["performance"]
+    CTRL --> LPT["logic"]
+    PF & PS & FFPT & VIS & PPERF & LPT --> R{"same playtester eval-and-fix; judge feature, then system, then feel-fun if on, then visual, then performance, then logic"}
+    R -->|finished after a fix| RNEW["spawn new playtester"]
+    RNEW --> R
+  end
   R -->|cannot playtest, unfixable, declared cap, or an earlier eval did not pass| AUTO
   R -->|pass, no fix| AUTO{"/gdp5-evalp-auto"}
   AUTO -->|finished after a fix| ANEW["spawn new subagent"]

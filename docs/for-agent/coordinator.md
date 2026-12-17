@@ -26,8 +26,8 @@ main controls the flow. main does not run heavy work. heavy work includes headle
 large or distinct jobs go to subagents:
 
 - `worker` for the assigned task, map patches, ultimate's map update stage, and long edit skills when they are a distinct job outside an eval-and-fix loop (`/gdp4-trash-clean` when run alone)
-- `playtester` as the owning eval-and-fix subagent for a playtest check
-- a Task subagent with the skill procedure as the owning eval-and-fix subagent for a scan eval, eval performance, code eval, or rules eval
+- `playtester` as the owning eval-and-fix subagent for a playtest check, or for a whole playtest set when that caller groups one
+- a Task subagent with the skill procedure as the owning eval-and-fix subagent for a scan eval, eval performance, code eval, or rules eval, or for the whole eval set in `/gdp6-evalp-light`, `/gdp6-evalp-medium`, and `/gdp6-evalp-full`
 
 do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one owning eval-and-fix subagent at a time, and only one editing agent at a time.
 
@@ -54,21 +54,21 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 
 - `# Settings and rules`
 - `# Todo`
-- `# Eval [what]` when that skill has an eval batch
+- `# Eval set`
 - `# Playtest [what]` or `# Playtest x & y`
-- `# Eval code` for `/gdp5-eval-code`
+- `# Auto evalp`
 - `# Eval rules` for `/gdp5-eval-rules` after auto evalp
 - `# Final todo & conclusion`
 
-`# Playtest set` is the shared playtest group. medium runs feature, system, and the logic playtest, headless only. full runs feature, system, visual, performance, and logic, plus feel-fun when that setting is true. light drops every playtest skill. skip `# Playtest feel & fun` when feel-fun is false.
+`# Eval set` is the eval group for light, medium, and full. `# Playtest set` is the shared playtest group. medium runs feature, system, and the logic playtest, headless only. full runs feature, system, visual, performance, and logic, plus feel-fun when that setting is true. light drops every playtest skill. skip `# Playtest feel & fun` when feel-fun is false.
 
 `/gdp6-evalp-full`:
 
 - `# Settings and rules`
 - `# Todo`
-- `# Eval [what]` or `# Eval x & y`
+- `# Eval set`
 - `# Playtest [what]` or `# Playtest x & y`
-- `# Eval code`
+- `# Auto evalp`
 - `# Eval rules`
 - `# Final todo & conclusion`
 

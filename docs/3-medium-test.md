@@ -2,22 +2,32 @@
 
 `/gdp6-evalp-medium` is the medium batch: one eval set, then a headless playtest set, then auto evalp, then `/gdp5-eval-rules`. the eval set is every eval skill except rules and auto, including each evalp skill's eval part, code eval, and eval performance. the playtest set is headless only. skip a playtest that headless cannot test; see [verify playtest](3-verify-playtest.md).
 
-the flow: [eval set] -> [playtest set headless only] -> [auto evalp] -> [rules eval last] -> [run cleanup]. inventory and system evals run in an owning eval-and-fix subagent. runs stay serial: one owning eval-and-fix subagent at a time.
+the flow: [eval set] -> [playtest set headless only] -> [auto evalp] -> [rules eval last] -> [run cleanup]. the eval set runs in one owning Task eval-and-fix subagent. after a fix, that subagent rechecks the whole set. runs stay serial: one owning eval-and-fix subagent at a time.
 
 ```mermaid
 flowchart TD
-  A["/gdp6-evalp-medium"] --> E{"eval set"}
-  E -->|finished after a fix| ENEW["spawn new subagent"]
-  ENEW --> E
-  E -->|pass, no fix| P["playtest set headless only"]
+  A["/gdp6-evalp-medium"] --> ESET
+  subgraph eset["1. eval set"]
+    ESET["1. eval set"] --> EINV["/gdp5-eval-inventory"]
+    ESET --> ESYS["/gdp5-eval-system"]
+    ESET --> EFF["feel-fun desk review if on"]
+    ESET --> ELOGIC["/gdp5-evalp-logic code-logic eval"]
+    ESET --> EPERF["/gdp5-eval-performance"]
+    ESET --> ECODE["/gdp5-eval-code"]
+    EINV & ESYS & EFF & ELOGIC & EPERF & ECODE --> ER{"set: same Task eval-and-fix"}
+    ER -->|finished after a fix| ERNEW["spawn new subagent"]
+    ERNEW --> ER
+  end
+  ER -->|pass, no fix| P["2. playtest set headless only"]
+  ER -->|unfixable or declared cap| P
   subgraph play["one headless playtest round"]
     P --> PF["/gdp5-playtest-feature"]
     P --> PS["/gdp5-playtest-system"]
-    P --> LOGIC["/gdp5-evalp-logic playtest"]
+    P --> LPT["/gdp5-evalp-logic playtest"]
+    PF & PS & LPT --> R{"set: same playtester eval-and-fix"}
+    R -->|finished after a fix| RNEW["spawn new playtester"]
+    RNEW --> R
   end
-  PF & PS & LOGIC --> R{"set: same playtester eval-and-fix"}
-  R -->|finished after a fix| RNEW["spawn new playtester"]
-  RNEW --> R
   R -->|cannot playtest, unfixable, declared cap, or an earlier eval did not pass| AUTO
   R -->|pass, no fix| AUTO{"/gdp5-evalp-auto"}
   AUTO -->|finished after a fix| ANEW["spawn new subagent"]
