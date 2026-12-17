@@ -16,7 +16,7 @@ The user can declare the scope when they call this skill. A declared scope wins 
 Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`.
 
 - **When run alone.** Use the full map / full project unless the user declared a scope. A declared scope wins. This skill owns the outer eval-and-fix loop until the visual gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working.
-- **Containing flows.** Included in every viewable playtest flow: `/gdp6-evalp-medium`, `/gdp6-evalp-full`, `/gdp6-evalp-ultimate`, and `/game-dev-mode` when that hook is medium or above. In ultimate's sequential playtest-edit order, run it after feel-fun and before logic. If feel-fun is off, run it after system and before logic. In the medium and full playtest sets, run it in the same round as the other playtests. Light is headless-only, and headless is not visual proof, so light skips this skill.
+- **Containing flows.** Included in full, ultimate, and `/game-dev-mode` when that hook is full or ultimate. In ultimate's sequential playtest-edit order, run it after feel-fun and before logic. If feel-fun is off, run it after system and before logic. In the full playtest set, run it in the same round as the other playtests. Medium is headless-only, so medium skips this skill. Light drops playtest skills.
 
 ## what to judge
 

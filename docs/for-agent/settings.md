@@ -30,13 +30,13 @@ before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mode` outer wrap-up only):
 
-- minimal: no gdp6 post-task eval or playtest. the final task-and-rules check in `/game-dev-mode` still runs `/gdp5-eval-rules` on the blast radius. checkpoints and in-task rules still apply.
+- minimal: no gdp6 post-task eval or playtest. checkpoints and in-task rules still apply.
 - light: `/gdp6-evalp-light` on the blast radius.
 - medium: `/gdp6-evalp-medium` on the blast radius.
 - full: `/gdp6-evalp-full` on the blast radius.
 - ultimate: `/gdp6-evalp-ultimate` on the blast radius.
 
-from `/game-dev-mode`, light through ultimate are blast-radius scoped, including ultimate, unless the user declared a scope. a declared scope wins. recompute the blast radius after every edit, including edits inside eval and playtest loops. a distinct (direct) call of a `/gdp6-evalp-*` skill with no declared scope still uses the whole project / full map. `/gdp6-evalp-ultimate` on a distinct call stays a full-map pre-release check.
+from `/game-dev-mode`, light through ultimate are blast-radius scoped, including ultimate. recompute the blast radius after every edit, including edits inside eval and playtest loops. a distinct (direct) call of a `/gdp6-evalp-*` skill with no declared scope still uses the whole project / full map. a user-declared scope on a direct evalp call still wins for that call. `/gdp6-evalp-ultimate` on a distinct call stays a full-map pre-release check.
 
 when `feel-fun eval and edits` is false, containing flows skip `/gdp5-evalp-feel-fun` and `/gdp4-more-fun`: `/game-dev-mode` at light, medium, full, or ultimate, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`. minimal has no post-task playtest hook, so the flag does not add one. a direct user call of `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` still runs.
 

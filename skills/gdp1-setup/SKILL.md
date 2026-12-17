@@ -81,7 +81,7 @@ Read `.cursor/gdpstack/project-rules.md` before editing. If the file is missing 
 
 ## outer playbook
 
-For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, edit-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop; Opening a PR only on the original task), then runs the task-done check, `/gdp2-what-happened`, the map patch, the effort hook, the final task eval and rules eval loop, and cleanup. That loop uses a fresh subagent to check both that the user's assigned tasks are all done after all eval and playtest, and that edits follow gdpstack edit-rules and project-rules. This rule does not auto-run those outer steps after every task.
+For main-thread game work, run `/game-dev-mode`. That skill reads settings, project-rules, edit-rules, and this rule, spawns the `worker` agent to do the task (optional `/poteto-mode` inner loop; Opening a PR only on the original task), then runs the task-done check, `/gdp2-what-happened`, the map patch, the effort hook, and cleanup. This rule does not auto-run those outer steps after every task.
 
 ## hook isolation
 
@@ -89,7 +89,7 @@ Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 ## playtest and eval roles
 
-Scan evals, code eval, and rules eval run in owning eval-and-fix subagents. Runs stay serial: one owning eval-and-fix subagent at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-eval-code`, then `/gdp5-eval-rules` as eval-and-fix loops until a direct pass, unfixable, or a declared cap, then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
+Scan evals, code eval, and rules eval run in owning eval-and-fix subagents. Runs stay serial: one owning eval-and-fix subagent at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-evalp-auto` if it has not run, then `/gdp5-eval-rules`, then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 ## proof
 

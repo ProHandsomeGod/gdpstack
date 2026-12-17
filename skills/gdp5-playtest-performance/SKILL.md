@@ -1,11 +1,11 @@
 ---
-name: gdp5-playtest-perf
+name: gdp5-playtest-performance
 description: playtest frame time, hitches, and load spikes on a real renderer.
 ---
 
-# playtest perf
+# playtest performance
 
-Run this in the game project, not in the gdpstack plugin folder. This skill measures frame time, hitches, and load spikes. Containing flows include this in the shared playtest set when main-thread effort is medium, on the blast radius. Light skips perf. `/gdp6-evalp-medium` and `/gdp6-evalp-full` call it in the same playtest round as `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-logic`, and `/gdp5-evalp-feel-fun` when that skill is in the set. `/gdp6-evalp-ultimate` also calls it as its own playtest-edit section immediately before the final `/gdp6-evalp-full`, and again through that full test. Follow `docs/for-agent/settings.md`. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill measures frame time, hitches, and load spikes. Containing flows include this in the shared playtest set for `/gdp6-evalp-full`. Light drops playtest skills. Medium is headless-only, so medium skips this skill. `/gdp6-evalp-ultimate` also calls it as its own playtest-edit section before auto evalp, and again through the final `/gdp6-evalp-full`. Follow `docs/for-agent/settings.md`. A user can also run it alone.
 
 It needs a real renderer and real time. Headless is not proof. Perf is one windowed run only (driver or real-time), not the three-step control chain. Bullet-time is not a valid measurement. You may not skip this, and you may not pass with no evidence. A compile, an editor play click, a unit-test green, and a logic or assertion pass are not a pass. Inconclusive is not a pass.
 
@@ -18,8 +18,8 @@ When this skill is run alone as a multi-job flow, the invoking thread is main. F
 Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay.
 
 - **When run alone.** Measure on the full map unless the user declared a scope. A declared scope wins. This skill owns the outer eval-and-fix loop until the perf gate passes, or until unfixable, cannot playtest, or a declared cap. Leave the game working: it launches and is playable. If the loop left it broken, spawn an owning eval-and-fix subagent to fix that first. Do not start `/gdp6-evalp-full` from this skill.
-- **Main thread at light effort, or `/gdp6-evalp-light`.** Skip this skill. Perf has no headless run.
-- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set (feature, system, perf, and logic; plus feel-fun only if that setting is true). Scope is the blast radius when `/game-dev-mode` at medium called this set after a task; full map on a direct `/gdp6-evalp-medium` call. Follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict so the caller can collect issues and re-run the set together. That caller owns the loop and go-on.
+- **Main thread at light effort, or `/gdp6-evalp-light`.** Skip this skill. Light drops playtest skills.
+- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Skip this skill. Medium is headless-only, and performance has no headless run.
 - **`/gdp6-evalp-full`.** Run one round on the scope that caller named (full map on a direct call; blast radius when `/game-dev-mode` at full calls it; full map or blast radius when ultimate uses this skill as part of the full test, matching that caller). Shared play when this is the one playtest set. Do not start the other playtest skills. Return the verdict so that caller can collect issues and re-run the playtest group together. If cannot playtest, return that exit to that caller.
 - **`/gdp6-evalp-ultimate` (playtest-edit stage).** Use the full map, not a blast radius, on every playable surface that caller already named. Loop until the perf gate passes. Do not finish the outer wrap-up from this section; return the verdict to `/gdp6-evalp-ultimate`. If the user declared a cap when they called `/gdp6-evalp-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp6-evalp-full` can start; that is not a perf pass, and not a release pass.
 

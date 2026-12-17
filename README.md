@@ -90,8 +90,8 @@ above is simplified flow. for more details, files in /docs:
 ---
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>`, on headless then driver+video then real-time control playtest.
 - [[3] feel and fun](docs/3-feel-fun.md): eval on a part, one system, or the whole game.
-- [[3] light eval](docs/3-light-test.md): eval and playtest everything, only headless.
-- [[3] medium eval](docs/3-medium-test.md): eval and playtest everything; driver and real time when headless cannot help.
+- [[3] light eval](docs/3-light-test.md): eval set, then auto evalp, then rules eval.
+- [[3] medium eval](docs/3-medium-test.md): eval set, then a headless playtest set, then auto evalp, then rules eval.
 - [[3] full eval](docs/3-full-test.md): eval and playtest everything; headless, driver, and real time.
 - [[3] ultimate eval](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling.
 ---
@@ -139,18 +139,25 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp5-eval-inventory`](skills/gdp5-eval-inventory/SKILL.md) to eval whether objects should be reusable, and whether they are flexible enough.
 - [`/gdp5-eval-system`](skills/gdp5-eval-system/SKILL.md) to eval whether any system should be revamped, including similar purpose systems that should be combined.
 - [`/gdp5-eval-rules`](skills/gdp5-eval-rules/SKILL.md) to eval if follow gdpstack edit rules and user's project rules.
+- [`/gdp5-eval-performance`](skills/gdp5-eval-performance/SKILL.md) to eval performance from code.
 - [`/gdp5-eval-code`](skills/gdp5-eval-code/SKILL.md) to eval whether code is correct, readable, and can be reduced without changing logic.
 - [`/gdp5-playtest-feature`](skills/gdp5-playtest-feature/SKILL.md) to playtest existing features.
 - [`/gdp5-playtest-system`](skills/gdp5-playtest-system/SKILL.md) to playtest all playable, visible, and hearable systems.
-- [`/gdp5-playtest-perf`](skills/gdp5-playtest-perf/SKILL.md) to playtest frame time, hitches, and load spikes.
+- [`/gdp5-playtest-performance`](skills/gdp5-playtest-performance/SKILL.md) to playtest frame time, hitches, and load spikes.
 - [`/gdp5-playtest-visual`](skills/gdp5-playtest-visual/SKILL.md) to treat the game as a published game, find all visual problems and weaknesses, and judge strictly.
 - [`/gdp5-evalp-logic`](skills/gdp5-evalp-logic/SKILL.md) to eval coding logics, then playtest game logics and place consistency against the feature and system maps.
 - [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
 ### eval playtest edit loop: project wide (4)
-- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to eval inventory and systems, then headless playtests, then code eval, then rules eval.
-- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to eval inventory and systems, then playtest features, systems, fun, visual, logic, and performance at the same time, then code eval, then rules eval.
-- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to eval and revamp inventory and systems distinctly, then in one playtest set, playtest and edit features, systems, fun, visual, logic, and performance, and eval those metrics one by one, then code eval, then rules eval.
-- [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then perform an extra full eval, then code eval, then rules eval.
+- [`/gdp5-evalp-auto`](skills/gdp5-evalp-auto/SKILL.md) to auto eval or playtest with minimal input.
+- [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) to auto improve the game from rules.
+- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to run the eval set, then auto evalp, then rules eval.
+
+- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to run the eval set, then a headless playtest set, then auto evalp, then rules eval.
+
+- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to run the eval set, then one playtest set with distinct metric judges, then auto evalp, then rules eval.
+
+- [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then auto evalp, then rules eval, then an extra full evalp.
+
 
 you can declare a scope on eval, playtest, and evalp calls; a declared scope wins over the default.
 

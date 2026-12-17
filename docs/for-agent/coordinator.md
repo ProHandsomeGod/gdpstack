@@ -17,17 +17,17 @@ main only does these jobs:
 - confirms macro direction (settle overall plan: scope, effort, and what is on the list; not do the work or load large diffs)
 - delegates
 - outputs `/gdp2-what-happened` to the user
-- at the end, checks that the todos are done. in `/game-dev-mode`, after that check, after all eval and playtest loops, and before cleanup, spawn a fresh subagent that checks both whether the user's assigned tasks are all done and whether edits follow gdpstack edit-rules and project-rules (`/gdp5-eval-rules`, blast radius unless a scope was declared). that subagent runs the eval-and-fix loop from [verify playtest](verify-playtest.md). if either check fails, that subagent edits the fix itself. then spawn a new subagent that checks both again. the loop ends on a direct pass with no fix, or on unfixable, cannot playtest, or a declared cap
+- at the end, checks that the todos are done
 
 if a todo ends as cannot playtest, unfixable, or a declared cap, main may close that todo with that outcome. the final check is not stuck waiting for a pass.
 
-main controls the flow. main does not run heavy work. heavy work includes headless play, scan evals, and the code optimization pass before playtest. main does not rerun a headless check after a subagent returns. a direct pass from a subagent is enough.
+main controls the flow. main does not run heavy work. heavy work includes headless play, scan evals, and eval performance. main does not rerun a headless check after a subagent returns. a direct pass from a subagent is enough.
 
 large or distinct jobs go to subagents:
 
 - `worker` for the assigned task, map patches, ultimate's map update stage, and long edit skills when they are a distinct job outside an eval-and-fix loop (`/gdp4-trash-clean` when run alone)
 - `playtester` as the owning eval-and-fix subagent for a playtest check
-- a Task subagent with the skill procedure as the owning eval-and-fix subagent for a scan eval, code eval, or rules eval
+- a Task subagent with the skill procedure as the owning eval-and-fix subagent for a scan eval, eval performance, code eval, or rules eval
 
 do not let one agent play two roles in the same run. keep hook isolation, single-thread editing, go-on / cannot playtest / unfixable / declared caps, restore-first, feel-fun gating, and "do not invent MCP APIs". runs stay serial: one owning eval-and-fix subagent at a time, and only one editing agent at a time.
 
@@ -57,10 +57,10 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval [what]` when that skill has an eval batch
 - `# Playtest [what]` or `# Playtest x & y`
 - `# Eval code` for `/gdp5-eval-code`
-- `# Eval rules` for `/gdp5-eval-rules` after code eval
+- `# Eval rules` for `/gdp5-eval-rules` after auto evalp
 - `# Final todo & conclusion`
 
-`# Playtest set` is the stage those skills already have for the shared playtest group: feature, system, visual, perf, and logic, plus feel-fun when that setting is true. skip `# Playtest feel & fun` when feel-fun is false. light skips feel-fun, perf, and visual when headless-only.
+`# Playtest set` is the shared playtest group. medium runs feature, system, and the logic playtest, headless only. full runs feature, system, visual, performance, and logic, plus feel-fun when that setting is true. light drops every playtest skill. skip `# Playtest feel & fun` when feel-fun is false.
 
 `/gdp6-evalp-full`:
 
@@ -94,7 +94,17 @@ a playtest skill run alone:
 
 ## spawn brief
 
-main does not pre-decide `/poteto-mode`. the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, whether this job is the original task (so the worker knows whether Opening a PR is in scope), and the scope when the user declared one. do not put the effort-gate result in the brief.
+pass only the information a subagent needs for its job. do not pass a previous loop's results. do not pass other information that this subagent's job does not need.
+
+the brief still needs the check, the scope, and paths to the rules and maps. a playtester also needs launch and controls.
+
+main does not pre-decide `/poteto-mode`. for a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task (so the worker knows whether Opening a PR is in scope). do not put the effort-gate result in the brief.
+
+for eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-improve`, when `/game-dev-mode` is the caller, also list the assigned tasks in concise form. the list reminds the subagent of this run's purpose, so its edits do not undo what the user asked.
+
+`/gdp4-auto-improve` gets only the rules paths, plus that assigned-task list when `/game-dev-mode` calls it.
+
+evalp skills still accept a user-declared scope on a direct call.
 
 ## reading flow
 

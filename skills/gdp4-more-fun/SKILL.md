@@ -29,7 +29,7 @@ If this skill was run with no named fail (the user asked to improve a system or 
 
 Before each wave, take one snapshot and follow `docs/for-agent/edit-checkpoint.md`. If wave 2 breaks playability, restore from that wave's snapshot (the post-wave-1 tree) and retry wave 2 with a different approach; do not lose wave 1. Do not roll back a feel or fun fail while the game still runs.
 
-Wave 1 closes the diagnosis with suitable psychology- and HCI-informed lever changes. Use only the levers that match the named fail, or the weakest real-play problems in the diagnosis. Plan applicable levers that still have headroom in this scope and game type, then change real play. Several coordinated changes are fine. Protect the strengths listed in the diagnosis. Skip N/A lenses and the do-not-use list.
+Wave 1 closes the diagnosis with suitable psychology- and HCI-informed lever changes, including the techniques listed under levers when they fit. Use only the levers that match the named fail, or the weakest real-play problems in the diagnosis. Check whether psychology, HCI, and those techniques can be added or used to boost feel and fun. Plan applicable levers that still have headroom in this scope and game type, then change real play. Several coordinated changes are fine. Protect the strengths listed in the diagnosis. Skip N/A lenses and the do-not-use list.
 
 Wave 2 then uses this brief exactly: "This game isn't fun enough yet. Make it a LOT more fun." This wave is for creative improvements in the same scope. It may invent in-scope creative improvements beyond the lever patches. It must still change real play, not only presentation chrome. It must protect strengths, including what wave 1 just improved. It must skip N/A and the do-not-use list. It must not invent a new meta-progression, companion, or economy layer just because those are psychological tools.
 
@@ -41,6 +41,7 @@ A new system must be added to the systems map before it is written. A new reusab
 
 Do not apply the whole list.
 
+- Coyote time, hitstop, impact frame, perceived latency, optimistic ui, progressive disclosure, information scent, and liveness, when they fit this game type and scope.
 - Tighten the core loop: the repeating action, response, and feedback should have rhythm, and the reason to repeat should be the activity itself.
 - Rebalance challenge and feedback.
 - Improve control, camera, juice, encounter closure, and informative feedback.

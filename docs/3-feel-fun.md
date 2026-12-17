@@ -57,3 +57,16 @@ psychological perspective, deepening feel, mastery, authorship, and the real loo
 ## in the default flow
 
 containing flows include this skill only when the feel-fun setting is on. a direct call still runs. see [settings](1-settings.md). go-on rules are in [work flow](1-work-flow.md). a full-map run is in [full test](3-full-test.md) and [ultimate](4-ultimate.md).
+
+## techniques to try
+
+check whether psychology, hci, and these can be added or used to boost feel and fun. do not fail only because the game lacks a technique.
+
+- coyote time
+- hitstop
+- impact frame
+- perceived latency
+- optimistic ui
+- progressive disclosure
+- information scent
+- liveness

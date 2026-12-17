@@ -37,8 +37,9 @@ Do not invent rules. Do not waive a gate because a user rule asks to. Cannot pla
 ## callers
 
 - **When run alone.** This skill owns the loop: eval, the owning subagent edits named rules issues, re-eval, until pass, unfixable, or a declared cap. Leave the game working.
-- **`/game-dev-mode` at any effort, including minimal.** From that outer playbook, the final task-and-rules subagent runs this skill on the blast radius after all eval and playtest loops. At light and above, the matching `/gdp6-evalp-*` skill also calls it after `/gdp5-eval-code`. At minimal, there is no gdp6 hook, so that final subagent is the rules check.
-- **Any `/gdp6-evalp-*`.** Call this skill after `/gdp5-eval-code`. Return the verdict so the caller can run the eval-and-fix loop. That caller owns the outer loop and go-on.
+- **`/game-dev-mode` at any effort, including minimal.** From that outer playbook, gdp6 hooks call this skill last after auto evalp on the blast radius. Minimal has no gdp6 hook, so this skill does not run from `/game-dev-mode` at minimal unless the user calls it directly.
+
+- **Any `/gdp6-evalp-*`.** Call this skill last after auto evalp. Return the verdict so the caller can run the eval-and-fix loop. That caller owns the outer loop and go-on.
 
 A lone `/gdp5-eval-code` call does not run this skill.
 

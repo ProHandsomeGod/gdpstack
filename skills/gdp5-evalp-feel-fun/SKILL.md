@@ -5,14 +5,14 @@ description: review then playtest feel and fun in game.
 
 # evalp feel and fun
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the feel and fun evalp. Containing flows include this skill only when the feel-fun setting is true. Those flows are the main-thread playtest set at light or medium when that run includes feel-fun, `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and the playtest-edit stage of `/gdp6-evalp-ultimate` after `/gdp5-playtest-system` has finished, then `/gdp5-evalp-logic`, then `/gdp5-playtest-perf`, then `/gdp6-evalp-full` as the full test. Follow `docs/for-agent/settings.md`. A direct call still runs.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the feel and fun evalp. Containing flows include this skill only when the feel-fun setting is true. Those flows are `/gdp6-evalp-light`, `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate`. Follow `docs/for-agent/settings.md`. A direct call still runs.
 
 This skill has two loops, in this order:
 
 1. **Desk-review loop.** Read system maps, codes, and game scenes. Judge design and implementation fit for feel and fun readiness. This is a design and implementation review, not a feel pass. On named issues, the owning subagent edits to fix, then re-review. Cannot playtest does not apply in this loop. Desk review does not drive the game.
 2. **Playtest loop.** Playtest feel and fun. Feel and fun still need the playtest and a real-time sample when that run exists. Feel-fun cannot pass on headless alone.
 
-When the caller is light headless-only, skip this skill (feel-fun cannot pass on headless). When the caller is the main thread at medium, `/gdp6-evalp-medium`, or `/gdp6-evalp-full`, run the playtest loop in the same playtest round as the other playtests in that group after the desk-review loop has passed for this round. Do not wait for the feature playtest to have already passed. When the caller is `/gdp6-evalp-ultimate` in the playtest-edit stage, start this skill after `/gdp5-playtest-system` has finished, even if `/gdp5-playtest-feature` or `/gdp5-playtest-system` was unfixable or hit a declared cap. Do not start it if the run already exited for cannot playtest. When run alone, do not require another playtest skill to have finished first.
+When the caller is `/gdp6-evalp-light`, run only the desk-review loop inside that skill's eval set when feel-fun is on. Do not run the playtest loop there. When the caller is `/gdp6-evalp-medium`, skip the playtest loop (medium is headless only; feel-fun cannot pass on headless). Desk review already ran in that skill's eval set. When the caller is `/gdp6-evalp-full`, run the playtest loop in the same playtest round as the other playtests in that group after the desk-review loop has passed for this round. Do not wait for the feature playtest to have already passed. When the caller is `/gdp6-evalp-ultimate` in the playtest-edit stage, start this skill after `/gdp5-playtest-system` has finished, even if `/gdp5-playtest-feature` or `/gdp5-playtest-system` was unfixable or hit a declared cap. Do not start it if the run already exited for cannot playtest. When run alone, do not require another playtest skill to have finished first.
 
 Evaluate continuous feel (visual, response, and the rest) and evaluate fun in the playtest loop. Judge those from the playtest using the oracle and lens catalog in this skill, not a score and not an auto-pass from logs. You may not skip this, and you may not pass with no evidence. A compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. A run may take longer; play the scope thoroughly.
 
@@ -37,14 +37,14 @@ When this skill is run alone as a multi-job flow (desk review and playtest eval-
 Loop, cap, and unfixable rules are in `docs/for-agent/verify-playtest.md`. When this skill is inside a shared set and shared evidence was already captured for this round, start the playtest loop from that evidence after desk review. If the lenses are not yet judgeable for this scope, play more in the scope and recapture before a verdict; feature, system, perf, and logic may still eval from the original shared evidence. Do not treat a short smoke play as enough for this skill.
 
 - **When run alone.** This skill owns the outer eval-and-fix loops until desk review and both feel and fun pass, or until unfixable, cannot playtest, or a declared cap. Leave the game working and report; do not start `/gdp6-evalp-full`. If the loop left the game broken, the owning subagent edits to fix that first so it launches and is playable. If feel or fun fails, the owning subagent runs `/gdp4-more-fun` on this scope and the diagnosis (a maximize pass, not one juice change), then start the next round with a new `playtester`.
-- **Main thread at light (headless-only).** Skip this skill. Feel-fun cannot pass on headless.
-- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Part of the shared playtest set, only when the feel-fun setting is true, on the blast radius when `/game-dev-mode` called this set after a task, or the full map on a direct `/gdp6-evalp-medium` call. Desk review first on this thread, then follow the shared play in `docs/for-agent/verify-playtest.md`. Return the verdict and the diagnosis so the caller can collect issues and re-run the set together. That caller owns the loop and go-on. If feel or fun fails, that caller runs `/gdp4-more-fun` on this scope and the diagnosis, and named feel or fun fixes.
+- **Main thread at light effort, or `/gdp6-evalp-light`.** Run only the desk-review loop inside that skill's eval set when feel-fun is on. Do not run the playtest loop there.
+- **Main thread at medium effort, or `/gdp6-evalp-medium`.** Run only the desk-review loop inside that skill's eval set when feel-fun is on. Skip the playtest loop. Medium is headless only, and feel-fun cannot pass on headless.
 - **`/gdp6-evalp-full`.** Run one round on the scope that caller named (full map on a direct call; blast radius when `/game-dev-mode` at full calls it; the scope `/gdp6-evalp-ultimate` named when ultimate uses this skill as part of the full test), only when the feel-fun setting is true. Desk review first. Shared play when this is the one playtest set. Do not start the other playtest skills. Return the verdict and the diagnosis so that caller can collect issues and re-run the playtest group together. If feel or fun fails, that caller runs `/gdp4-more-fun` on this scope and the diagnosis, and named feel or fun fixes. If cannot playtest, return that exit to that caller.
 - **`/gdp6-evalp-ultimate` (playtest-edit stage).** Only when the feel-fun setting is true. Loop until desk review and both feel and fun pass. Do not finish the outer wrap-up from this section; return the verdict to `/gdp6-evalp-ultimate`. If the user declared a cap when they called `/gdp6-evalp-ultimate`, that skill owns it. If this skill is unfixable or hits that cap, return that verdict so `/gdp5-evalp-logic` can start; that is not a feel or fun pass, and not a release pass. If either check fails, the owning subagent edits to use `/gdp4-more-fun` on this scope and the diagnosis, then retry. Scope is full map on a distinct ultimate call; blast radius when `/game-dev-mode` at ultimate called ultimate.
 
 ## feel and fun oracle
 
-Judge feel and fun from the play, the notes, and the video. These are qualitative judgments, not a psychology or HCI checklist. A pass is both feel and fun after desk review has passed. A fail must name every broken observable in scope so `/gdp4-more-fun` has a target. If a prompt does not apply to this game or this scope, mark it N/A; N/A is not a fail.
+Judge feel and fun from the play, the notes, and the video. Check whether psychology, HCI, and the techniques below can be added or used in the current game to boost feel and fun. This is an opportunity check: do not fail only because the game lacks a technique. A pass is both feel and fun after desk review has passed. A fail must name every broken observable in scope so `/gdp4-more-fun` has a target. If a prompt does not apply to this game or this scope, mark it N/A; N/A is not a fail.
 
 ### feel
 
@@ -78,6 +78,22 @@ Only if the scope actually has them:
 - real authorship or construction (player-made or player-finished work).
 - randomness as variety or fairness, not as compulsion, and not as "more random means more fun."
 - encounter or session closure.
+
+
+## techniques to try
+
+Check whether these can be added or used in the current game to boost feel and fun. Skip a technique that does not fit this game type or this scope. Mark it N/A with a reason. N/A is not a fail. Do not fail only because the game lacks the technique.
+
+- coyote time
+- hitstop
+- impact frame
+- perceived latency
+- optimistic ui
+- progressive disclosure
+- information scent
+- liveness
+
+Also check psychology and HCI levers that fit this game type and scope the same way: opportunity to boost feel and fun, not a mandatory checklist.
 
 ## diagnosis
 
