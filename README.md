@@ -27,6 +27,7 @@ The workflow involves creative editing and observed issue fixing. to ensure proj
 1. optional [pstack](https://github.com/cursor/plugins/tree/main/pstack): `/add-plugin pstack` -> `/setup-pstack` (if you want the `/poteto-mode` inner loop).
 2. in Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import.
     - if can't import: clone repo to `~/.cursor/plugins/local/` -> reload cursor.
+- pro tip: in any agent harness, you may ask the agent to setup for you.
 ### per project setup
 1. run `/gdp1-setup-everything` for setup. (suggested to rerun if gdpstack updated)
 ---
@@ -101,12 +102,11 @@ above is simplified flow. for more details, files in /docs:
 - efforts: minimal/light/medium/`*full*`/ultimate.
     - affect eval/playtest effort, `/poteto-mode` calling.
     - with maps, medium- should use fewer token than usual in big projects.
-    - ultimate if you are rich; normally, minimal/light + sometimes [eval full skill call] is enough.
-    - medium+ is for bigger tasks.
+    - ultimate if you are rich; normally, minimal/light/medium + sometimes [eval full skill call] is enough.
 - user project rules: `.cursor/gdpstack/project-rules.md`.
     - set the rules and settings of your project.
 
-## skills (30)
+## skills (34)
 
 ### main flow (1)
 - [`/game-dev-mode`](skills/game-dev-mode/SKILL.md).
@@ -125,14 +125,15 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp3-update-inventory`](skills/gdp3-update-inventory/SKILL.md) to scan the project and refresh the inventory (reusable objects).
 - [`/gdp3-update-feature-map`](skills/gdp3-update-feature-map/SKILL.md) to scan the project and refresh the feature map (how to play).
 - [`/gdp3-update-system-map`](skills/gdp3-update-system-map/SKILL.md) to scan the project and refresh the systems map.
-### edit (4)
+### edit (5)
 - [`/gdp4-revamp-inventory`](skills/gdp4-revamp-inventory/SKILL.md) to revamp reusable objects in the game.
 - [`/gdp4-revamp-system`](skills/gdp4-revamp-system/SKILL.md) to revamp systems in the game so each system is written once and every related one uses it.
 - [`/gdp4-more-fun`](skills/gdp4-more-fun/SKILL.md) psychology and hci adjustments, followed by general fun improvements.
 - [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) to scan for useless files, isolate them, playtest before and after, restore suspicious if failed, pending delete if passed.
     - disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!
     - ~~ofc you can tell agent to yolo.~~
-### eval playtest (10)
+- [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) to auto improve the game from rules.
+### eval playtest (12)
 - [`/gdp5-eval-inventory`](skills/gdp5-eval-inventory/SKILL.md) to eval whether objects should be reusable, and whether they are flexible enough.
 - [`/gdp5-eval-system`](skills/gdp5-eval-system/SKILL.md) to eval whether any system should be revamped, including similar purpose systems that should be combined.
 - [`/gdp5-eval-rules`](skills/gdp5-eval-rules/SKILL.md) to eval if follow gdpstack edit rules and user's project rules.
@@ -144,25 +145,20 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp5-playtest-visual`](skills/gdp5-playtest-visual/SKILL.md) to treat the game as a published game, find all visual problems and weaknesses, and judge strictly.
 - [`/gdp5-evalp-logic`](skills/gdp5-evalp-logic/SKILL.md) to eval coding logics, then playtest game logics and place consistency against the feature and system maps.
 - [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
-### eval playtest edit loop: project wide (4)
 - [`/gdp5-evalp-auto`](skills/gdp5-evalp-auto/SKILL.md) to auto eval or playtest with minimal input.
-- [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) to auto improve the game from rules.
-- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to run the eval set, then auto evalp, then rules eval.
+### eval playtest edit loop: project wide (4)
+- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to run the eval set, then auto eval, then rules eval.
+- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to run the eval set, then a headless playtest set, then auto eval, then rules eval.
+- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to run the eval set, then one playtest set with distinct metric judges, then auto eval, then rules eval.
+- [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to cross eval and playtest everything distinctly, then an extra full eval.
 
-- [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to run the eval set, then a headless playtest set, then auto evalp, then rules eval.
+you can declare a scope on eval, playtest, and evalp calls.
 
-- [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to run the eval set, then one playtest set with distinct metric judges, then auto evalp, then rules eval.
-
-- [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to eval and playtest everything distinctly, then auto evalp, then rules eval, then an extra full evalp.
-
-
-you can declare a scope on eval, playtest, and evalp calls; a declared scope wins over the default.
-
-loops use an eval-and-fix subagent until a direct pass with no fix, or until [agent determined unfixable] / cannot playtest / a declared cap. you may set a cap on call to prevent ~~ultra rare~~ inf loop.
+loops use an eval-fix subagent until a direct pass with no fix, or until [agent determined unfixable] / cannot playtest / a declared cap. you may declared a cap on call to prevent ~~ultra rare~~ inf loop.
 
 ## agents (2)
 
-- [`worker`](agents/worker.md) is the editing agent for an assigned task, a map update, or a long edit skill outside an eval-and-fix loop. it reads settings and rules before it edits. Opening a PR happens only on the original task; later poteto runs still verify and do not open a PR.
+- [`worker`](agents/worker.md) is the editing agent for an assigned task, a map update, or a long edit skill outside an eval-fix loop. it reads settings and rules before it edits.
 - [`playtester`](agents/playtester.md) owns a playtest eval-and-fix loop: it plays, judges, and edits fixes in the same run until a direct pass with no fix ends the outer spawn loop.
 
 ## tested environments
@@ -174,7 +170,7 @@ this plugin was developed and tested with:
 
 ## ex
 
-happy game development!
+happy game development! :)
 
 ---
 
