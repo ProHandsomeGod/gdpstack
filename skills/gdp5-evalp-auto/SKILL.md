@@ -5,7 +5,7 @@ description: auto eval or playtest a game project. minimal input. eval-edit loop
 
 # auto evalp
 
-Run this in the game project, not in the gdpstack plugin folder. This skill lets a subagent decide how to eval or playtest the project. Give that subagent minimal input only. It may playtest in any way, including when `/gdp6-evalp-light` calls it. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill lets a subagent decide how to eval or playtest the project. Give that subagent minimal input only. It may playtest in any way. A user can also run it alone.
 
 When this skill is run alone as a multi-job flow, the invoking thread is main. Follow `skills-common/coordinator.md` and the eval-and-fix loop in `skills-common/verify-playtest.md`. Write headings `# Settings and rules`, `# Todo`, `# Auto evalp`, and `# Final todo & conclusion` immediately on entering each state, before any thinking or prose for that state. Put the todo checklist in the session todolist tool (`TodoWrite` if offered; otherwise keep it in the reply). Do not paste the full checklist under the chat `# Todo` heading. Do not fix named issues on main.
 

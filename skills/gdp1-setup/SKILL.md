@@ -89,7 +89,7 @@ Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md
 
 ## playtest and eval roles
 
-Scan evals, code eval, and rules eval run in owning eval-and-fix subagents. Runs stay serial: one owning eval-and-fix subagent at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs `/gdp5-evalp-auto` if it has not run, then `/gdp5-eval-rules`, then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
+Scan evals, code eval, and rules eval run in owning eval-and-fix subagents. Runs stay serial: one owning eval-and-fix subagent at a time. A playtest set is still one shared play per review. Ultimate's playtest-edit order still applies. In a `/game-dev-mode` hook or `/gdp6-evalp-*` batch, any early exit that still finishes that containing flow still runs the remaining wrap-up before cleanup. For `/gdp6-evalp-light`, that wrap-up is `/gdp5-eval-rules`. For the other batches, that wrap-up is `/gdp5-evalp-auto` if it has not run, then `/gdp5-eval-rules`. then cleanup, then go on with that earlier outcome. Those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 ## proof
 
@@ -210,7 +210,7 @@ Create `.cursor/gdpstack/` if needed. If `.cursor/gdpstack/settings.md` is missi
 # gdpstack settings
 
 feel-fun eval and edits: false
-main thread effort: full
+main thread effort: light
 ```
 
 If the file already exists, leave it. Never overwrite existing settings. Do not migrate anything else.

@@ -12,7 +12,7 @@ Allowed values, defaults, and what each setting does are in `skills-common/setti
 
 ## observe first
 
-If `.cursor/gdpstack/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults and say so. Defaults are feel-fun eval and edits false, and main thread effort full.
+If `.cursor/gdpstack/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults and say so. Defaults are feel-fun eval and edits false, and main thread effort light.
 
 Also show the path `.cursor/gdpstack/project-rules.md` and its current text. If that file is missing or empty, say there are no extra user rules.
 
@@ -21,7 +21,7 @@ Also show the path `.cursor/gdpstack/project-rules.md` and its current text. If 
 Ask the user both questions. Do not change settings without asking.
 
 1. Feel-fun eval and edits included in every flow that contains them: true or false. Default false.
-2. Main thread effort: minimal, light, medium, full, or ultimate. Default full.
+2. Main thread effort: minimal, light, medium, full, or ultimate. Default light.
    - minimal: after the task there is no eval or playtest. Still run `/gdp2-what-happened` and the incremental map patch after related edits. Never call `/poteto-mode`. Checkpoints and in-task rules still apply.
    - light: after the task, run `/gdp6-evalp-light` on the blast radius. Never call `/poteto-mode`.
    - medium: after the task, run `/gdp6-evalp-medium` on the blast radius. Call `/poteto-mode` when pstack is available and the task is not an easy fast task.
@@ -38,7 +38,7 @@ Create `.cursor/gdpstack/` if needed. Write `.cursor/gdpstack/settings.md` with 
 # gdpstack settings
 
 feel-fun eval and edits: false
-main thread effort: full
+main thread effort: light
 ```
 
 Use lowercase typography in the file. Write only the keys and values the user confirmed. Do not overwrite an existing project settings file with defaults unless the user asked to reset it; this skill writes the values the user confirmed for this ask.

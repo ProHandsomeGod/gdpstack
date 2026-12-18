@@ -1,13 +1,13 @@
 ---
 name: gdp6-evalp-light
-description: light eval on a game project. eval set, auto evalp, rules. eval-edit loop.
+description: light eval on a game project. eval set, rules. eval-edit loop.
 ---
 
 # evalp light
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the light post-task batch. It runs one eval set, then auto evalp, then rules eval. `/game-dev-mode` at light effort uses this after a task. A user can also run it alone.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the light post-task batch. It runs one eval set, then rules eval. `/game-dev-mode` at light effort uses this after a task. A user can also run it alone.
 
-This is a multi-job flow. The invoking thread is main. Follow `skills-common/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `skills-common/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For the eval set in this skill, spawn one Task subagent for the whole set. For auto evalp and rules eval, spawn an owning Task subagent for that skill's procedure. Map patches still use `worker`.
+This is a multi-job flow. The invoking thread is main. Follow `skills-common/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `skills-common/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For the eval set in this skill, spawn one Task subagent for the whole set. For rules eval, spawn an owning Task subagent for that skill's procedure. Map patches still use `worker`.
 
 ## headings
 
@@ -16,7 +16,6 @@ Write these headings immediately on entering each state, before any thinking or 
 - `# Settings and rules`
 - `# Todo`
 - `# Eval set`
-- `# Auto evalp`
 - `# Eval rules`
 - `# Final todo & conclusion`
 
@@ -24,7 +23,7 @@ Write these headings immediately on entering each state, before any thinking or 
 
 Read `.cursor/gdpstack/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
-This skill drops every playtest skill. `/gdp5-evalp-auto` may still playtest.
+This skill drops every playtest skill.
 
 ## callers and scope
 
@@ -59,37 +58,24 @@ Collect named issues from the set. The owning eval subagent fixes those in the s
 
 After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 
-### 2. auto evalp
-
-Under `# Auto evalp`, spawn an owning eval-and-fix subagent for `/gdp5-evalp-auto` on this skill's scope. Follow that skill. Pass minimal input only. That subagent may playtest. Loop until a direct pass, unfixable, cannot playtest, or a declared cap. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which check the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
-
-### 3. rules eval last
+### 2. rules eval last
 
 Under `# Eval rules`, spawn a Task subagent that runs `/gdp5-eval-rules` on this skill's scope as an eval-and-fix loop. Follow that skill and `skills-common/verify-playtest.md`. Loop until a direct pass, unfixable, or a declared cap.
 
 ## rounds and when you may go on
 
-There is no default cap. Honor a cap only if the user declared one on this call. Loop until the gates pass, or until unfixable, cannot playtest, or that declared cap. Caps are in `skills-common/verify-playtest.md`.
+There is no default cap. Honor a cap only if the user declared one on this call. Loop until the gates pass, or until unfixable or that declared cap. Caps are in `skills-common/verify-playtest.md`.
 
-**A full pass of this skill** is only when every skill in the eval set, `/gdp5-evalp-auto`, and `/gdp5-eval-rules` all passed.
+**A full pass of this skill** is only when every skill in the eval set and `/gdp5-eval-rules` all passed.
 
 **Go on** (if this skill was run alone: report the verdicts and leave the game working; if `/game-dev-mode` called this set: finish the outer gdpstack wrap-up) only if:
 
 - inventory eval and system eval both passed, or
-- cannot playtest happened in auto evalp, or
 - a section is unfixable, or
 - a declared cap stopped an earlier section.
 
-**Go on** does not mean the skill is finished. Before you conclude, still run `# Auto evalp` if it has not run, then `# Eval rules`, then cleanup. This applies to every go-on, including cannot playtest, unfixable, a declared cap on an earlier section, and go on as not a full pass. Then go on with that earlier outcome, not as a pass.
+**Go on** does not mean the skill is finished. Before you conclude, still run `# Eval rules` if it has not run, then cleanup. This applies to every go-on, including unfixable, a declared cap on an earlier section, and go on as not a full pass. Then go on with that earlier outcome, not as a pass.
 
 Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 Under `# Final todo & conclusion`, check that the todos are done. Print every what-happened row from the whole run. Columns stay what changed, purpose, and blast radius. Rows stay in run order, tables separated by section sub headings. Keep the per-stage tables. Then run cleanup per `skills-common/verify-playtest.md`.
-
-## cannot playtest
-
-Cannot playtest is an exit gate in a playtest stage only, including when auto evalp playtests. Follow `skills-common/verify-playtest.md`. Early exits that still finish this containing flow still run `# Auto evalp` if it has not run, then `# Eval rules`, then cleanup, as in the go-on rules above. Leave the game working if you can.
-
-## bullet-time
-
-If auto evalp playtests and needs bullet-time, follow `skills-common/verify-playtest.md`.

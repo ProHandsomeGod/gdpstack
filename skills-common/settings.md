@@ -7,7 +7,7 @@ user project rules: `.cursor/gdpstack/project-rules.md`. if missing or empty, th
 allowed values and defaults:
 
 - `feel-fun eval and edits`: `true` or `false`. default `false`.
-- `main thread effort`: `minimal`, `light`, `medium`, `full`, or `ultimate`. default `full`.
+- `main thread effort`: `minimal`, `light`, `medium`, `full`, or `ultimate`. default `light`.
 
 file shape:
 
@@ -15,7 +15,7 @@ file shape:
 # gdpstack settings
 
 feel-fun eval and edits: false
-main thread effort: full
+main thread effort: light
 ```
 
 effort gate for `/poteto-mode` (only when pstack is available), at "do the task":

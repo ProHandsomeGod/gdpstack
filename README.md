@@ -88,7 +88,7 @@ above is simplified flow. for more details, files in /docs:
 ---
 - [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>`, on headless then driver+video then real-time control playtest.
 - [[3] feel and fun](docs/3-feel-fun.md): eval on a part, one system, or the whole game.
-- [[3] light eval](docs/3-light-test.md): eval set, then auto evalp, then rules eval.
+- [[3] light eval](docs/3-light-test.md): eval set, then rules eval.
 - [[3] medium eval](docs/3-medium-test.md): eval set, then a headless playtest set, then auto evalp, then rules eval.
 - [[3] full eval](docs/3-full-test.md): eval and playtest everything; headless, driver, and real time.
 - [[3] ultimate eval](docs/4-ultimate.md): heavy checks and edits. you may declare loop cap when calling.
@@ -99,7 +99,7 @@ above is simplified flow. for more details, files in /docs:
 
 - auto fun eval edit: true/`*false*`.
     - set to true if you want more possibilities (i didn't say in what way :))
-- efforts: minimal/light/medium/`*full*`/ultimate.
+- efforts: minimal/`*light*`/medium/full/ultimate.
     - affect eval/playtest effort, `/poteto-mode` calling.
     - with maps, medium- should use fewer token than usual in big projects.
     - ultimate if you are rich; normally, minimal/light/medium + sometimes [eval full skill call] is enough.
@@ -146,7 +146,7 @@ above is simplified flow. for more details, files in /docs:
 - [`/gdp5-evalp-feel-fun`](skills/gdp5-evalp-feel-fun/SKILL.md) to review then playtest feel & fun.
 - [`/gdp5-evalp-auto`](skills/gdp5-evalp-auto/SKILL.md) to auto eval or playtest with minimal input.
 ### eval playtest edit loop: project wide (4)
-- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to run the eval set, then auto eval, then rules eval.
+- [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) to run the eval set, then rules eval.
 - [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) to run the eval set, then a headless playtest set, then auto eval, then rules eval.
 - [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) to run the eval set, then one playtest set with distinct metric judges, then auto eval, then rules eval.
 - [`/gdp6-evalp-ultimate`](skills/gdp6-evalp-ultimate/SKILL.md) to cross eval and playtest everything distinctly, then an extra full eval.

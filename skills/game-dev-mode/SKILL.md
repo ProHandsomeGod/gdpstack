@@ -35,7 +35,7 @@ Before a `/gdp2-what-happened` table, name which eval or playtest that table bel
 
 This is the first step of the outer playbook, before main spawns `worker`. Under `# Settings & rules`, display only rules that may affect this run, in a very concise list.
 
-Main reads `.cursor/gdpstack/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: full) and say so.
+Main reads `.cursor/gdpstack/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: light) and say so.
 
 Main reads `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
@@ -60,6 +60,8 @@ For eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-impr
 ## do the task
 
 Under `# Main tasks`, main plans the work, then spawns `worker` agents. Editing stays single-threaded. Only one editing agent runs at a time.
+
+When the user asks to fix a bug, error, or glitch, the `worker` that edits reproduces the problem before it edits. If that worker calls `/poteto-mode`, it reproduces the problem before that call. If the worker cannot reproduce the problem, it edits anyway.
 
 ### split a big main task
 
@@ -110,7 +112,7 @@ Only after the task-done loop has a direct pass.
    - full: run `/gdp6-evalp-full` on the blast radius. Follow that skill.
    - ultimate: run `/gdp6-evalp-ultimate` on the blast radius. Follow that skill. This is not a full-map release check; for that, run `/gdp6-evalp-ultimate` directly.
 
-Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` in a containing flow only when the feel-fun setting is true. A direct call of those skills still runs. Light drops every playtest skill; `/gdp5-evalp-auto` may still playtest.
+Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` in a containing flow only when the feel-fun setting is true. A direct call of those skills still runs. Light drops every playtest skill and does not run `/gdp5-evalp-auto`.
 
 ## final todo and cleanup
 

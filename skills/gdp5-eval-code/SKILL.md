@@ -5,7 +5,7 @@ description: eval whether code is correct, readable, and can be reduced.
 
 # eval code
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is a code eval on correctness, readability, and reduction without changing logic. Containing flows run this loop in the eval set, before playtests and before auto evalp, at light and above in `/game-dev-mode` and in every `/gdp6-evalp-*` skill. A lone call of this skill does not run rules eval.
+Run this in the game project, not in the gdpstack plugin folder. This skill is a code eval on correctness, readability, and reduction without changing logic. Containing flows run this loop in the eval set. At light, and in `/gdp6-evalp-light`, rules eval follows the eval set. At medium and above, and in the other `/gdp6-evalp-*` skills, playtests and auto evalp follow the eval set. A lone call of this skill does not run rules eval.
 
 When a multi-job caller runs this skill, the owning eval-and-fix subagent runs this eval procedure and edits fixes itself. Follow `skills-common/coordinator.md` for communication. Scoped checks start at the index and open only the path they need; do not read whole map trees, including `leaves/`, unless this job needs them.
 
@@ -40,7 +40,7 @@ Cannot playtest does not apply in this skill.
 ## callers
 
 - **When run alone.** This skill owns the outer loop: spawn a Task subagent that runs this skill's eval as an eval-and-fix loop until a direct pass, unfixable, or a declared cap. Leave the game working.
-- **`/game-dev-mode` at light+, or any `/gdp6-evalp-*`.** Run in the eval set, before playtests and before auto evalp. Return the verdict so the caller can run the eval-and-fix loop. That caller owns the outer loop and go-on. Recompute blast radius after every edit when the caller is blast-radius scoped.
+- **`/game-dev-mode` at light+, or any `/gdp6-evalp-*`.** Run in the eval set. At light, and in `/gdp6-evalp-light`, rules eval follows the eval set. At medium and above, playtests and auto evalp follow the eval set. Return the verdict so the caller can run the eval-and-fix loop. That caller owns the outer loop and go-on. Recompute blast radius after every edit when the caller is blast-radius scoped.
 
 There is no default cap. Honor a cap only if the user or the outer caller declared one. Caps are in `skills-common/verify-playtest.md`.
 

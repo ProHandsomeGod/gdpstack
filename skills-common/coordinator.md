@@ -50,7 +50,15 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval [what]` or `# Playtest [what]` for each eval or playtest, or `# Eval x & y` / `# Playtest x & y` when several share a section
 - `# Final todo & conclusion`
 
-`/gdp6-evalp-light` and `/gdp6-evalp-medium`:
+`/gdp6-evalp-light`:
+
+- `# Settings and rules`
+- `# Todo`
+- `# Eval set`
+- `# Eval rules`
+- `# Final todo & conclusion`
+
+`/gdp6-evalp-medium`:
 
 - `# Settings and rules`
 - `# Todo`

@@ -13,7 +13,7 @@ user project rules live at `.cursor/gdpstack/project-rules.md`. setup writes tha
   - medium: after the task, `/gdp6-evalp-medium` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
   - full: after the task, `/gdp6-evalp-full` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
   - ultimate: after the task, `/gdp6-evalp-ultimate` on the blast radius. always call `/poteto-mode` when pstack is available. a distinct `/gdp6-evalp-ultimate` call stays a full-map pre-release check.
-  - default full.
+  - default light.
 - project rules, settings.
 
 an easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task. if pstack is missing, the worker agent always does the task without `/poteto-mode`.
