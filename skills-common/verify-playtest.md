@@ -2,7 +2,7 @@
 
 `verify-<game>` is the skill generated for this game, and it holds the feature map. the feature map stays under that skill folder. map-use rules live in the matching feature skill. storing shape is in [map storage](map-storage.md).
 
-this is the bind, the same way pstack's `verify-<app>` binds to a software project.
+this is the bind.
 
 ```mermaid
 flowchart TD
@@ -81,7 +81,7 @@ when feel-fun is in scope, also pass the scope, the game-type N/A list, and the 
 
 when a playtest skill is run alone, it owns the outer loop and spawns `playtester` as the eval-and-fix subagent for that criterion. when the shared playtest set runs (`/gdp6-evalp-medium`, and the playtest set inside `/gdp6-evalp-full` or ultimate's full test), spawn one `playtester` for the whole set in that eval-and-fix round, not one per criterion. the set is `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-playtest-performance`, and `/gdp5-evalp-logic`, plus `/gdp5-evalp-feel-fun` only when the feel-fun setting is true and that caller runs feel-fun playtest; follow [settings](settings.md). full also includes `/gdp5-playtest-visual` in that same round. `/gdp6-evalp-medium` runs that set headless-only and skips playtests headless cannot do (feel-fun cannot pass on headless; performance has no headless run; visual needs a real renderer). `/gdp6-evalp-light` drops every playtest skill; `/gdp5-evalp-auto` may still playtest. `/gdp5-evalp-logic` runs its code-logic eval in the eval set, then evals the logic playtest from the shared play when the playtest set runs. if a skill is running inside a shared set and shared evidence was already captured for this round, eval from that evidence; do not replay, and do not spawn another `playtester` for the same round. the `/game-dev-mode` hook follows [settings](settings.md): minimal has no post-task playtest; light through ultimate call the matching `/gdp6-evalp-*` on the blast radius.
 
-a direct pass is when that `playtester` passes on its first eval and fixed nothing. if it finished after fixes, spawn a new `playtester` for the same check. do not add a second confirmation after a direct pass.
+a direct pass is when that `playtester` passes on its first eval and fixed nothing. if it finished after fixes, spawn a new `playtester` for the same check.
 
 ## play control chain
 

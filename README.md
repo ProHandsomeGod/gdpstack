@@ -106,16 +106,15 @@ above is simplified flow. for more details, files in /docs:
 - user project rules: `.cursor/gdpstack/project-rules.md`.
     - set the rules and settings of your project.
 
-## skills (34)
+## skills (33)
 
 ### main flow (1)
 - [`/game-dev-mode`](skills/game-dev-mode/SKILL.md).
-### initial (5)
+### initial (4)
 - [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) for one shot setup or update (setup, proj verify, map updates).
 - [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) for mdc and initial setup (`.cursor/rules/gdpstack.mdc`, `.cursor/gdpstack/edit-rules.md`, inventory, system map, settings, project rules).
 - [`/gdp1-setup-proj-verify`](skills/gdp1-setup-proj-verify/SKILL.md) for agent gameplay setup (`.cursor/skills/verify-<game>/`).
 - [`/gdp1-settings`](skills/gdp1-settings/SKILL.md) to set if flows eval and improve fun; main thread effort; edit project rules.
-- [`/gdp1-help`](skills/gdp1-help/SKILL.md).
 ### view (4)
 - [`/gdp2-view-inventory`](skills/gdp2-view-inventory/SKILL.md) to read the reusable object inventory.
 - [`/gdp2-view-feature-map`](skills/gdp2-view-feature-map/SKILL.md) to read the feature map.

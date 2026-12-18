@@ -1,6 +1,6 @@
 # coordinator
 
-shared main-thread duties for any multi-job gdpstack flow. skills may point here instead of pasting the same long rules. agent procedure stays in `docs/for-agent/` and in the skill. do not point agents at numbered `docs/N-*.md` files for procedure.
+shared main-thread duties for any multi-job gdpstack flow. skills may point here instead of pasting the same long rules. agent procedure stays in `skills-common/` and in the skill. do not point agents at numbered `docs/N-*.md` files for procedure.
 
 also follow [settings](settings.md), [verify playtest](verify-playtest.md), and [edit checkpoint](edit-checkpoint.md). new comments are banned when writing code (`.cursor/gdpstack/edit-rules.md` and `agents/worker.md`).
 
@@ -79,7 +79,6 @@ when several evals or several playtests share a section, use `# Eval x & y` or `
 - `# Eval [what]` or `# Eval x & y`
 - `# Playtest [what]` or `# Playtest x & y`
 - `# Eval playtest full`
-- `# Eval code`
 - `# Eval rules`
 - `# Final todo & conclusion`
 
@@ -94,29 +93,28 @@ a playtest skill run alone:
 
 ## spawn brief
 
-pass only the information a subagent needs for its job. do not pass a previous loop's results. do not pass other information that this subagent's job does not need.
+pass only the information a subagent needs for its job. do not pass a previous loop's results.
 
 the brief still needs the check, the scope, and paths to the rules and maps. a playtester also needs launch and controls.
 
-main does not pre-decide `/poteto-mode`. for a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task (so the worker knows whether Opening a PR is in scope). do not put the effort-gate result in the brief.
+main does not pre-decide `/poteto-mode`. for a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task. do not put the effort-gate result in the brief.
 
-for eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-improve`, when `/game-dev-mode` is the caller, also list the assigned tasks in concise form. the list reminds the subagent of this run's purpose, so its edits do not undo what the user asked.
+for eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-improve`, when `/game-dev-mode` is the caller, also list the assigned tasks in concise form.
 
 `/gdp4-auto-improve` gets only the rules paths, plus that assigned-task list when `/game-dev-mode` calls it.
 
 ## reading flow
 
-main and each spawned agent read what they need, because a spawned agent does not inherit context. keep map reads before any edit.
+main and each spawned agent read what they need. keep map reads before any edit.
 
 before any edit, workers and owning eval-and-fix subagents that edit read `.cursor/gdpstack/edit-rules.md`, plus settings and project-rules. they do not need the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
 
-spawned playtesters and workers still read what they need on spawn.
 
 eval skills must not read whole map trees, including `leaves/`, unless that job needs them. completeness repair and a full-map reconcile may still read the whole tree. a scoped check starts at the index and opens only the path it needs.
 
 ## agent communication
 
-main-to-sub and sub-to-main is very concise. do not copy large chunks of words, code, or logs. when a pointer is needed, give a file path and line numbers; a git diff when necessary. every subagent replies to main in very concise notes, plus a git diff when that is necessary. they must not reply with long errors, debug logs, or other long unnecessary context.
+main-to-sub and sub-to-main is very concise. do not copy large chunks of words, code, or logs. when a pointer is needed, give a file path and line numbers; a git diff when necessary. they must not reply with long errors, debug logs, or other long unnecessary context.
 
 ## outputs to the user
 

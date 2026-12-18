@@ -9,7 +9,7 @@ Run this in the game project, not in the gdpstack plugin folder. This skill reva
 
 Leave the game working. It launches and is playable. This is not a feature, feel, or fun pass by itself. After structural or content changes, point to `/gdp5-evalp-feel-fun`, or to `/gdp6-evalp-full` when a full eval should run the evals and playtests together. Do not invent a new eval command.
 
-When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
+When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `skills-common/coordinator.md`. Main does not do the long edit in-thread.
 
 ## scope
 
@@ -23,11 +23,11 @@ If `/gdp5-evalp-feel-fun` returned a diagnosis, start from it. If this skill was
 
 If `/gdp5-evalp-feel-fun` named a feel or fun fail, start from those observables and change the real-play cause. Do not add retention chrome, meta-progress, or reward wrappers to paper over it.
 
-If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true. Follow `docs/for-agent/settings.md`. A direct call still runs.
+If this skill was run with no named fail (the user asked to improve a system or the whole game, or called this skill directly after a pass), still start from the weakest real-play problems in the diagnosis, then run both waves. Do not auto-run this after a feel-fun pass on the main thread unless the user asked. Containing flows include this skill only when the feel-fun setting is true. Follow `skills-common/settings.md`. A direct call still runs.
 
 ## revamp the game
 
-Before each wave, take one snapshot and follow `docs/for-agent/edit-checkpoint.md`. If wave 2 breaks playability, restore from that wave's snapshot (the post-wave-1 tree) and retry wave 2 with a different approach; do not lose wave 1. Do not roll back a feel or fun fail while the game still runs.
+Before each wave, take one snapshot and follow `skills-common/edit-checkpoint.md`. If wave 2 breaks playability, restore from that wave's snapshot (the post-wave-1 tree) and retry wave 2 with a different approach; do not lose wave 1. Do not roll back a feel or fun fail while the game still runs.
 
 Wave 1 closes the diagnosis with suitable psychology- and HCI-informed lever changes, including the techniques listed under levers when they fit. Use only the levers that match the named fail, or the weakest real-play problems in the diagnosis. Check whether psychology, HCI, and those techniques can be added or used to boost feel and fun. Plan applicable levers that still have headroom in this scope and game type, then change real play. Several coordinated changes are fine. Protect the strengths listed in the diagnosis. Skip N/A lenses and the do-not-use list.
 
@@ -62,6 +62,6 @@ A skilled almost-win with readable feedback and a fair retry is ordinary dramati
 
 ## after the edit
 
-After both waves, when the final tree is settled, call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Do not patch maps between waves, so a rolled-back creative pass is not left in the maps.
+After both waves, when the final tree is settled, call `/gdp2-what-happened` so the change table is presented (what changed, purpose, blast radius). If a checkpoint was restored, report only the changes that remain. Then, if the change adds or changes features, systems, or reusable objects, patch only those entries and their index path, including a local 30/15 split or merge of that leaf; follow `skills-common/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Do not patch maps between waves, so a rolled-back creative pass is not left in the maps.
 
 Say what you changed in the game. Point to `/gdp5-evalp-feel-fun` for the feel and fun playtest.

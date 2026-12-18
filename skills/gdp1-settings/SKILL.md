@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run this in the game project you want to work on, not in the gdpstack plugin folder. This skill asks for project settings and writes `.cursor/gdpstack/settings.md`. It can also help edit `.cursor/gdpstack/project-rules.md` when the user asks. It does not write the always-applied `.mdc`. Re-run `/gdp1-setup` when the plugin rule template or project-level slots change; this skill does not regenerate that rule.
 
-Allowed values, defaults, and what each setting does are in `docs/for-agent/settings.md`. Do not invent a GUI.
+Allowed values, defaults, and what each setting does are in `skills-common/settings.md`. Do not invent a GUI.
 
 ## observe first
 

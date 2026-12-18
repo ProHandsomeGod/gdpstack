@@ -11,7 +11,7 @@ Call this after every stage that edited the game or its maps. It is hooked at th
 
 ## present the table
 
-For every output to the user: no jargon unless really necessary, and speak coherently. State simply and concisely, like one human talking to another. Do not turn the report into a joke. Do not invent a new table format if one already exists. Follow `docs/for-agent/coordinator.md` when this skill is called from a multi-job flow.
+For every output to the user: no jargon unless really necessary, and speak coherently. State simply and concisely, like one human talking to another. Do not turn the report into a joke. Do not invent a new table format if one already exists. Follow `skills-common/coordinator.md` when this skill is called from a multi-job flow.
 
 If nothing was edited in the current stage, say so clearly and stop. Do not invent rows.
 

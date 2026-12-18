@@ -12,7 +12,7 @@ This is debug infrastructure for `verify-<game>`. Enable it only in the editor, 
 - Read `.cursor/gdpstack/engine-jobs/job`.
 - Do one verb from that job inside the open editor: doctor, drive, `drive suite`, cleanup, composition pin, packed export, checkpoint, or restore.
 - Write `.cursor/gdpstack/engine-jobs/result`.
-- Run git for `checkpoint` and `restore`, using the snapshot rules in `docs/for-agent/edit-checkpoint.md`.
+- Run git for `checkpoint` and `restore`, using the snapshot rules in `skills-common/edit-checkpoint.md`.
 - Delete the job file after reading the job.
 - Delete the result file when the next job starts, when cleanup runs, and when the editor closes.
 
@@ -24,4 +24,4 @@ This is debug infrastructure for `verify-<game>`. Enable it only in the editor, 
 
 ## Placement
 
-Write the add-on under the game project, not inside the gdpstack plugin folder. The generated `verify-<game>` skill must say how to enable it, the status refresh interval, and the file paths in `docs/for-agent/verify-playtest.md`.
+Write the add-on under the game project, not inside the gdpstack plugin folder. The generated `verify-<game>` skill must say how to enable it, the status refresh interval, and the file paths in `skills-common/verify-playtest.md`.

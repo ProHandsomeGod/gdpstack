@@ -50,7 +50,7 @@ For each of `logic`, `packed_smoke`, `visual`, and `player_eval`:
 
 - Supported or not
 - A debug-only editor add-on that runs while the editor is open
-- It reads the job file, writes the result file, and keeps the status file fresh, as in `docs/for-agent/verify-playtest.md`
+- It reads the job file, writes the result file, and keeps the status file fresh, as in `skills-common/verify-playtest.md`
 - It runs git for a `checkpoint` or `restore` job
 - It deletes the one-time job file and result file after they are no longer used
 - Use only an editor add-on mechanism that the engine documents. Do not invent one.

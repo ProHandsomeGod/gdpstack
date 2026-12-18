@@ -71,7 +71,7 @@ When a pstack playbook asks for `control-ui`, `control-cli`, or a "control skill
 
 ## roles
 
-Three roles. Do not let one agent play two roles in the same run. Shared main-thread duties are in `docs/for-agent/coordinator.md`.
+Three roles. Do not let one agent play two roles in the same run. Shared main-thread duties are in `skills-common/coordinator.md`.
 
 - **Main** only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling.
 - **Worker** is the `worker` plugin agent (`agents/worker.md`). `/game-dev-mode` reads settings, project-rules, edit-rules, and this rule, then spawns that agent for the assigned task, for map patches, for hook fixes, and for fixes of named issues. The agent reads settings, project-rules, edit-rules, and the maps again on spawn, applies the effort gate, then does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Opening a PR happens only on the original task. Any agent that may edit is single-threaded. Only one editing worker runs at a time, including during the inner `/poteto-mode` loop. New comments are banned when writing code.
@@ -129,11 +129,11 @@ New comments are banned when writing code.
 
 For new work and for edits, take the minimum change. Deletion has no size cap once the user has approved a delete set.
 
-After each edit that creates, changes, moves, or removes a reusable object, system, or feature, patch only those entries and their index path, including a local 30/15 split or merge of that leaf. Leave unrelated maps and leaves alone. Follow `docs/for-agent/map-storage.md`. Adding a new system to the map before it is written is that same patch. Adding a new reusable object when you make it is that same patch. Writing a feature entry and its observable end state before that feature can pass is that same patch. Do not call a full `/gdp3-update-*` for this.
+After each edit that creates, changes, moves, or removes a reusable object, system, or feature, patch only those entries and their index path, including a local 30/15 split or merge of that leaf. Leave unrelated maps and leaves alone. Follow `skills-common/map-storage.md`. Adding a new system to the map before it is written is that same patch. Adding a new reusable object when you make it is that same patch. Writing a feature entry and its observable end state before that feature can pass is that same patch. Do not call a full `/gdp3-update-*` for this.
 
 ## checkpoint
 
-Before a mutating edit, follow `docs/for-agent/edit-checkpoint.md`. Snapshot once at the start of the attempt. If a mutating attempt broke a game that used to play at the checkpoint, restore first.
+Before a mutating edit, follow `skills-common/edit-checkpoint.md`. Snapshot once at the start of the attempt. If a mutating attempt broke a game that used to play at the checkpoint, restore first.
 
 ## run cleanup
 
@@ -204,7 +204,7 @@ An incomplete inventory is not done. Do not finish setup until the index include
 
 ## write the settings file
 
-Create `.cursor/gdpstack/` if needed. If `.cursor/gdpstack/settings.md` is missing, write it with the defaults from `docs/for-agent/settings.md`:
+Create `.cursor/gdpstack/` if needed. If `.cursor/gdpstack/settings.md` is missing, write it with the defaults from `skills-common/settings.md`:
 
 ```
 # gdpstack settings

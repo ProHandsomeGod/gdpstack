@@ -2,7 +2,7 @@
 
 the user can declare a scope on eval, playtest, and evalp skills. a declared scope wins over the default. with no declared scope, a direct call uses the full project, and a call from `/game-dev-mode` uses the blast radius.
 
-`verify-<game>` is the playtest bind for this game, the same way pstack's `verify-<app>` binds to a software project. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
+`verify-<game>` is the playtest bind for this game. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
 
 the flow:
 
@@ -73,7 +73,7 @@ this flow is for both the eval-and-fix play and the `playtester` pass, independe
 
 append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. keep the installed debug driver. treat evidence as temporary unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
 
-feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md). agent procedure is in `docs/for-agent/verify-playtest.md`.
+feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md). agent procedure is in `skills-common/verify-playtest.md`.
 
 
 ## the driver is not the rule

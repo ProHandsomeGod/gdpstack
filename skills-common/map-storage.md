@@ -100,7 +100,7 @@ adding a new system to the map before it is written, a new reusable object when 
 
 ## writers
 
-`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration, completeness scan, and repair. mid-task and after-edit writes use the incremental patch above, not a full update by default. view, eval, revamp, setup, help, and playtest understand both the single-file and the type-tree shapes.
+`/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration, completeness scan, and repair. mid-task and after-edit writes use the incremental patch above, not a full update by default. view, eval, revamp, setup, and playtest understand both the single-file and the type-tree shapes.
 
 update migrates a stale tree, including: moving a root left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder); flattening nested type directories; renaming to path-prefixed siblings; moving files that list objects into `leaves/` and keeping indexes in the top folder; a stale single file that needs a type split; numbered chunks; unused as a root type; catch-all buckets; objects dumped in the root (except the unsplit single-file root); old 100/40 or any other caps; and the previous flat all-files-in-the-top-folder layout. if a stale tree still uses any of that old shape, the next update repairs it.
 

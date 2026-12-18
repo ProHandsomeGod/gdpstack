@@ -25,7 +25,7 @@ Official gdpstack adapter for Godot.
 - `inventory_objects`: nodes, scenes, and scripts
 - `place_and_tune_document`: scene
 - `reusable_instance`: instance
-- The project inventory at `.cursor/gdpstack/inventory/inventory.md` lists every reusable object: nodes and scenes. Layout is in `docs/for-agent/map-storage.md` (indexes in that folder, leaves in `leaves/`).
+- The project inventory at `.cursor/gdpstack/inventory/inventory.md` lists every reusable object: nodes and scenes. Layout is in `skills-common/map-storage.md` (indexes in that folder, leaves in `leaves/`).
 - A distinct feature is a system from the first write. Prefer a shared script, component, or resource that every user instances or references. Per-user differences are data on that system (a resource or exported properties), not a copied script. Do not put dodge, walk, attack, buffs, or death only on one object's script.
 
 ## surfaces
@@ -58,7 +58,7 @@ Official gdpstack adapter for Godot.
 - Supported: yes
 - Launch: a non-headless or packed playable surface
 - Valid evidence: the playtest plus notes
-- The project rule follows `.cursor/gdpstack/settings.md` and `docs/for-agent/settings.md` for the outer post-task hook. At minimal, no gdp6 eval or playtest hook. At light, `/gdp6-evalp-light`; at medium, `/gdp6-evalp-medium`; at full, `/gdp6-evalp-full`; at ultimate, `/gdp6-evalp-ultimate`. From `/game-dev-mode`, light through ultimate are blast-radius scoped. Feel-fun and `/gdp4-more-fun` are in a containing flow only when that setting is true. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, cannot playtest, caps, and `playtester`. You may not skip a check, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-evalp-ultimate`.
+- The project rule follows `.cursor/gdpstack/settings.md` and `skills-common/settings.md` for the outer post-task hook. At minimal, no gdp6 eval or playtest hook. At light, `/gdp6-evalp-light`; at medium, `/gdp6-evalp-medium`; at full, `/gdp6-evalp-full`; at ultimate, `/gdp6-evalp-ultimate`. From `/game-dev-mode`, light through ultimate are blast-radius scoped. Feel-fun and `/gdp4-more-fun` are in a containing flow only when that setting is true. Follow `skills-common/verify-playtest.md` for the shared play, evidence, cannot playtest, caps, and `playtester`. You may not skip a check, and you may not pass with no evidence. The feature check is a playtest pass or fail. Feel and fun are judgments, not auto-passes from logs, compile, or unit tests. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Restore it to `1` before cleanup finishes, and do not ship it in the player release. Feel and fun still need a real-time sample, or those judgments are not a pass. Perf measurements must also be real-time, not bullet-time. Headless is not proof. Before release, run `/gdp6-evalp-ultimate`.
 
 ## driver
 
@@ -88,15 +88,15 @@ Use the exact editor or export commands for this project, and say how to tell th
 
 ### doctor
 
-One read-only check: is this instance worth driving? Read `.cursor/gdpstack/engine-jobs/status` as a file. If that status file is fresh, the engine is open. Also check the Godot version, project path, log, display name, and any feature flags the interview found. Follow the engine job files in `docs/for-agent/verify-playtest.md`.
+One read-only check: is this instance worth driving? Read `.cursor/gdpstack/engine-jobs/status` as a file. If that status file is fresh, the engine is open. Also check the Godot version, project path, log, display name, and any feature flags the interview found. Follow the engine job files in `skills-common/verify-playtest.md`.
 
 ### drive
 
-Use the one installed in-process debug driver for the windowed path (`Input.parse_input_event` / `Viewport.push_input`), with a per-test plan, and delete that plan after the test. If real-time control is also available, that is one extra run; both must pass. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that drive path, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `docs/for-agent/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
+Use the one installed in-process debug driver for the windowed path (`Input.parse_input_event` / `Viewport.push_input`), with a per-test plan, and delete that plan after the test. If real-time control is also available, that is one extra run; both must pass. Inspect and input are in-process only. For real-time playtests, `Engine.time_scale` may be used as debug bullet-time when the agent cannot complete a checkable action at normal speed. Do not leave it set in the player release. Feature, system, and feel-fun playtests use that drive path, Godot Movie Maker or an equivalent real-renderer capture, and real-time control only if an MCP or the engine actually provides it. Perf uses an in-engine timing log the engine already provides, not video, and not `--write-movie` as perf evidence. Headless is not proof. The evidence flow is in `skills-common/verify-playtest.md`. Do not invent an MCP tool API, a recorder API, a logger API, or product behavior.
 
 ### evidence
 
-Capture only what is valid for the surface you launched. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Follow `docs/for-agent/verify-playtest.md`. For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
+Capture only what is valid for the surface you launched. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Follow `skills-common/verify-playtest.md`. For playtest, evidence is the notes plus the required artifact. Screenshots and video only with a real renderer, after `await RenderingServer.frame_post_draw` where that already applies. Perf does not use video.
 
 ### cleanup
 

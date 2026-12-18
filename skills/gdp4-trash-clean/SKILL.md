@@ -14,7 +14,7 @@ A file is a candidate only if all three hold: it is useless for the project now,
 
 Also treat useless empty folders as candidates under the same obvious or uncertain rules, and the same confirm-delete gate. Deletion has no size cap once the user has approved a delete set. The isolate and restore loop still has a cap of 3.
 
-When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `docs/for-agent/coordinator.md`. Main does not do the long edit in-thread.
+When this skill is a distinct job (including when the user runs it alone), the invoking thread is main for that run and delegates the edit job to `worker`. Follow `skills-common/coordinator.md`. Main does not do the long edit in-thread.
 
 ## scan
 
@@ -68,7 +68,7 @@ If there is nothing to isolate (no obvious trash, and no approved uncertain file
    - If before already failed, an after failure does not prove the held files were needed.
    - If after is worse than before, those files were needed.
 5. If after is worse, or a fail shows held files were needed: do not restore the entire isolate set at once. Move back only the suspicious files, test again, and repeat. Find which missing file was actually needed. Record the reason and exclusions on the manifest. Exclude those needed files from the next candidate set. Scan again, and loop. Do not re-ask for files the user already approved for isolation, unless they were excluded as actually needed. New uncertain files from a rescan still wait.
-6. If before and after match and allow delete: do not permanently delete, and do not clean the holding folder. Files stay in `trash-holding/` with the restore path index. Patch affected inventory, systems-map, and feature-map entries and their index paths, including a local 30/15 split or merge of that leaf; follow `docs/for-agent/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Call `/gdp2-what-happened`. Then, in chat, tell the user the trash-holding path. Group the held items by meaningful types (engine or file kind, and when mapped, inventory or system type). Do not dump a flat list. Wait. Confirm delete is the last gate, and the default end of this skill's passing path.
+6. If before and after match and allow delete: do not permanently delete, and do not clean the holding folder. Files stay in `trash-holding/` with the restore path index. Patch affected inventory, systems-map, and feature-map entries and their index paths, including a local 30/15 split or merge of that leaf; follow `skills-common/map-storage.md`. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout. Call `/gdp2-what-happened`. Then, in chat, tell the user the trash-holding path. Group the held items by meaningful types (engine or file kind, and when mapped, inventory or system type). Do not dump a flat list. Wait. Confirm delete is the last gate, and the default end of this skill's passing path.
 7. If you cannot playtest: restore everything from the restore index, stop, and leave the project working. Do not delete.
 8. Default isolate/restore loop cap is 3. If the cap is hit: restore everything from the restore index. That is not a pass. Leave the project working. Do not delete. This cap is a loop limit, not a delete-volume cap, and not an eval/playtest skill cap.
 

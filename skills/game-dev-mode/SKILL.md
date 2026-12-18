@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # game-dev-mode
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is the outer gdpstack playbook, the counterpart to `/poteto-mode`. It owns the outer loop. Direct `/gdp*` commands still run their own skill procedures. This skill does not open a PR of its own. Opening a PR happens only on the original task inside `/poteto-mode` when the worker's gate ran that playbook.
+Run this in the game project, not in the gdpstack plugin folder. This skill is the outer gdpstack playbook. It owns the outer loop. Direct `/gdp*` commands still run their own skill procedures. This skill does not open a PR of its own. Opening a PR happens only on the original task inside `/poteto-mode` when the worker's gate ran that playbook.
 
-Follow `.cursor/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates. Follow `.cursor/gdpstack/edit-rules.md` for in-task edit rules. Do not invent MCP APIs. Shared main-thread duties, headings, spawn brief, and reply format are in `docs/for-agent/coordinator.md`. Eval-and-fix loops, scope, and playtest evidence are in `docs/for-agent/verify-playtest.md`.
+Follow `.cursor/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates. Follow `.cursor/gdpstack/edit-rules.md` for in-task edit rules. Do not invent MCP APIs. Shared main-thread duties, headings, spawn brief, and reply format are in `skills-common/coordinator.md`. Eval-and-fix loops, scope, and playtest evidence are in `skills-common/verify-playtest.md`.
 
 ## roles
 
@@ -16,7 +16,7 @@ Three roles. Do not let one agent play two roles in the same run.
 
 - **Main** only does the coordinator duties: writes a `# heading` immediately on entering each state (before any thinking or prose for that state), copies the flow steps into the session todolist tool after the rules read (`TodoWrite` if offered; otherwise keep the list in the reply), confirms macro direction, delegates, outputs `/gdp2-what-happened` to the user, and at the end checks that the todos are done. It does not review verdicts, and it does not edit the game, the maps, or the project files. Main owns scheduling. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough.
 - **Worker** is the `worker` plugin agent (`agents/worker.md`). Main spawns it for the assigned task and for map patches. It reads settings, project-rules, edit-rules, and maps on spawn, then applies the effort gate and does the work. It calls `/poteto-mode` only when that gate says to, and only when pstack is available. Any agent that may edit is single-threaded. Only one editing agent runs at a time, including during the inner `/poteto-mode` loop and during an eval-and-fix run.
-- **Playtester / eval** owns each eval or playtest check, or a whole set when that caller groups one, as an eval-and-fix subagent. For playtests, that subagent is `playtester`. For scan evals, eval performance, code eval, and rules eval, spawn a Task subagent with that skill's procedure. Light, medium, and full spawn one Task for the whole eval set and recheck the whole set after a fix. The owning subagent evals, edits fixes itself when needed, and re-evals in the same run until it judges the check or set done. Follow the eval-and-fix loop in `docs/for-agent/verify-playtest.md`.
+- **Playtester / eval** owns each eval or playtest check, or a whole set when that caller groups one, as an eval-and-fix subagent. For playtests, that subagent is `playtester`. For scan evals, eval performance, code eval, and rules eval, spawn a Task subagent with that skill's procedure. Light, medium, and full spawn one Task for the whole eval set and recheck the whole set after a fix. The owning subagent evals, edits fixes itself when needed, and re-evals in the same run until it judges the check or set done. Follow the eval-and-fix loop in `skills-common/verify-playtest.md`.
 
 ## headings
 
@@ -35,7 +35,7 @@ Before a `/gdp2-what-happened` table, name which eval or playtest that table bel
 
 This is the first step of the outer playbook, before main spawns `worker`. Under `# Settings & rules`, display only rules that may affect this run, in a very concise list.
 
-Main reads `.cursor/gdpstack/settings.md`. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: full) and say so.
+Main reads `.cursor/gdpstack/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: full) and say so.
 
 Main reads `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
@@ -43,17 +43,17 @@ Main reads `.cursor/gdpstack/edit-rules.md` for the in-task edit rules. If that 
 
 Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Confirm macro direction (scope, effort, and what is on the list) before you delegate. Do not do the work or load large diffs on main.
 
-The `worker` agent must read settings, project-rules, and edit-rules again on spawn, before any edit, plus the maps edit-rules requires. A spawned agent does not inherit main's context. The worker does not need to read the whole `.mdc` for those edit rules.
+The `worker` agent must read settings, project-rules, and edit-rules again on spawn, before any edit, plus the maps edit-rules requires. The worker does not need to read the whole `.mdc` for those edit rules.
 
 ## spawn brief
 
-Pass only the information a subagent needs for its job. Do not pass a previous loop's results. Do not pass other information that this subagent's job does not need.
+Pass only the information a subagent needs for its job. Do not pass a previous loop's results.
 
 The brief still needs the check, the scope, and paths to the rules and maps. A playtester also needs launch and controls.
 
-Main does not pre-decide `/poteto-mode`. For a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task (so the worker knows whether Opening a PR is in scope). Do not put the effort-gate result in the brief.
+Main does not pre-decide `/poteto-mode`. For a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task. Do not put the effort-gate result in the brief.
 
-For eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-improve`, also list the assigned tasks in concise form. The list reminds the subagent of this run's purpose, so its edits do not undo what the user asked.
+For eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-improve`, also list the assigned tasks in concise form.
 
 `/gdp4-auto-improve` gets only the rules paths, plus that assigned-task list when this skill calls it.
 
@@ -87,7 +87,7 @@ After every part's worker has returned and `.cursor/gdpstack/inner-loop.md` is g
 
 All effort settings have this check, including minimal. If the task was big and was split, run this loop after all parts are done.
 
-Spawn a subagent that owns this check. Use `playtester` for playtest parts. Use a Task subagent for code or artifact checks. That subagent figures out how to eval or playtest so the work is proved 100% done, depending on what the tasks are. It edits fixes itself when needed. Every task has a way to prove it is done, even when the checking subagent did not do the work. There is no general exit for this loop. Follow `docs/for-agent/verify-playtest.md`.
+Spawn a subagent that owns this check. Use `playtester` for playtest parts. Use a Task subagent for code or artifact checks. That subagent figures out how to eval or playtest so the work is proved 100% done, depending on what the tasks are. It edits fixes itself when needed. Every task has a way to prove it is done, even when the checking subagent did not do the work. There is no general exit for this loop. Follow `skills-common/verify-playtest.md`.
 
 Effort subset for this loop:
 
@@ -105,8 +105,8 @@ Only after the task-done loop has a direct pass.
 2. Under `# Map updates`, a worker patches affected map entries. Call a full `/gdp3-update-*` only when that map is missing, known-incomplete, or still on an old layout.
 3. Then the effort hook. From this skill, light through ultimate are **blast-radius scoped**, including ultimate. Recompute the blast radius after every edit, including edits inside eval and playtest loops.
    - minimal: do not run a gdp6 eval or playtest hook.
-   - light: run `/gdp6-evalp-light` on the blast radius. Follow that skill and `docs/for-agent/verify-playtest.md`.
-   - medium: run `/gdp6-evalp-medium` on the blast radius. Follow that skill and `docs/for-agent/verify-playtest.md`.
+   - light: run `/gdp6-evalp-light` on the blast radius. Follow that skill and `skills-common/verify-playtest.md`.
+   - medium: run `/gdp6-evalp-medium` on the blast radius. Follow that skill and `skills-common/verify-playtest.md`.
    - full: run `/gdp6-evalp-full` on the blast radius. Follow that skill.
    - ultimate: run `/gdp6-evalp-ultimate` on the blast radius. Follow that skill. This is not a full-map release check; for that, run `/gdp6-evalp-ultimate` directly.
 
@@ -118,11 +118,11 @@ Under `# Final todo & conclusion`, main checks that the todos are done. If a tod
 
 Then print every what-happened row from the whole run. Columns stay what changed, purpose, and blast radius. Rows stay in run order, tables separated by section sub headings.
 
-After that, run cleanup per `docs/for-agent/verify-playtest.md`. Delete temporary files right after use. Treat evidence as temporary unless the user said to keep it.
+After that, run cleanup per `skills-common/verify-playtest.md`. Delete temporary files right after use. Treat evidence as temporary unless the user said to keep it.
 
 ## fail and fix
 
-Playtest and eval loops follow the eval-and-fix shape in `docs/for-agent/verify-playtest.md`. The loop ends on a direct pass, unfixable, cannot playtest, or a declared cap, except the task-done loop, which has no general exit. If a mutating attempt broke a game that used to play at the checkpoint, restore first. Follow `docs/for-agent/edit-checkpoint.md`. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute the blast radius after every edit.
+Playtest and eval loops follow the eval-and-fix shape in `skills-common/verify-playtest.md`. The loop ends on a direct pass, unfixable, cannot playtest, or a declared cap, except the task-done loop, which has no general exit. If a mutating attempt broke a game that used to play at the checkpoint, restore first. Follow `skills-common/edit-checkpoint.md`. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which eval or playtest the table belongs to. Recompute the blast radius after every edit.
 
 Ultimate's order still applies as `/gdp6-evalp-ultimate` states. Do not skip ahead in that edit order. Runs stay serial: one owning eval-and-fix subagent at a time.
 

@@ -5,11 +5,11 @@ description: scan the game project and refresh the systems map of distinct syste
 
 # update system map
 
-Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the systems map entered at `.cursor/gdpstack/systems-map/systems-map.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `docs/for-agent/map-storage.md`. Mid-task and after-edit writes use the incremental patch in that file, not this skill, unless this map is missing, known-incomplete, or still on an old layout.
+Run this in the game project, not in the gdpstack plugin folder. This skill reads the project and updates the systems map entered at `.cursor/gdpstack/systems-map/systems-map.md`. Setup writes the initial single file at that home; this skill is the refresh and migration path, including split and merge. Layout, split, merge, and read rules are in `skills-common/map-storage.md`. Mid-task and after-edit writes use the incremental patch in that file, not this skill, unless this map is missing, known-incomplete, or still on an old layout.
 
 The systems map must include every distinct system in the project, and not only the ones already shared. A distinct feature is a system even if it currently lives in one object script or has only one user.
 
-Understand both the single-file and the type-tree shapes. This update builds or migrates to the walkable type tree in `docs/for-agent/map-storage.md`. Move a root left at the old location (`.cursor/gdpstack/systems-map.md` beside the folder) into `.cursor/gdpstack/systems-map/systems-map.md`, then finish the rest of that migration. Do not invent an unused tree.
+Understand both the single-file and the type-tree shapes. This update builds or migrates to the walkable type tree in `skills-common/map-storage.md`. Move a root left at the old location (`.cursor/gdpstack/systems-map.md` beside the folder) into `.cursor/gdpstack/systems-map/systems-map.md`, then finish the rest of that migration. Do not invent an unused tree.
 
 ## update
 
@@ -36,7 +36,7 @@ Every system in this project must appear in the index below. Add a new system he
 ```
 
 4. An incomplete map is not done. Do not finish until every system you found is in exactly one type leaf, or in the single file if that allowed shape is in use. Do not list systems in a typed root.
-5. After reconciling, apply the split and merge rules in `docs/for-agent/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/systems-map/systems-map.md`. Indexes stay in that folder. Files that list systems are in `leaves/`. There is no leftover root beside the folder and no nested type directories. Move a previous flat all-files-in-the-top-folder layout into that shape. "30 objects" here means systems.
+5. After reconciling, apply the split and merge rules in `skills-common/map-storage.md` (30-object leaf cap, 15-object hysteresis, path-prefixed files, meaningful type names). Finish migration so the only root is `.cursor/gdpstack/systems-map/systems-map.md`. Indexes stay in that folder. Files that list systems are in `leaves/`. There is no leftover root beside the folder and no nested type directories. Move a previous flat all-files-in-the-top-folder layout into that shape. "30 objects" here means systems.
 
 ## after writing
 

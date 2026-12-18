@@ -7,7 +7,7 @@ description: medium eval and playtest on a game project. eval-edit loop.
 
 Run this in the game project, not in the gdpstack plugin folder. This skill runs one eval set, then a headless playtest set, then auto evalp, then rules eval. A user can also run it alone. `/game-dev-mode` at medium effort uses this set after a task.
 
-This is a multi-job flow. The invoking thread is main. Follow `docs/for-agent/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `docs/for-agent/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For the eval set in this skill, spawn one Task subagent for the whole set. For auto evalp and rules eval, spawn an owning Task subagent for that skill's procedure. Map patches still use `worker`.
+This is a multi-job flow. The invoking thread is main. Follow `skills-common/coordinator.md` for main-thread duties, headings, spawn brief, communication, and outputs. Orchestration stays on this thread as coordination only. Main does not run heavy work. Heavy work includes headless play, scan evals, and eval performance. Main does not rerun a headless check after a subagent returns. A direct pass from a subagent is enough. Follow the eval-and-fix loop in `skills-common/verify-playtest.md`. For playtests, the owning subagent is `playtester`. For the eval set in this skill, spawn one Task subagent for the whole set. For auto evalp and rules eval, spawn an owning Task subagent for that skill's procedure. Map patches still use `worker`.
 
 ## headings
 
@@ -23,7 +23,7 @@ Write these headings immediately on entering each state, before any thinking or 
 
 ## read settings
 
-Read `.cursor/gdpstack/settings.md` at start. Follow `docs/for-agent/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
+Read `.cursor/gdpstack/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
 The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Evidence is the playtest plus notes. You may not skip an included playtest, and you may not pass with no evidence. Inconclusive is not a pass. This skill's playtest set is headless only. Skip playtests headless cannot do: feel-fun, performance, and visual.
 
@@ -60,13 +60,13 @@ After a fix that edited the game or the maps, output `/gdp2-what-happened` and n
 
 ### 2. the playtest set
 
-In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-evalp-logic` together on this skill's scope. Headless only. Skip `/gdp5-evalp-feel-fun`, `/gdp5-playtest-performance`, and `/gdp5-playtest-visual`. Use the same round, not a sequential "feature must pass before system starts" order. The logic playtest then evals from the shared headless play. Follow `docs/for-agent/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass.
+In each playtest round, run `/gdp5-playtest-feature`, `/gdp5-playtest-system`, and `/gdp5-evalp-logic` together on this skill's scope. Headless only. Skip `/gdp5-evalp-feel-fun`, `/gdp5-playtest-performance`, and `/gdp5-playtest-visual`. Use the same round, not a sequential "feature must pass before system starts" order. The logic playtest then evals from the shared headless play. Follow `skills-common/verify-playtest.md` for the shared play, evidence, the `playtester` call, caps, checkpoints, and how verdicts combine. Do not restate those rules or the agent's rules. Do not let a called skill start the next playtest skill. Inconclusive is not a pass.
 
 Collect named issues from the set. The owning `playtester` edits those fixes in the same run and re-evals. Do not fix named issues on main. After that subagent finishes, spawn a new `playtester` for the set. The set loop ends on a direct pass with no fix. The set passes only when every skill in the set passes. After a fix that edited the game or the maps, output `/gdp2-what-happened` and name which playtest the table belongs to. Recompute blast radius after every edit when this run is blast-radius scoped.
 
 If this task or a fix adds or changes a feature, the owning subagent writes or updates that feature map entry and its observable end state before the feature playtest can pass. Call `/gdp2-view-inventory`, `/gdp2-view-feature-map`, and `/gdp2-view-system-map` to read the current indexes when needed. Scoped checks start at the index and open only the path they need.
 
-After edits in this loop, when the final tree is settled, call `/gdp2-what-happened` and spawn `worker` to patch only the touched map entries and their index path; follow `docs/for-agent/map-storage.md`. A full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout.
+After edits in this loop, when the final tree is settled, call `/gdp2-what-happened` and spawn `worker` to patch only the touched map entries and their index path; follow `skills-common/map-storage.md`. A full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout.
 
 ### 3. auto evalp
 
@@ -74,11 +74,11 @@ Under `# Auto evalp`, spawn an owning eval-and-fix subagent for `/gdp5-evalp-aut
 
 ### 4. rules eval last
 
-Under `# Eval rules`, spawn a Task subagent that runs `/gdp5-eval-rules` on this skill's scope as an eval-and-fix loop. Follow that skill and `docs/for-agent/verify-playtest.md`. Loop until a direct pass, unfixable, or a declared cap.
+Under `# Eval rules`, spawn a Task subagent that runs `/gdp5-eval-rules` on this skill's scope as an eval-and-fix loop. Follow that skill and `skills-common/verify-playtest.md`. Loop until a direct pass, unfixable, or a declared cap.
 
 ## rounds and when you may go on
 
-There is no default cap. Honor a cap only if the user declared one on this call. Loop until the set passes, or until unfixable, cannot playtest, or that declared cap. "Tried three times" is not unfixable. Unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall. Caps are in `docs/for-agent/verify-playtest.md`.
+There is no default cap. Honor a cap only if the user declared one on this call. Loop until the set passes, or until unfixable, cannot playtest, or that declared cap. "Tried three times" is not unfixable. Unfixable means something outside the task that cannot be fixed without a scope change: name it, and do not stall. Caps are in `skills-common/verify-playtest.md`.
 
 **A full pass of this set** is only when every skill in the eval set, every skill in the playtest set, `/gdp5-evalp-auto`, and `/gdp5-eval-rules` all passed.
 
@@ -95,11 +95,11 @@ Leave the game working. Do not stop `/poteto-mode` if this run is inside it.
 
 A failed or unfixable section is not a pass. If a loop left the game broken, spawn an owning eval-and-fix subagent to fix that first so it launches and is playable.
 
-Under `# Final todo & conclusion`, check that the todos are done. Print every what-happened row from the whole run. Columns stay what changed, purpose, and blast radius. Rows stay in run order, tables separated by section sub headings. Keep the per-stage tables. Then run cleanup per `docs/for-agent/verify-playtest.md`. If a todo ended as cannot playtest, unfixable, or a declared cap, close it with that outcome.
+Under `# Final todo & conclusion`, check that the todos are done. Print every what-happened row from the whole run. Columns stay what changed, purpose, and blast radius. Rows stay in run order, tables separated by section sub headings. Keep the per-stage tables. Then run cleanup per `skills-common/verify-playtest.md`. If a todo ended as cannot playtest, unfixable, or a declared cap, close it with that outcome.
 
 ## cannot playtest
 
-Cannot playtest is an exit gate in a playtest stage only, including when auto evalp playtests. Follow `docs/for-agent/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Early exits that still finish this containing flow still run `# Auto evalp` if it has not run, then `# Eval rules`, then cleanup, as in the go-on rules above. Leave the game working if you can. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
+Cannot playtest is an exit gate in a playtest stage only, including when auto evalp playtests. Follow `skills-common/verify-playtest.md` for the meaning, and for when not to spawn `playtester`. Early exits that still finish this containing flow still run `# Auto evalp` if it has not run, then `# Eval rules`, then cleanup, as in the go-on rules above. Leave the game working if you can. If the agent does not know how to play, figure it out; if you cannot, this is cannot playtest / fail closed.
 
 ## bullet-time
 

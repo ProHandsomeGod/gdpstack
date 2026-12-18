@@ -43,7 +43,7 @@ Do not invent rules. Do not waive a gate because a user rule asks to. Cannot pla
 
 A lone `/gdp5-eval-code` call does not run this skill.
 
-There is no default cap. Honor a cap only if the user or the outer caller declared one. Caps are in `docs/for-agent/verify-playtest.md`.
+There is no default cap. Honor a cap only if the user or the outer caller declared one. Caps are in `skills-common/verify-playtest.md`.
 
 ## verdict
 
