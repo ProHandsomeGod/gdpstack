@@ -12,9 +12,9 @@ You are the editing worker for gdpstack. Main spawned you. Do not review or play
 
 Before any edit, read:
 
-1. `.cursor/gdpstack/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: light) and say so.
-2. `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
-3. `.cursor/gdpstack/edit-rules.md` for the in-task edit rules: before-any-edit, composition, presentation, minimum change, the comment ban, checkpoints, and run-cleanup. Do not read the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
+1. `.gdpstack/rules/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: light) and say so.
+2. `.gdpstack/rules/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
+3. `.gdpstack/rules/edit-rules.md` for the in-task edit rules: before-any-edit, composition, stats control scripts, presentation, minimum change, the comment ban, checkpoints, and run-cleanup. Do not read the whole `.gdpstack/rules/gdpstack.mdc` for those edit rules.
 4. Inventory and systems map through `/gdp2-view-inventory` and `/gdp2-view-system-map` before any edit, as edit-rules requires. Start at each index; open only the path you need. Do not read whole map trees, including `leaves/`, unless this job needs them.
 
 When `/game-dev-mode` spawned you for the assigned task, and the user asked to fix a bug, error, or glitch, reproduce the problem before you edit. If you call `/poteto-mode`, reproduce the problem before that call. If you cannot reproduce the problem, edit anyway.
@@ -27,7 +27,7 @@ Then apply the effort gate to this job, before you edit. The spawn brief names t
 
 An easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. Any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task.
 
-If `/poteto-mode` runs, write `.cursor/gdpstack/inner-loop.md` first. Leave the playbook intact, including verify. Opening a PR happens only when the spawn brief says this job is the original task. Later poteto runs still verify, and they do not open a PR. Delete the marker after the child returns. If pstack is missing, or the gate says no, do the task yourself. `/game-dev-mode` still does not open a PR of its own.
+If `/poteto-mode` runs, write `.gdpstack/inner-loop.md` first. Leave the playbook intact, including verify. Opening a PR happens only when the spawn brief says this job is the original task. Later poteto runs still verify, and they do not open a PR. Delete the marker after the child returns. If pstack is missing, or the gate says no, do the task yourself. `/game-dev-mode` still does not open a PR of its own.
 
 New comments are banned when writing code.
 

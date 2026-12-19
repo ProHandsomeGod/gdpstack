@@ -15,7 +15,7 @@ The user can declare the scope when they call this skill. A declared scope wins 
 
 ## read first
 
-Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory/inventory.md`. Understand both the single-file and the type-tree shapes. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
+Call `/gdp2-view-inventory` to read the current index at `.gdpstack/maps/inventory/inventory.md`. Understand both the single-file and the type-tree shapes. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project: scenes, nodes, and equivalent reusable objects on other engines.
 
 The inventory must list every reusable object in the project. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. Layout, split, and read rules are in `skills-common/map-storage.md`. If the inventory is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-inventory`, and do not silently pass.
 
@@ -28,7 +28,7 @@ The project rule does not call this skill after a task. When this skill is run a
 Evaluate whether anything should be made a reusable object, and whether current reusable objects are flexible enough for variable edits:
 
 - An object used more than once should be a reusable object, instanced, not copy-pasted.
-- If something can be placed or tuned in the engine's place-and-tune document (in Godot, a scene), it should live there, not be generated from code.
+- If something can be placed or tuned in the engine's place-and-tune document (in Godot, a scene), it should live there, not be generated from code. A value tuned in that document reads its number from the stats control scripts and keeps no copy.
 - Variants should be data on the reusable object (a resource or exported properties), not forked copies.
 - Current reusable objects should be flexible enough that a variant can be placed and tuned without forking the object.
 

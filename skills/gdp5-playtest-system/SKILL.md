@@ -7,7 +7,7 @@ description: playtest all observable systems in the project.
 
 Run this in the game project, not in the gdpstack plugin folder. This skill playtests all playable, visible, hearable, and otherwise observable systems. Containing flows include this in the shared playtest set when main-thread effort is medium, on the blast radius. `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` also call it. Follow `skills-common/settings.md`. A user can also run it alone.
 
-Use `verify-<game>` as the bind and launch path.
+Use the feature map and the target. Figure out how to launch and play.
 
 The systems playtest is a playtest pass or fail, and not an architecture-only read. Evidence is the playtest plus notes. You may not skip this, and you may not pass with no evidence. A logic or assertion pass, a compile, an editor play click, and a unit-test green are not a pass. Inconclusive is not a pass. Headless is not visual proof. Visible systems need a visible surface. Hearable systems need a surface where audio can be observed.
 
@@ -28,9 +28,9 @@ Loop, cap, and unfixable rules are in `skills-common/verify-playtest.md`. When t
 
 The user can declare the scope when they call this skill. A declared scope wins over the default. A declared scope is a folder, a system, a feature, or a file set, as the user names it.
 
-Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Start at the index; open only the path you need in this scope (mid-indexes in that folder, then leaves in `leaves/`). A full-map playtest or a completeness repair may read the whole tree including `leaves/`. Layout is in `skills-common/map-storage.md`. The systems map must list every system in the project. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
+Call `/gdp2-view-system-map` to read the current index at `.gdpstack/maps/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Start at the index; open only the path you need in this scope (mid-indexes in that folder, then leaves in `leaves/`). A full-map playtest or a completeness repair may read the whole tree including `leaves/`. Layout is in `skills-common/map-storage.md`. The systems map must list every system in the project. A missing or incomplete systems map is a named fail, not cannot playtest: complete it with the same procedure as `/gdp3-update-system-map`, then continue the playtest.
 
-Playtest every system in this skill's scope that is playable, visible, hearable, or otherwise observable. On a full map, that is every such system. On a blast radius, that is every such system in the radius. Systems outside the radius stay untested this run: name them, and do not treat them as passes. Use `verify-<game>` to launch and drive. Re-drive each of those systems that has a proved drive path. Check that it behaves as the map and the game say it should, including that a shared system change would be visible on its users.
+Playtest every system in this skill's scope that is playable, visible, hearable, or otherwise observable. On a full map, that is every such system. On a blast radius, that is every such system in the radius. Systems outside the radius stay untested this run: name them, and do not treat them as passes. Figure out how to launch and drive from the feature map and the target. Re-drive each of those systems that has a proved drive path. Check that it behaves as the map and the game say it should, including that a shared system change would be visible on its users.
 
 A missing drive path is not a silent pass: name that system as unproved. Do not treat an unproved observable system as a pass. A full-map pass may not claim a full unattended pass if any shipped observable system is unproved.
 

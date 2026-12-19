@@ -1,8 +1,8 @@
 # settings
 
-project file: `.cursor/gdpstack/settings.md`. if the file is missing or a key is invalid, use the defaults and say so.
+project file: `.gdpstack/rules/settings.md`. if the file is missing or a key is invalid, use the defaults and say so.
 
-user project rules: `.cursor/gdpstack/project-rules.md`. if missing or empty, there are no extra user rules. the `worker` agent, and main in `/game-dev-mode`, must read that file, this settings file, and `.cursor/gdpstack/edit-rules.md` before work. main also reads the project `.mdc` for always-on pointers. workers follow edit-rules and project-rules; they do not need the whole `.mdc` for those edit constraints. user rules add constraints. they cannot waive gdpstack gates: eval and playtest hooks, cannot playtest, unfixable, checkpoints, hook isolation, and single-thread editing.
+user project rules: `.gdpstack/rules/project-rules.md`. if missing or empty, there are no extra user rules. the `worker` agent, and main in `/game-dev-mode`, must read that file, this settings file, and `.gdpstack/rules/edit-rules.md` before work. main also reads the project `.mdc` for always-on pointers. workers follow edit-rules and project-rules; they do not need the whole `.mdc` for those edit constraints. user rules add constraints. they cannot waive gdpstack gates: eval and playtest hooks, cannot playtest, unfixable, checkpoints, hook isolation, and single-thread editing.
 
 allowed values and defaults:
 
@@ -26,7 +26,7 @@ effort gate for `/poteto-mode` (only when pstack is available), at "do the task"
 
 an easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task. if pstack is missing, the worker agent always does the task without `/poteto-mode`.
 
-before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. while that file exists, do not run `/gdp2-what-happened`, the map patch, or the effort hook. after the child returns, delete the marker. Opening a PR happens only on the original task. later poteto runs still verify, and they do not open a PR. `/game-dev-mode` then runs the outer wrap-up. the project `.mdc` does not auto-run that hook.
+before calling `/poteto-mode`, the worker writes `.gdpstack/inner-loop.md`. while that file exists, do not run `/gdp2-what-happened`, the map patch, or the effort hook. after the child returns, delete the marker. Opening a PR happens only on the original task. later poteto runs still verify, and they do not open a PR. `/game-dev-mode` then runs the outer wrap-up. the project `.mdc` does not auto-run that hook.
 
 effort, after `/gdp2-what-happened` and the incremental map patch (`/game-dev-mode` outer wrap-up only):
 

@@ -5,15 +5,15 @@ description: present the project's systems map.
 
 # view system map
 
-Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current systems map. Do not modify the project, and do not modify the systems map (the entry file, mid-indexes, or `leaves/` under `.cursor/gdpstack/systems-map/`).
+Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current systems map. Do not modify the project, and do not modify the systems map (the entry file, mid-indexes, or `leaves/` under `.gdpstack/maps/systems-map/`).
 
-The systems map is entered at `.cursor/gdpstack/systems-map/systems-map.md`. It must list every distinct system in the project. Layout, split, and read rules are in `skills-common/map-storage.md`.
+The systems map is entered at `.gdpstack/maps/systems-map/systems-map.md`. It must list every distinct system in the project. Layout, split, and read rules are in `skills-common/map-storage.md`.
 
 Understand both the single-file and the type-tree shapes. Do not invent an unused tree.
 
 ## read and present
 
-1. Always start at `.cursor/gdpstack/systems-map/systems-map.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `systems-map/` folder, including all of `leaves/`. If that home is missing but the old root `.cursor/gdpstack/systems-map.md` is still beside the folder, say the root is at the old location and point to `/gdp3-update-system-map`. You may present that file so the caller is not stuck. Do not migrate from this skill.
+1. Always start at `.gdpstack/maps/systems-map/systems-map.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `systems-map/` folder, including all of `leaves/`. If that home is missing but the old root `.gdpstack/maps/systems-map.md` is still beside the folder, say the root is at the old location and point to `/gdp3-update-system-map`. You may present that file so the caller is not stuck. Do not migrate from this skill.
 2. Present the current index (types and paths), not every leaf body. Tell the caller how to open a branch. If the map is still a single entry file, present the index, then the per-system entries (Where, Interface, Users, Variants, Exceptions).
 3. Do not invent entries in the reply to make the map look complete.
 

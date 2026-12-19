@@ -15,7 +15,7 @@ The user can declare the scope when they call this skill. A declared scope wins 
 
 ## read first
 
-Call `/gdp2-view-system-map` to read the current index at `.cursor/gdpstack/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project for distinct systems, including behavior that still lives in one object script.
+Call `/gdp2-view-system-map` to read the current index at `.gdpstack/maps/systems-map/systems-map.md`. Understand both the single-file and the type-tree shapes. Completeness repair and a full-map reconcile may read the whole tree including `leaves/`. Also walk the project for distinct systems, including behavior that still lives in one object script.
 
 The systems map must list every distinct system in the project. Layout, split, and read rules are in `skills-common/map-storage.md`. If the systems map is missing or incomplete, that is a named fail, not cannot playtest. Point to `/gdp3-update-system-map`, and do not silently pass.
 

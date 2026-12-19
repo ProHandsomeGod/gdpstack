@@ -24,7 +24,7 @@ Write these headings immediately on entering each state, before any thinking or 
 
 ## read settings
 
-Read `.cursor/gdpstack/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true.
+Read `.gdpstack/rules/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Include `/gdp5-evalp-feel-fun` and `/gdp4-more-fun` only when the feel-fun setting is true.
 
 Keep this skill's order. Do not skip ahead. Runs stay serial: one owning eval-and-fix subagent at a time. Follow the control chain in `skills-common/verify-playtest.md`. This gdp6 caller owns the eval-then-revamp-then-eval loop.
 
@@ -54,7 +54,7 @@ Tell each called skill which scope to use, including a user-declared scope when 
 
 ## what to check
 
-Use `verify-<game>` on every playable surface that skill already documents, including a packed or exported surface when one is documented. Do not invent a surface, a store checklist, a legal check, or an engine API that the skill or an official adapter does not already document.
+Play on every playable surface you can figure out for this project, including a packed or exported surface when one exists. Do not invent a surface, a store checklist, a legal check, or an engine API that the project does not already document.
 
 On those surfaces:
 

@@ -13,7 +13,7 @@ When this skill is a distinct job, the invoking thread is main for that run and 
 
 Pass only:
 
-- paths to `.cursor/gdpstack/project-rules.md` and `.cursor/gdpstack/edit-rules.md`
+- paths to `.gdpstack/rules/project-rules.md` and `.gdpstack/rules/edit-rules.md`
 - when `/game-dev-mode` called this skill, a concise list of the assigned tasks
 
 Do not pass a previous loop's results. Do not pass other information this job does not need.
@@ -37,7 +37,7 @@ Read project-rules and edit-rules. When `/game-dev-mode` passed the assigned-tas
 
 The worker decides how to improve the game. It may change real play, polish, structure, or content inside the scope. Leave the game working: it launches and is playable.
 
-Follow `.cursor/gdpstack/edit-rules.md`. A new system must be added to the systems map before it is written. A new reusable object must be added to the inventory when you make it. Do not invent MCP APIs.
+Follow `.gdpstack/rules/edit-rules.md`. A new system must be added to the systems map before it is written. A new reusable object must be added to the inventory when you make it. Do not invent MCP APIs.
 
 Before a mutating edit, take one snapshot and follow `skills-common/edit-checkpoint.md`. If the attempt broke a game that used to play at the checkpoint, restore first.
 

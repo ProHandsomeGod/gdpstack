@@ -23,7 +23,7 @@ Write these headings immediately on entering each state, before any thinking or 
 
 ## read settings
 
-Read `.cursor/gdpstack/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
+Read `.gdpstack/rules/settings.md` at start. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults and say so. Under `# Settings and rules`, display only rules that may affect this run, in a very concise list. Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase.
 
 The feature and systems playtests are a playtest pass or fail, not a compile or unit-test green. Evidence is the playtest plus notes. You may not skip an included playtest, and you may not pass with no evidence. Inconclusive is not a pass. This skill's playtest set is headless only. Skip playtests headless cannot do: feel-fun, performance, and visual.
 

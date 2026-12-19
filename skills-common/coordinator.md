@@ -2,7 +2,7 @@
 
 shared main-thread duties for any multi-job gdpstack flow. skills may point here instead of pasting the same long rules. agent procedure stays in `skills-common/` and in the skill. do not point agents at numbered `docs/N-*.md` files for procedure.
 
-also follow [settings](settings.md), [verify playtest](verify-playtest.md), and [edit checkpoint](edit-checkpoint.md). new comments are banned when writing code (`.cursor/gdpstack/edit-rules.md` and `agents/worker.md`).
+also follow [settings](settings.md), [verify playtest](verify-playtest.md), and [edit checkpoint](edit-checkpoint.md). new comments are banned when writing code (`.gdpstack/rules/edit-rules.md` and `agents/worker.md`).
 
 ## which flows
 
@@ -103,7 +103,7 @@ a playtest skill run alone:
 
 pass only the information a subagent needs for its job. do not pass a previous loop's results.
 
-the brief still needs the check, the scope, and paths to the rules and maps. a playtester also needs launch and controls.
+the brief still needs the check, the scope, and paths to the rules and maps. a playtester also needs the feature map and the target.
 
 main does not pre-decide `/poteto-mode`. for a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task. do not put the effort-gate result in the brief.
 
@@ -115,7 +115,7 @@ for eval and playtest subagents, and for `/gdp5-evalp-auto` and `/gdp4-auto-impr
 
 main and each spawned agent read what they need. keep map reads before any edit.
 
-before any edit, workers and owning eval-and-fix subagents that edit read `.cursor/gdpstack/edit-rules.md`, plus settings and project-rules. they do not need the whole `.cursor/rules/gdpstack.mdc` for those edit rules.
+before any edit, workers and owning eval-and-fix subagents that edit read `.gdpstack/rules/edit-rules.md`, plus settings and project-rules. they do not need the whole `.gdpstack/rules/gdpstack.mdc` for those edit rules.
 
 
 eval skills must not read whole map trees, including `leaves/`, unless that job needs them. completeness repair and a full-map reconcile may still read the whole tree. a scoped check starts at the index and opens only the path it needs.

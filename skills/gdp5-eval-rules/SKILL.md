@@ -5,7 +5,7 @@ description: follow gdpstack edit-rules and your own project-rules.
 
 # eval rules
 
-Run this in the game project, not in the gdpstack plugin folder. This skill is "does edits follow rules?". It checks alignment with `.cursor/gdpstack/edit-rules.md` and `.cursor/gdpstack/project-rules.md`.
+Run this in the game project, not in the gdpstack plugin folder. This skill is "does edits follow rules?". It checks alignment with `.gdpstack/rules/edit-rules.md` and `.gdpstack/rules/project-rules.md`.
 
 ## scope
 
@@ -17,8 +17,8 @@ The user can declare the scope when they call this skill. A declared scope wins 
 
 ## read before you judge
 
-1. `.cursor/gdpstack/edit-rules.md`. If the file is missing, that is a named fail: tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`, then stop unless they ask you to run setup now.
-2. `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
+1. `.gdpstack/rules/edit-rules.md`. If the file is missing, that is a named fail: tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`, then stop unless they ask you to run setup now.
+2. `.gdpstack/rules/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
 ## judge
 

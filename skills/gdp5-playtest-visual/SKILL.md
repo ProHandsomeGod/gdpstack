@@ -32,7 +32,7 @@ You may not skip this, and you may not pass with no evidence. A compile, a unit-
 
 ## each round: two stages
 
-Spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent. Follow `skills-common/verify-playtest.md` for the evidence flow, the one installed debug driver and plan, shortcuts, caps, and the eval-and-fix loop. Do not restate those rules or the agent's rules. A direct pass is when that subagent passes on its first eval and fixed nothing.
+Spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent. Follow `skills-common/verify-playtest.md` for the evidence flow, the per-run driver, shortcuts, caps, and the eval-and-fix loop. Do not restate those rules or the agent's rules. A direct pass is when that subagent passes on its first eval and fixed nothing.
 
 If the visual gate fails and this skill owns the loop (run alone), the owning `playtester` edits the named visual issues in the same run and re-evals. After that subagent finishes, spawn a new `playtester`. The loop ends on a direct pass with no fix. After a fix that edited the game or the maps, main outputs `/gdp2-what-happened` and names which playtest the table belongs to.
 
@@ -40,4 +40,4 @@ If the failure is cannot playtest, that is the exit. Follow `skills-common/verif
 
 ## evidence
 
-Need testing notes plus video or images from a real renderer. Headless captures are not visual proof. Append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. Delete each disposable when this test is done, unless the user said to keep it. Keep fewer than 30 files for this test. Treat evidence as temporary unless the user said to keep it. In a shared set, do not delete a shared artifact before the last metric that needs it.
+Need testing notes plus video or images from a real renderer. Headless captures are not visual proof. Append disposable paths to `.gdpstack/trash-holding/run-cleanup.md`. Delete each disposable when this test is done, unless the user said to keep it. Keep fewer than 30 files for this test. Treat evidence as temporary unless the user said to keep it. In a shared set, do not delete a shared artifact before the last metric that needs it.

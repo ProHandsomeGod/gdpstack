@@ -1,12 +1,12 @@
 # verify playtest
 
-`verify-<game>` is the skill generated for this game, and it holds the feature map. the feature map stays under that skill folder. map-use rules live in the matching feature skill. storing shape is in [map storage](map-storage.md).
+the feature map lives at `.gdpstack/maps/feature-map/`. an eval or playtest gets the feature map and the target. the agent figures out how to eval or play. map-use rules live in the matching feature skill. storing shape is in [map storage](map-storage.md).
 
 this is the bind.
 
 ```mermaid
 flowchart TD
-  A["verify-game starts for playtest"] --> B{what kind of test is this?}
+  A["a playtest starts"] --> B{what kind of test is this?}
   B -->|logic| C[launch brain test]
   B -->|exported game| D[launch the game]
   B -->|visual| E[launch game engine window]
@@ -75,7 +75,7 @@ runs stay serial: one owning eval-and-fix subagent at a time. a playtest set is 
 
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, `/gdp5-playtest-performance`, `/gdp5-playtest-visual`, the logic playtest stage of `/gdp5-evalp-logic`, and therefore `/gdp6-evalp-medium`, `/gdp6-evalp-full`, and `/gdp6-evalp-ultimate` (via those skills), and the `/game-dev-mode` playtest set when that hook runs, spawn `Task` with `subagent_type: "playtester"` as the owning eval-and-fix subagent for that playtest check, including headless. this agent is not a user-facing command.
 
-pass the test plan, launch and controls from `verify-<game>`, and the scope (declared scope, blast radius, or full project). when you can pick a model for a new subagent after a finished-after-fix run, prefer a different model family from the previous subagent. the agent's rules are in `agents/playtester.md`.
+pass the test plan, the feature map, the target, and the scope (declared scope, blast radius, or full project). the agent figures out how to launch and play. when you can pick a model for a new subagent after a finished-after-fix run, prefer a different model family from the previous subagent. the agent's rules are in `agents/playtester.md`.
 
 when feel-fun is in scope, also pass the scope, the game-type N/A list, and the oracle and lens catalog from `/gdp5-evalp-feel-fun` in the brief.
 
@@ -95,13 +95,15 @@ for `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, `
 
 after a fix in a later loop, re-run earlier gates in that chain. driver always runs in the windowed path. do not treat real-time control as a substitute for the driver. if real-time control is available, that is one extra run; both the driver run and the real-time run must pass. if real-time control is unavailable, say so; driver-only is enough for the windowed path. do not invent an MCP API.
 
-keep one installed debug driver for all playtests. each test writes a plan for that driver (which items to check, which shortcuts to use, what to capture). do not create a new driver script per test. the plan is a one-time file: append it to `.cursor/gdpstack/trash-holding/run-cleanup.md`, and delete it when that test is done. reset the installed driver between tests so one test's state does not leak into the next. the driver is debug-only and must not ship in the player release.
+before a playtest, the owning subagent writes a driver for that run. the subagent designs and tunes the driver to fit what that run playtests. the driver tests whether the target happens, and views that target. a shortcut for a middle step is allowed, such as skipping or speeding up travel when the target is not about travel. the driver does not make the target pass. the driver script is a leftover for that run: append it to `.gdpstack/trash-holding/run-cleanup.md`, and delete it when that test is done. setup does not install a debug driver.
 
-the driver plays the game and captures evidence. the driver is not the rule. judge expected behavior from the assigned task, the feature and system maps, and project rules. do not judge it from a string hardcoded in the driver or in a driver plan.
+the driver plays the game and captures evidence. the driver is not the rule. judge expected behavior from the assigned task, the feature and system maps, and project rules. do not judge it from a string hardcoded in the driver.
 
-cover the target items in one run when they share a play. shortcut middle steps that are not under test (example: teleport if walking is not the criterion). record in the testing notes that a shortcut was used. do not shortcut the behavior under test.
+cover the target items in one run when they share a play. record in the testing notes that a shortcut was used. do not shortcut the behavior under test.
 
 if `playtester` wants an extra check on one or some items, it may use extra headless, its own extra test script, or an extra real-time control play. the method is `playtester`'s judgment. those extras are test scripts, not game edits, unless that check owns an eval-and-fix fix. delete them when that extra test is done.
+
+the agent checks whether the editor is open, launches the game, and runs git for checkpoint and restore. follow [edit checkpoint](edit-checkpoint.md) for snapshots.
 
 headless is not visual proof and is not perf proof: no real pixels, and not honest perf. feel-fun cannot pass on headless alone; feel and fun still need the playtest and a real-time sample when that run exists. feature and system may use headless as a cheap state or crash filter; driver and real-time still prove what you can see.
 
@@ -117,7 +119,7 @@ when `/gdp6-evalp-medium` runs playtests, run only the headless loop. skip playt
 
 ## play, take evidence, then eval
 
-this flow is for the owning `playtester` pass, including when a skill is run alone. play first, and write notes as observations, not a verdict. capture the required artifact. then evaluate from the notes and that artifact together. do not treat the live play as the thing you evaluate once the artifact exists. `playtester` may write a test plan for the installed driver, or a small analysis or control script, so one subagent run can finish the test. prefer a plan for the one installed driver over a new driver script.
+this flow is for the owning `playtester` pass, including when a skill is run alone. play first, and write notes as observations, not a verdict. capture the required artifact. then evaluate from the notes and that artifact together. do not treat the live play as the thing you evaluate once the artifact exists. `playtester` may write the per-run driver, or a small analysis or control script, so one subagent run can finish the test.
 
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video on windowed runs. `/gdp5-playtest-performance` needs no video: testing notes plus an in-engine timing log, captured on the same run.
 
@@ -125,40 +127,17 @@ this flow is for the owning `playtester` pass, including when a skill is run alo
 2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed. if both a driver run and a real-time-control run exist, both must pass. a fail on either is a fail. for feature, system, feel-fun, and logic, that means both videos with their notes. for perf, that means the one windowed notes-plus-log run.
 3. then the eval-and-fix loop if needed. the owning `playtester` edits fixes in the same run.
 
-## engine job files
-
-engine work uses three files, for any engine:
-
-- status: `.cursor/gdpstack/engine-jobs/status`
-- job: `.cursor/gdpstack/engine-jobs/job`
-- result: `.cursor/gdpstack/engine-jobs/result`
-
-a debug editor add-on runs while the editor is open. it writes the status file while the editor is open, and it deletes the status file when the editor closes. the status file records the time of its last write. `verify-<game>` states how often the add-on refreshes that time.
-
-read the status file to see whether the engine is open. do not use a terminal command to check whether the engine process is running.
-
-if the status file is missing, or its recorded time is older than the refresh interval in `verify-<game>`, the engine is not open. open the engine only as the last option, with the launch recipe in `verify-<game>`. after the engine is open, continue with the job file.
-
-write one verb in the job file to request doctor, drive, `drive suite`, cleanup, composition pin, or packed export. do not use a terminal command for those requests.
-
-the add-on does that job inside the open engine, then writes the result file. read the result file.
-
-the job file and the result file are one-time files. the add-on deletes the job file after it reads the job. the add-on deletes the result file when it starts the next job, when it runs cleanup, and when the editor closes. when either file is created, append its path to `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not use a terminal command to delete them.
-
-do not use a terminal command to append an audit log, to copy evidence, or to scan inventory or composition. use file read and write for those. do not create an audit log unless the run requires one.
-
 ## run cleanup
 
-do not leave disposable playtest artifacts under `.cursor/` after the run. append each disposable path (images, test plans, analysis or control scripts, playtest recordings, timing logs, the job file, and the result file) to `.cursor/gdpstack/trash-holding/run-cleanup.md` when you create it. store those files outside `.cursor/` when practical, or under `trash-holding/` only for the duration of the run. do not commit them. the installed debug driver stays installed; do not list it as a disposable.
+do not leave disposable playtest artifacts in the project after the run. append each disposable path (images, test plans, per-run drivers, analysis or control scripts, playtest recordings, timing logs, and other evidence) to `.gdpstack/trash-holding/run-cleanup.md` when you create it. do not commit them.
 
-delete each disposable as soon as the test that used it is done, not only at the end of the outer run. for a playtest, keep fewer than 30 files for that test. delete the rest after that test is done. treat evidence as temporary unless the user said to keep it. required evidence (notes, video, timing log) stays until that test's eval is done, then delete it unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. delete when the set, or the last needing metric, finishes, unless the user needs it. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list. prefer the engine add-on and the job or file path for deletes. do not use a terminal command to delete engine job files or result files.
+delete each disposable as soon as the test that used it is done, not only at the end of the outer run. for a playtest, keep fewer than 30 files for that test. delete the rest after that test is done. treat evidence as temporary unless the user said to keep it. required evidence (notes, video, timing log) stays until that test's eval is done, then delete it unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. delete when the set, or the last needing metric, finishes, unless the user needs it. if the user requested an artifact as evidence, keep that path and remove it from the cleanup list.
 
-when the run ends, including a fail, cannot playtest, or unfixable exit, the debug editor add-on deletes the job file and the result file. delete every other path still on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. leave no leftovers from the run. this is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. main schedules cleanup at end of run. every playtest-included flow still owns cleanup.
+when the run ends, including a fail, cannot playtest, or unfixable exit, delete every path still on that run-cleanup list, then delete empty leftover folders those paths left behind, then clear the list. leave no leftovers from the run. this list is not a trash-clean isolate set, and it does not wait for confirm-delete on files the run itself created to test. keep notes that already live in the verdict or report. for a shared set, run cleanup after the set's verdicts. main schedules cleanup at end of run. every playtest-included flow still owns cleanup.
 
 missing notes, or a missing video on a playtest that needs one, or a missing timing log for perf, is a named fail, not cannot playtest, unless they also could not play. no artifact means the play pass is incomplete; do not pass. inconclusive is not a pass.
 
 do not fill gaps in a video, log, or notes with assumptions. if the checkable end state (or the perf signal) is not actually visible, audible, or present in the required artifact, that criterion fails. a short, cropped, or incomplete artifact that does not complete the drive path is not enough: replay or recapture only if the play or artifact missed info or was not enough, then fail if still insufficient. partial or unclear evidence is not a pass. do not soften "close enough."
-
 
 ## eval set
 
@@ -174,7 +153,7 @@ when the shared playtest set runs (`/gdp6-evalp-medium`, and the playtest set in
 
 before the shared play, medium and full already ran the eval set as one owning Task subagent. those stages include the code-logic eval in `/gdp5-evalp-logic`, and the desk review in `/gdp5-evalp-feel-fun` when feel-fun is in the set.
 
-1. the owning `playtester` plays once on the control path that caller allows (headless only for medium; full chain for full and above on the skills in the set). use the one installed debug driver with a plan for this shared play when the driver loop runs, and delete that plan after this test. shortcut middle steps that are not under test, and record those shortcuts in the notes. also run real-time control when that loop is allowed and available; if unavailable, say so.
+1. the owning `playtester` plays once on the control path that caller allows (headless only for medium; full chain for full and above on the skills in the set). write a per-run driver for this shared play when the driver loop runs, and delete that driver after this test. shortcut middle steps that are not under test, and record those shortcuts in the notes. also run real-time control when that loop is allowed and available; if unavailable, say so.
 2. from that same play path, capture the required artifacts: video for feature, system, feel-fun, and logic on windowed runs; an in-engine timing log for perf when perf is in the set (no video for perf). notes are observations, not a verdict.
 3. medium judges every criterion in the set in one eval pass, from the shared notes and the required artifact. full is still one set and one run. for an evidence-based eval, record all evidence for the set, then full evals each criterion one by one from that recorded evidence. once that artifact exists, do not judge an evidence-based eval from the live play. for a playtesting-based eval, full stays in the same playtest gameplay and evals each criterion one by one. full uses this order: feature, system, feel-fun when on, visual, perf, then logic.
 4. if both a driver run and a real-time-control run exist, both must pass for that criterion (both videos+notes, or the notes+log for perf).

@@ -8,9 +8,9 @@ map-use rules live in the matching inventory, systems, or feature skill.
 
 the three homes:
 
-- inventory: `.cursor/gdpstack/inventory/` with root `inventory.md` and `leaves/` inside that folder
-- systems map: `.cursor/gdpstack/systems-map/` with root `systems-map.md` and `leaves/` inside that folder
-- feature map: stays under `.cursor/skills/verify-<game>/`, with the feature-map root and mid-indexes in that folder and `leaves/` inside it. do not move it to `.cursor/gdpstack/feature-map/`, and do not mix it into the gdpstack folders
+- inventory: `.gdpstack/maps/inventory/` with root `inventory.md` and `leaves/` inside that folder
+- systems map: `.gdpstack/maps/systems-map/` with root `systems-map.md` and `leaves/` inside that folder
+- feature map: `.gdpstack/maps/feature-map/` with the feature-map root and mid-indexes in that folder and `leaves/` inside it
 
 physical layout:
 
@@ -33,7 +33,7 @@ filenames are path-prefixed, with no depth numbers. the root stays `inventory.md
 example after a type split:
 
 ```
-.cursor/gdpstack/inventory/
+.gdpstack/maps/inventory/
   inventory.md              # types only: characters, tools, ...
   tools.md                  # mid-index: types only, once tools is split
   unused.md                 # pointers only; not a root type; not in leaves/
@@ -41,20 +41,20 @@ example after a type split:
     characters.md           # leaf: object list
     tools-swords.md         # leaf: holy great sword, ...
 
-.cursor/gdpstack/systems-map/
+.gdpstack/maps/systems-map/
   systems-map.md            # types only
   combat.md                 # mid-index, once combat is split
   leaves/
     combat-attack.md
 
-.cursor/skills/verify-<game>/
+.gdpstack/maps/feature-map/
   (the existing index)      # types only, once split
   combat.md                 # mid-index, once that type is split
   leaves/
     combat-attack.md
 ```
 
-setup of a new project starts inventory and the systems map as a single file at those homes, and may create an empty `leaves/` there. the feature map starts as an index plus one file per feature, as `/gdp1-setup-proj-verify` writes it, with those feature files in `leaves/`. if a type tree already exists, do not wipe it. setup does not split, merge, or migrate an old root or an old flat layout. the update skills own migration.
+setup of a new project starts inventory and the systems map as a single file at those homes, and may create an empty `leaves/` there. the feature map starts as an index plus one file per feature, as `/gdp1-setup` writes it, with those feature files in `leaves/`. if a type tree already exists, do not wipe it. setup does not split, merge, or migrate an old root or an old flat layout. the update skills own migration.
 
 ## type names
 
@@ -88,7 +88,7 @@ for the feature map, collapse only the type layer. never merge distinct features
 - update walks the project, reconciles without wiping, covers every entry, and builds or migrates to this tree. "list the updated map" means show the type index tree, not pasted leaf bodies.
 - eval also checks: every entry is in exactly one leaf (or in the single file if that allowed shape is in use); the index matches the leaves (no dangling pointers, no orphans); unused pointers are accurate when the inventory uses them; budgets are respected, without merging distinct features; existing completeness and consistency rules still hold; leaves sit in `leaves/`; indexes sit in the top folder; the root is never in `leaves/`.
 
-named fails, not cannot playtest: numbered chunks; objects listed in a typed root; unused as a root type; catch-all or meaningless type names; a leaf over 30 objects; inventory that treats raw asset files as reusable objects; nested type folders when the map should be flat; a root index left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder); depth-numbered or unprefixed colliding names; a leaf sitting in the top folder (except the unsplit root); an index sitting in `leaves/`. point to the matching `/gdp3-update-*`.
+named fails, not cannot playtest: numbered chunks; objects listed in a typed root; unused as a root type; catch-all or meaningless type names; a leaf over 30 objects; inventory that treats raw asset files as reusable objects; nested type folders when the map should be flat; a root index left at the old location (`.gdpstack/maps/inventory.md` or `.gdpstack/maps/systems-map.md` beside the folder); depth-numbered or unprefixed colliding names; a leaf sitting in the top folder (except the unsplit root); an index sitting in `leaves/`. point to the matching `/gdp3-update-*`.
 
 ## incremental patch
 
@@ -102,7 +102,7 @@ adding a new system to the map before it is written, a new reusable object when 
 
 `/gdp3-update-inventory`, `/gdp3-update-system-map`, and `/gdp3-update-feature-map` are the migration, completeness scan, and repair. mid-task and after-edit writes use the incremental patch above, not a full update by default. view, eval, revamp, setup, and playtest understand both the single-file and the type-tree shapes.
 
-update migrates a stale tree, including: moving a root left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder); flattening nested type directories; renaming to path-prefixed siblings; moving files that list objects into `leaves/` and keeping indexes in the top folder; a stale single file that needs a type split; numbered chunks; unused as a root type; catch-all buckets; objects dumped in the root (except the unsplit single-file root); old 100/40 or any other caps; and the previous flat all-files-in-the-top-folder layout. if a stale tree still uses any of that old shape, the next update repairs it.
+update migrates a stale tree, including: moving a root left at the old location (`.gdpstack/maps/inventory.md` or `.gdpstack/maps/systems-map.md` beside the folder); flattening nested type directories; renaming to path-prefixed siblings; moving files that list objects into `leaves/` and keeping indexes in the top folder; a stale single file that needs a type split; numbered chunks; unused as a root type; catch-all buckets; objects dumped in the root (except the unsplit single-file root); old 100/40 or any other caps; and the previous flat all-files-in-the-top-folder layout. if a stale tree still uses any of that old shape, the next update repairs it.
 
 ```mermaid
 flowchart LR

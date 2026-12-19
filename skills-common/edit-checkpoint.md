@@ -22,13 +22,11 @@ a mutating attempt is one pass of `/gdp4-more-fun` (each wave is its own attempt
 
 only the agent that made the edit takes the checkpoint and rolls back. when `playtester` edits a fix, it takes the checkpoint and may roll back.
 
-the agent does not run git in the terminal. write `checkpoint` in the job file to take the snapshot, and write `restore` in the job file to roll back. the debug editor add-on runs git for those jobs. follow the engine job files in [verify playtest](verify-playtest.md). if the status file shows the engine is not open, open the engine only as the last option, then write the job. if the engine is still not open, say so and skip this path.
-
-if `git` is not available, say so and skip this path. do not invent a second backup system.
+the agent runs git in the terminal for snapshot and restore. if `git` is not available, say so and skip this path. do not invent a second backup system.
 
 ## snapshot
 
-the snapshot includes the game files and the map patches from that attempt (inventory, systems map, and feature map). exclude playtest videos, timing logs, per-test plans, and other disposable run artifacts listed on `.cursor/gdpstack/trash-holding/run-cleanup.md`. do not include a remote.
+the snapshot includes the game files and the map patches from that attempt (inventory, systems map, and feature map). exclude playtest videos, timing logs, per-run drivers, and other disposable run artifacts listed on `.gdpstack/trash-holding/run-cleanup.md`. do not include a remote.
 
 never `git push`, never add a remote, never create a GitHub repo, never force-push, and never rewrite the user's history.
 
@@ -46,9 +44,9 @@ at the end of the mutating skill or fix loop, delete only the refs and any gdpst
 
 if the game project root has no git, create an ephemeral local repo there (`git init`). do not add a remote. a commit in that repo is fine; the repo will be deleted.
 
-record that we created it with both markers: `.git/gdpstack-ephemeral` and `.cursor/gdpstack/ephemeral-git-created`. presence is what matters.
+record that we created it with both markers: `.git/gdpstack-ephemeral` and `.gdpstack/ephemeral-git-created`. presence is what matters.
 
-as the last step of that mutating skill or fix loop, after any final restore, on every exit path (pass, fail, cap, unfixable, cannot playtest): delete the produced `.git` and the `.cursor/gdpstack/ephemeral-git-created` marker. delete `.git` only if we created it: both markers are present, and it did not exist at the start of this skill, or it is a leftover ephemeral repo from a crashed earlier run that still has both markers. never delete a user `.git`. if a leftover ephemeral repo with both markers is found at the start, reuse it for this skill and delete it at the end, or delete it first and re-init; either is fine, but do not leave it behind when the skill finishes. if `.git` exists at the start without both markers, it is the user's repo; never treat it as ephemeral.
+as the last step of that mutating skill or fix loop, after any final restore, on every exit path (pass, fail, cap, unfixable, cannot playtest): delete the produced `.git` and the `.gdpstack/ephemeral-git-created` marker. delete `.git` only if we created it: both markers are present, and it did not exist at the start of this skill, or it is a leftover ephemeral repo from a crashed earlier run that still has both markers. never delete a user `.git`. if a leftover ephemeral repo with both markers is found at the start, reuse it for this skill and delete it at the end, or delete it first and re-init; either is fine, but do not leave it behind when the skill finishes. if `.git` exists at the start without both markers, it is the user's repo; never treat it as ephemeral.
 
 ephemeral git lifetime is the mutating skill's run, including its retry loop. cleanup happens when that skill or fix loop finishes, before the run is treated as done, so a later skill or the main-thread playtest set does not inherit a produced repo.
 

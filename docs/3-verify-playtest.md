@@ -2,13 +2,13 @@
 
 the user can declare a scope on eval, playtest, and evalp skills. a declared scope wins over the default. with no declared scope, a direct call uses the full project, and a call from `/game-dev-mode` uses the blast radius.
 
-`verify-<game>` is the playtest bind for this game. the feature map stays under that skill folder; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
+the feature map lives at `.gdpstack/maps/feature-map/`. an eval or playtest gets the feature map and the target; see [feature map](2-feature-map.md). storing shape is in [map storage](2-map-storage.md).
 
 the flow:
 
 ```mermaid
 flowchart TD
-  A["verify-game starts for playtest"] --> B{what kind of test is this?}
+  A["a playtest starts"] --> B{what kind of test is this?}
   B -->|logic| C[launch brain test]
   B -->|exported game| D[launch the game]
   B -->|visual| E[launch game engine window]
@@ -53,9 +53,9 @@ scan evals run in an owning eval-and-fix subagent. light, medium, and full run t
 
 when they run as one shared set (`/gdp6-evalp-medium`, or the playtest group inside `/gdp6-evalp-full`), play once and spawn one `playtester` for the set, not one per criterion. light, medium, and full run the whole eval set in one owning Task subagent and recheck the whole set after a fix; that set includes the code-logic eval and the desk review when feel-fun is in the set. after the shared play, medium judges every criterion in one eval pass. full is still one set and one run. for an evidence-based eval, full records all evidence for the set, then evals each criterion one by one from that recorded evidence. for a playtesting-based eval, full stays in the same playtest gameplay and evals each criterion one by one. feel-fun is in that set only when that setting is on; see [settings](1-settings.md). light drops every playtest skill. medium is headless-only and skips feel-fun, performance, and visual. this agent is not a user-facing command.
 
-`/gdp5-eval-performance` evals performance from code in the eval set before playtests. `/gdp5-eval-rules` stays last. in light, it follows the eval set. in medium, full, and ultimate, it follows auto evalp. cover target items in one run; shortcut middle steps that are not under test, and record those shortcuts in the notes. keep one installed debug driver; each test writes a plan for it.
+`/gdp5-eval-performance` evals performance from code in the eval set before playtests. `/gdp5-eval-rules` stays last. in light, it follows the eval set. in medium, full, and ultimate, it follows auto evalp. cover target items in one run; shortcut middle steps that are not under test, and record those shortcuts in the notes. before a playtest, the subagent writes a driver for that run and deletes it when that test is done.
 
-pass the test plan, launch and controls from `verify-<game>`. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
+pass the test plan, the feature map, and the target. the agent figures out how to launch and play. when you can pick a model, use a different model family from the author. the agent's rules are in `agents/playtester.md`.
 
 ## play, take evidence, then eval
 
@@ -64,18 +64,18 @@ this flow is for both the eval-and-fix play and the `playtester` pass, independe
 `/gdp5-playtest-feature`, `/gdp5-playtest-system`, `/gdp5-evalp-feel-fun`, and the logic playtest stage of `/gdp5-evalp-logic` need both testing notes and video on windowed runs. `/gdp5-playtest-performance` needs no video: evidence is testing notes plus an in-engine timing log.
 
 1. play first on the control chain that applies, and write notes as observations. record video only for the playtests that need it on windowed runs.
-    - for feature, system, feel-fun, visual, and logic: headless edit loop, then driver edit loop, then real-time control edit loop if available. after a later-loop fix, re-run earlier gates. driver always runs in the windowed path. real-time control is an extra run when available; both must pass. use the one installed debug driver with a per-test plan for the driver loop, and delete that plan after the test.
+    - for feature, system, feel-fun, visual, and logic: headless edit loop, then driver edit loop, then real-time control edit loop if available. after a later-loop fix, re-run earlier gates. driver always runs in the windowed path. real-time control is an extra run when available; both must pass. write a per-run driver for the driver loop, and delete that driver after the test.
     - perf: one windowed run only (driver or real-time), no headless.
 
 2. then evaluate from the notes and the required artifact together (notes + video, or notes + timing log for perf). rewatch or reread as needed.
 
 3. then the existing playtest -> eval loop if needed. the owning `playtester` edits fixes in the same run when it owns the loop.
 
-append disposable paths to `.cursor/gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. keep the installed debug driver. treat evidence as temporary unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. do not leave those artifacts under `.cursor/` after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
+append disposable paths to `.gdpstack/trash-holding/run-cleanup.md`. delete each disposable as soon as the test that used it is done. keep fewer than 30 files for that test. treat evidence as temporary unless the user said to keep it. in a shared set, do not delete a shared artifact before the last metric that needs it. do not leave those artifacts in the project after the run. when the run ends, delete every path still on that list, then delete empty leftover folders, unless the user asked to keep an artifact as evidence.
 
 feel and fun scope, oracle, and maximize are in [feel and fun](3-feel-fun.md). agent procedure is in `skills-common/verify-playtest.md`.
 
 
 ## the driver is not the rule
 
-the playtest driver plays the game and captures evidence. the driver is not the rule. judge expected behavior from the assigned task, the feature and system maps, and project rules. do not judge it from a string hardcoded in the driver or in a driver plan.
+the playtest driver plays the game and captures evidence. the driver is not the rule. judge expected behavior from the assigned task, the feature and system maps, and project rules. do not judge it from a string hardcoded in the driver. the driver tests whether the target happens, and views that target. it does not make the target pass.

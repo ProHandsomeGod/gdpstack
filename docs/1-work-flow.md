@@ -1,10 +1,10 @@
 # work flow
 
-start with `/game-dev-mode` and a checkable goal. that skill is the outer gdpstack playbook. first, main reads `.cursor/gdpstack/settings.md`, `.cursor/gdpstack/project-rules.md`, `.cursor/gdpstack/edit-rules.md`, and `.cursor/rules/gdpstack.mdc`. then it plans `# Main tasks` (split a big task into sequential parts when needed) and spawns `worker` agents one at a time. each worker reads settings, project-rules, and edit-rules again before it edits. when the user asks to fix a bug, error, or glitch, the worker that edits reproduces the problem before it edits, and before it calls /poteto-mode. if that worker cannot reproduce the problem, it edits anyway. the worker then may call `/poteto-mode` as an inner child when the [effort gate](#effort-gate-for-poteto-mode) says to and pstack is available.
+start with `/game-dev-mode` and a checkable goal. that skill is the outer gdpstack playbook. first, main reads `.gdpstack/rules/settings.md`, `.gdpstack/rules/project-rules.md`, `.gdpstack/rules/edit-rules.md`, and `.gdpstack/rules/gdpstack.mdc`. then it plans `# Main tasks` (split a big task into sequential parts when needed) and spawns `worker` agents one at a time. each worker reads settings, project-rules, and edit-rules again before it edits. when the user asks to fix a bug, error, or glitch, the worker that edits reproduces the problem before it edits, and before it calls /poteto-mode. if that worker cannot reproduce the problem, it edits anyway. the worker then may call `/poteto-mode` as an inner child when the [effort gate](#effort-gate-for-poteto-mode) says to and pstack is available.
 
 after the child returns, or after the worker finishes a task with no `/poteto-mode`, `/game-dev-mode` runs the task-done loop until that check strictly passes, then the outer wrap-up: `/gdp2-what-happened`, then patch affected map entries (a full `/gdp3-update-*` only if that map is missing, known-incomplete, or still on an old layout). the post-task hook then follows [settings](1-settings.md): minimal has no gdp6 playtest hook; light runs `/gdp6-evalp-light` on the blast radius; medium runs `/gdp6-evalp-medium` on the blast radius; full runs `/gdp6-evalp-full` on the blast radius; ultimate runs `/gdp6-evalp-ultimate` on the blast radius. recompute the blast radius after every edit, including inside eval and playtest loops. a distinct skill call with no declared scope still uses the whole project. a user-declared scope on a direct evalp call still wins for that call. feel-fun is in those hooks only when that setting is on.
 
-the project `.mdc` keeps always-on pointers, hook isolation, and proof gates. in-task edit rules, checkpoints, and run-cleanup live in `.cursor/gdpstack/edit-rules.md`. the `.mdc` does not auto-run the outer after-task hook. `/game-dev-mode` owns those outer steps. direct `/gdp*` commands still run their own skill procedures.
+the project `.mdc` keeps always-on pointers, hook isolation, and proof gates. in-task edit rules, checkpoints, and run-cleanup live in `.gdpstack/rules/edit-rules.md`. the `.mdc` does not auto-run the outer after-task hook. `/game-dev-mode` owns those outer steps. direct `/gdp*` commands still run their own skill procedures.
 
 `/gdp5-eval-inventory` and `/gdp5-eval-system` stay callable on their own. when run alone they only judge and may point at a revamp; they do not start a revamp unless you ask. `/gdp4-trash-clean` is on-demand; it is not on this main-thread graph. see [trash clean](4-trash-clean.md).
 
@@ -16,7 +16,7 @@ flowchart TD
     R --> B["main plans tasks; spawns workers sequential"]
     B --> C{"worker effort gate and pstack?"}
     C -->|minimal/light, or no pstack, or easy fast task on medium/full| D{"task-done eval-and-fix loop"}
-    C -->|medium/full hard task, or ultimate, with pstack| E["write .cursor/gdpstack/inner-loop.md"]
+    C -->|medium/full hard task, or ultimate, with pstack| E["write .gdpstack/inner-loop.md"]
     E --> F["/poteto-mode task"]
     F --> G{"delete inner-loop.md; task-done eval-and-fix loop"}
     D -->|finished after a fix| DNEW["spawn new subagent"]
@@ -45,7 +45,7 @@ flowchart TD
 ```
 
 
-while `.cursor/gdpstack/inner-loop.md` exists, do not run what-happened, the map patch, or the effort hook. those steps wait until the marker is cleared.
+while `.gdpstack/inner-loop.md` exists, do not run what-happened, the map patch, or the effort hook. those steps wait until the marker is cleared.
 
 "done" means a full pass, or go on as not a full pass on unfixable or a declared cap. when a playtest hook ran, go on to the next step if feature playtest and system playtest passed, or cannot playtest in a playtest stage, or a section is unfixable, or a declared cap stopped an earlier section. go on does not mean the hook is finished. before it concludes, a light hook still runs `/gdp5-eval-rules` if it has not run, and a medium, full, or ultimate hook still runs `/gdp5-evalp-auto` if it has not run, then `/gdp5-eval-rules`. then cleanup. after the hook, `/game-dev-mode` prints the whole-run what-happened tables and runs cleanup. at minimal, there is no gdp6 hook. a full pass of the medium set also needs every skill in the eval set, every skill in the headless playtest set, auto evalp, and rules eval. if those have not passed, go on as not a full pass only on unfixable or a declared cap.
 
@@ -72,7 +72,7 @@ if pstack is not available, the worker agent always does the task without `/pote
 runs stay serial: one owning eval-and-fix subagent at a time. a playtest set is still one shared play per review. ultimate's order stays: inventory eval, systems eval, update the three maps, non-play eval parts one by one, playtests one by one, auto evalp, rules eval, then full evalp. if feel-fun is off, visual still runs, after system and before logic. do not skip ahead in that edit order. in a light hook, any early exit that still finishes that containing flow still runs `/gdp5-eval-rules`, then cleanup, then go on with that earlier outcome. in a medium through ultimate hook, any such early exit still runs `/gdp5-evalp-auto` if needed, then `/gdp5-eval-rules`, then cleanup, then go on with that earlier outcome. those exits are cannot playtest, unfixable, a declared cap on an earlier section, or go on as not a full pass when an earlier eval or playtest did not pass.
 
 - during the work:
-    - follow user project rules at `.cursor/gdpstack/project-rules.md`. they add constraints and cannot waive gdpstack gates.
+    - follow user project rules at `.gdpstack/rules/project-rules.md`. they add constraints and cannot waive gdpstack gates.
     - if a current system can be used or expanded, do not make a new one. if one scene already has a system, other scenes use or expand that same system.
     - for new work and for edits, take the minimum change. deletion has no size cap once the user approved the delete set.
     - if something can be placed or tuned in the engine's scene, not generate from code.

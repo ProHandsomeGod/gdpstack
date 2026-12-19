@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run this in the game project, not in the gdpstack plugin folder. This skill is the outer gdpstack playbook. It owns the outer loop. Direct `/gdp*` commands still run their own skill procedures. This skill does not open a PR of its own. Opening a PR happens only on the original task inside `/poteto-mode` when the worker's gate ran that playbook.
 
-Follow `.cursor/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates. Follow `.cursor/gdpstack/edit-rules.md` for in-task edit rules. Do not invent MCP APIs. Shared main-thread duties, headings, spawn brief, and reply format are in `skills-common/coordinator.md`. Eval-and-fix loops, scope, and playtest evidence are in `skills-common/verify-playtest.md`.
+Follow `.gdpstack/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates. Follow `.gdpstack/rules/edit-rules.md` for in-task edit rules. Do not invent MCP APIs. Shared main-thread duties, headings, spawn brief, and reply format are in `skills-common/coordinator.md`. Eval-and-fix loops, scope, and playtest evidence are in `skills-common/verify-playtest.md`.
 
 ## roles
 
@@ -35,11 +35,11 @@ Before a `/gdp2-what-happened` table, name which eval or playtest that table bel
 
 This is the first step of the outer playbook, before main spawns `worker`. Under `# Settings & rules`, display only rules that may affect this run, in a very concise list.
 
-Main reads `.cursor/gdpstack/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: light) and say so.
+Main reads `.gdpstack/rules/settings.md`. Follow `skills-common/settings.md`. If the file is missing or a key is invalid, use the defaults (feel-fun eval and edits: false; main thread effort: light) and say so.
 
-Main reads `.cursor/gdpstack/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
+Main reads `.gdpstack/rules/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
-Main reads `.cursor/gdpstack/edit-rules.md` for the in-task edit rules. If that file is missing, tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`. Main also reads `.cursor/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates.
+Main reads `.gdpstack/rules/edit-rules.md` for the in-task edit rules. If that file is missing, tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`. Main also reads `.gdpstack/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates.
 
 Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Confirm macro direction (scope, effort, and what is on the list) before you delegate. Do not do the work or load large diffs on main.
 
@@ -49,7 +49,7 @@ The `worker` agent must read settings, project-rules, and edit-rules again on sp
 
 Pass only the information a subagent needs for its job. Do not pass a previous loop's results.
 
-The brief still needs the check, the scope, and paths to the rules and maps. A playtester also needs launch and controls.
+The brief still needs the check, the scope, and paths to the rules and maps. A playtester also needs the feature map and the target.
 
 Main does not pre-decide `/poteto-mode`. For a `worker` on the assigned task, the brief names the task, the effort level (`minimal` | `light` | `medium` | `full` | `ultimate`), whether pstack is available, and whether this job is the original task. Do not put the effort-gate result in the brief.
 
@@ -81,11 +81,11 @@ An easy fast task is a typo fix, a small local change in an existing file, a cop
 
 If pstack is missing, or the gate says no, the worker does the task without `/poteto-mode`.
 
-Before calling `/poteto-mode`, the worker writes `.cursor/gdpstack/inner-loop.md`. While that file exists, do not run `/gdp2-what-happened`, the incremental map patch, or the effort hook from this outer playbook. After the child returns, the worker deletes the marker. Leave the `/poteto-mode` playbook intact, including its verify step. Opening a PR happens only on the original task. Later poteto runs still verify, and they do not open a PR.
+Before calling `/poteto-mode`, the worker writes `.gdpstack/inner-loop.md`. While that file exists, do not run `/gdp2-what-happened`, the incremental map patch, or the effort hook from this outer playbook. After the child returns, the worker deletes the marker. Leave the `/poteto-mode` playbook intact, including its verify step. Opening a PR happens only on the original task. Later poteto runs still verify, and they do not open a PR.
 
 ### task-done loop ("does tasks all done?")
 
-After every part's worker has returned and `.cursor/gdpstack/inner-loop.md` is gone, run the eval-and-fix loop until a direct pass proves the assigned user tasks are done. Later evals and playtests check that those edits do not damage others in the blast radius.
+After every part's worker has returned and `.gdpstack/inner-loop.md` is gone, run the eval-and-fix loop until a direct pass proves the assigned user tasks are done. Later evals and playtests check that those edits do not damage others in the blast radius.
 
 All effort settings have this check, including minimal. If the task was big and was split, run this loop after all parts are done.
 

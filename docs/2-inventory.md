@@ -1,13 +1,13 @@
 # inventory
 
-the inventory lists every reusable object in the project (in Godot: node scenes). enter it at `.cursor/gdpstack/inventory/inventory.md`. storing shape, budgets, and how to read are in [map storage](2-map-storage.md).
+the inventory lists every reusable object in the project (in Godot: node scenes). enter it at `.gdpstack/maps/inventory/inventory.md`. storing shape, budgets, and how to read are in [map storage](2-map-storage.md).
 
 - `/gdp2-view-inventory` reads the index and tells you how to open a branch.
 - `/gdp3-update-inventory` scans the project and refreshes it so every reusable object is listed, and splits or merges files as needed.
 - `/gdp5-eval-inventory` evals whether anything should be made a reusable object, whether current objects are flexible enough for variable edits, and whether something that can be placed or tuned in the engine's scene is generated from code. it also checks the index and the split layout. a composition miss is a named fail, not cannot playtest.
 - `/gdp4-revamp-inventory` does that revamp, including moving placeable structure into the scene.
 
-if something can be placed or tuned in the engine's scene, put it there. do not generate that structure from code. code is for behavior and for true runtime spawns.
+if something can be placed or tuned in the engine's scene, put it there. do not generate that structure from code. a value tuned in a scene reads its number from the stats control scripts and keeps no copy. code is for behavior and for true runtime spawns.
 
 ```mermaid
 flowchart TD

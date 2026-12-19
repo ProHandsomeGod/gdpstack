@@ -86,7 +86,7 @@ above is simplified flow. for more details, files in /docs:
 - [[2, 3] edit checkpoint](docs/1-edit-checkpoint.md): before an edit, local git snapshot; roll back if the game breaks. does not need GitHub.
 - [[2, 3] what happened](docs/2-what-happened.md): after an edit, a table of from-to changes, why, and which scripts/scenes/features/systems are affected.
 ---
-- [[3] verify playtest](docs/3-verify-playtest.md): `verify-<game>`, on headless then driver+video then real-time control playtest.
+- [[3] verify playtest](docs/3-verify-playtest.md): with feature map and target, agent figures out how to play; headless then driver+video then real-time control playtest.
 - [[3] feel and fun](docs/3-feel-fun.md): eval on a part, one system, or the whole game.
 - [[3] light eval](docs/3-light-test.md): eval set, then rules eval.
 - [[3] medium eval](docs/3-medium-test.md): eval set, then a headless playtest set, then auto evalp, then rules eval.
@@ -103,17 +103,16 @@ above is simplified flow. for more details, files in /docs:
     - affect eval/playtest effort, `/poteto-mode` calling.
     - with maps, medium- should use fewer token than usual in big projects.
     - ultimate if you are rich; normally, minimal/light/medium + sometimes [eval full skill call] is enough.
-- user project rules: `.cursor/gdpstack/project-rules.md`.
+- user project rules: `.gdpstack/rules/project-rules.md`.
     - set the rules and settings of your project.
 
-## skills (33)
+## skills (32)
 
 ### main flow (1)
 - [`/game-dev-mode`](skills/game-dev-mode/SKILL.md).
 ### initial (4)
-- [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) for one shot setup or update (setup, proj verify, map updates).
-- [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) for mdc and initial setup (`.cursor/rules/gdpstack.mdc`, `.cursor/gdpstack/edit-rules.md`, inventory, system map, settings, project rules).
-- [`/gdp1-setup-proj-verify`](skills/gdp1-setup-proj-verify/SKILL.md) for agent gameplay setup (`.cursor/skills/verify-<game>/`).
+- [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) for one shot setup or update (setup, map updates).
+- [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) for mdc and initial setup (`.gdpstack/rules/gdpstack.mdc`, `.gdpstack/rules/edit-rules.md`, inventory, system map, settings, project rules).
 - [`/gdp1-settings`](skills/gdp1-settings/SKILL.md) to set if flows eval and improve fun; main thread effort; edit project rules.
 ### view (4)
 - [`/gdp2-view-inventory`](skills/gdp2-view-inventory/SKILL.md) to read the reusable object inventory.

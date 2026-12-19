@@ -1,20 +1,20 @@
 ---
 name: gdp1-settings
-description: set gdpstack project settings and write them to .cursor/gdpstack/settings.md (eval fun, effort, project rules).
+description: set gdpstack project settings and write them to .gdpstack/rules/settings.md (eval fun, effort, project rules).
 disable-model-invocation: true
 ---
 
 # settings
 
-Run this in the game project you want to work on, not in the gdpstack plugin folder. This skill asks for project settings and writes `.cursor/gdpstack/settings.md`. It can also help edit `.cursor/gdpstack/project-rules.md` when the user asks. It does not write the always-applied `.mdc`. Re-run `/gdp1-setup` when the plugin rule template or project-level slots change; this skill does not regenerate that rule.
+Run this in the game project you want to work on, not in the gdpstack plugin folder. This skill asks for project settings and writes `.gdpstack/rules/settings.md`. It can also help edit `.gdpstack/rules/project-rules.md` when the user asks. It does not write the always-applied `.mdc`. Re-run `/gdp1-setup` when the plugin rule template or project-level slots change; this skill does not regenerate that rule.
 
 Allowed values, defaults, and what each setting does are in `skills-common/settings.md`. Do not invent a GUI.
 
 ## observe first
 
-If `.cursor/gdpstack/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults and say so. Defaults are feel-fun eval and edits false, and main thread effort light.
+If `.gdpstack/rules/settings.md` already exists, read it and show the current values. If the file is missing or a key is invalid, start from the defaults and say so. Defaults are feel-fun eval and edits false, and main thread effort light.
 
-Also show the path `.cursor/gdpstack/project-rules.md` and its current text. If that file is missing or empty, say there are no extra user rules.
+Also show the path `.gdpstack/rules/project-rules.md` and its current text. If that file is missing or empty, say there are no extra user rules.
 
 ## ask settings
 
@@ -32,7 +32,7 @@ An easy fast task is a typo fix, a small local change in an existing file, a cop
 
 ## write settings
 
-Create `.cursor/gdpstack/` if needed. Write `.cursor/gdpstack/settings.md` with the answers, in this shape:
+Create `.gdpstack/` if needed. Write `.gdpstack/rules/settings.md` with the answers, in this shape:
 
 ```
 # gdpstack settings
@@ -47,7 +47,7 @@ Then confirm the path and the values you wrote.
 
 ## project rules edit
 
-Ask before any project-rules edit. Do not silently rewrite `.cursor/gdpstack/project-rules.md`.
+Ask before any project-rules edit. Do not silently rewrite `.gdpstack/rules/project-rules.md`.
 
 When the user asks to add, change, or remove project rules:
 

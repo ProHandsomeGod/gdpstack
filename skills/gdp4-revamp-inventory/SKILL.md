@@ -13,7 +13,7 @@ When this skill is a distinct job (including when the user runs it alone), the i
 
 ## before you edit
 
-Call `/gdp2-view-inventory` to read the current index at `.cursor/gdpstack/inventory/inventory.md`. Understand both the single-file and the type-tree shapes in `skills-common/map-storage.md`. If you need a specific object, start at the root index and open only the needed path (the leaf in `leaves/`). If the inventory is missing or incomplete, call `/gdp3-update-inventory` first so you are working from a complete index. Call `/gdp2-view-system-map` if you need to see which systems objects wire, but do not start a systems refactor from this skill; that is `/gdp4-revamp-system`.
+Call `/gdp2-view-inventory` to read the current index at `.gdpstack/maps/inventory/inventory.md`. Understand both the single-file and the type-tree shapes in `skills-common/map-storage.md`. If you need a specific object, start at the root index and open only the needed path (the leaf in `leaves/`). If the inventory is missing or incomplete, call `/gdp3-update-inventory` first so you are working from a complete index. Call `/gdp2-view-system-map` if you need to see which systems objects wire, but do not start a systems refactor from this skill; that is `/gdp4-revamp-system`.
 
 In Godot, reusable objects are nodes and scenes. On other engines, use the equivalent reusable objects. An object used more than once becomes a reusable object.
 
@@ -23,7 +23,7 @@ Before this mutating attempt, take one snapshot. If the attempt breaks playabili
 
 Improve composition in the project:
 
-- If something can be placed or tuned in the engine's place-and-tune document (in Godot, a scene), put it there. Do not generate that structure from code.
+- If something can be placed or tuned in the engine's place-and-tune document (in Godot, a scene), put it there. Do not generate that structure from code. A value tuned in that document reads its number from the stats control scripts and keeps no copy.
 - Extract duplicated nodes, scenes, or equivalent objects into reusable objects, and instance them. Do not leave the same structure copy-pasted in two places.
 - Make reusable objects flexible enough for variable edits: place-and-tune, and variants as data, not forked copies.
 - Keep the inventory complete as you go: if you create a new reusable object, add it to the inventory. That is the incremental patch in `skills-common/map-storage.md`: patch only those entries and their index path, including a local 30/15 split or merge of that leaf.

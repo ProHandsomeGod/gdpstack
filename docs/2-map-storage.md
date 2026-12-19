@@ -10,9 +10,9 @@ for how each map is used, see [inventory](2-inventory.md), [systems map](2-syste
 
 the three homes:
 
-- inventory: `.cursor/gdpstack/inventory/` with root `inventory.md` and `leaves/` inside that folder
-- systems map: `.cursor/gdpstack/systems-map/` with root `systems-map.md` and `leaves/` inside that folder
-- feature map: stays under `.cursor/skills/verify-<game>/`, with the feature-map root and mid-indexes in that folder and `leaves/` inside it.
+- inventory: `.gdpstack/maps/inventory/` with root `inventory.md` and `leaves/` inside that folder
+- systems map: `.gdpstack/maps/systems-map/` with root `systems-map.md` and `leaves/` inside that folder
+- feature map: `.gdpstack/maps/feature-map/` with the feature-map root and mid-indexes in that folder and `leaves/` inside it.
 
 physical layout:
 
@@ -33,7 +33,7 @@ filenames are path-prefixed. deeper types encode the type path: `tools-swords.md
 example after a type split:
 
 ```
-.cursor/gdpstack/inventory/
+.gdpstack/maps/inventory/
   inventory.md              # types only: characters, tools, ...
   tools.md                  # mid-index: types only, once tools is split
   unused.md                 # pointers only; not a root type; not in leaves/
@@ -41,13 +41,13 @@ example after a type split:
     characters.md           # leaf: object list
     tools-swords.md         # leaf: holy great sword, ...
 
-.cursor/gdpstack/systems-map/
+.gdpstack/maps/systems-map/
   systems-map.md            # types only
   combat.md                 # mid-index, once combat is split
   leaves/
     combat-attack.md
 
-.cursor/skills/verify-<game>/
+.gdpstack/maps/feature-map/
   (the existing index)      # types only, once split
   combat.md                 # mid-index, once that type is split
   leaves/
@@ -55,7 +55,7 @@ example after a type split:
 ```
 
 setup does not split or merge, and does not edit old root or old flat layout; the update skills own editing,
-  - including moving a root left at the old location (`.cursor/gdpstack/inventory.md` or `.cursor/gdpstack/systems-map.md` beside the folder),
+  - including moving a root left at the old location (`.gdpstack/maps/inventory.md` or `.gdpstack/maps/systems-map.md` beside the folder),
   - flattening nested type directories,
   - renaming to path-prefixed siblings,
   - then moving files that list objects into `leaves/` and keeping indexes in the top folder.

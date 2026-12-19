@@ -1,8 +1,8 @@
 # settings
 
-two project settings live at `.cursor/gdpstack/settings.md`. change them with `/gdp1-settings`.
+two project settings live at `.gdpstack/rules/settings.md`. change them with `/gdp1-settings`.
 
-user project rules live at `.cursor/gdpstack/project-rules.md`. setup writes that file only when it is missing, and never overwrites it. `/gdp1-settings` shows the path and the current text, and can help edit that file when you ask: it asks first, writes concise, keeps every request, drops a rule only if you said to remove it, and never silently rewrites. a missing or empty file means no extra user rules. user rules add constraints. they cannot waive gdpstack gates.
+user project rules live at `.gdpstack/rules/project-rules.md`. setup writes that file only when it is missing, and never overwrites it. `/gdp1-settings` shows the path and the current text, and can help edit that file when you ask: it asks first, writes concise, keeps every request, drops a rule only if you said to remove it, and never silently rewrites. a missing or empty file means no extra user rules. user rules add constraints. they cannot waive gdpstack gates.
 
 - feel fun eval and edits in every flow that contains them:
   - true or false.

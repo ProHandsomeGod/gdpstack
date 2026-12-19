@@ -57,7 +57,7 @@ Play the scope with the feature and system maps as the expected-behavior referen
 
 A fail that is about place consistency must name the places that should share UI or controls. A worker then makes the minimum change.
 
-Use `verify-<game>` to launch and drive. Evidence and the trust loop match feature and system playtests: follow `skills-common/verify-playtest.md`. Notes and video are required for this stage. Missing notes or missing video is a named fail, not cannot playtest, unless they also could not play.
+Figure out how to launch and drive from the feature map and the target. Evidence and the trust loop match feature and system playtests: follow `skills-common/verify-playtest.md`. Notes and video are required for this stage. Missing notes or missing video is a named fail, not cannot playtest, unless they also could not play.
 
 A missing drive path is not a silent pass: name that path as unproved. Do not treat an unproved path as a pass.
 

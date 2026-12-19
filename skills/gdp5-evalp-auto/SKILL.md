@@ -16,7 +16,7 @@ Pass only what this subagent needs for its job:
 - the check: auto eval or playtest this scope, and fix named issues until a direct pass
 - the scope
 - paths to project-rules, edit-rules, and the maps when those paths matter for the check
-- launch and controls from `verify-<game>` when the subagent may playtest
+- the feature map and the target when the subagent may playtest; the agent figures out how to launch and play
 - when `/game-dev-mode` called this skill, a concise list of the assigned tasks
 
 Do not pass a previous loop's results. Do not pass other information this job does not need.

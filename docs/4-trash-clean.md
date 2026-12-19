@@ -4,11 +4,11 @@
 
 a file is a candidate only if all three hold: it is useless for the project now, removing it will not affect the project, and it will not be used in the future. future-use cannot be proved by tests; it is a judgment from the maps, names, and staged or planned notes. when classification itself is unclear, treat the file as uncertain, not as obvious trash.
 
-scan the project, including `.cursor` and `.cursor/gdpstack/`. be stricter under `.cursor`. never isolate or delete the project rule `.cursor/rules/gdpstack.mdc`, `.cursor/gdpstack/settings.md`, `project-rules.md`, inventory and systems-map trees, `inner-loop.md`, `trash-holding/` operational files (`restore-index.md`, `run-cleanup.md`, and currently held isolates still in process), or any other file that looks like project state, settings, rules, maps, or agent memory.
+scan the project, including `.cursor` and `.gdpstack/`. be stricter under `.gdpstack/`. never isolate or delete the project rule `.gdpstack/rules/gdpstack.mdc`, `.gdpstack/rules/settings.md`, `project-rules.md`, inventory, systems-map, and feature-map trees, `inner-loop.md`, `trash-holding/` operational files (`restore-index.md`, `run-cleanup.md`, and currently held isolates still in process), or any other file that looks like project state, settings, rules, maps, or agent memory.
 
-under `.cursor`, isolate only what is clearly disposable (orphaned playtest recordings, leftover per-test plans or analysis scripts, stale screenshots or dumps the run should have cleaned, leftover `.cursor/gdpstack/playtest-busy.md`, obviously accidental junk). if there is any doubt, mark uncertain and wait. do not isolate.
+under `.gdpstack/`, isolate only what is clearly disposable (orphaned playtest recordings, leftover per-run drivers or analysis scripts, stale screenshots or dumps the run should have cleaned, leftover `.gdpstack/playtest-busy.md`, obviously accidental junk). if there is any doubt, mark uncertain and wait. do not isolate.
 
-do not put disposable artifacts into `.cursor`. playtest recordings, screenshots, and one-off test scripts must be deleted after the run that created them, using `.cursor/gdpstack/trash-holding/run-cleanup.md`, not left for trash-clean.
+do not put disposable artifacts into `.gdpstack/`. playtest recordings, screenshots, and one-off test scripts must be deleted after the run that created them, using `.gdpstack/trash-holding/run-cleanup.md`, not left for trash-clean.
 
 scan is engine-aware. in Godot, do not treat `.import` or `.uid` files as independent trash without their source, and never candidate `project.godot`, export presets, or other engine project scaffolding. do not delete `.git`, LICENSE, README, engine project files, or anything a current feature or system still uses.
 
@@ -16,7 +16,7 @@ also treat useless empty folders as candidates under the same obvious or uncerta
 
 inventory unused objects are never obvious trash. they may be listed as uncertain candidates only if they also fail the future-use test, and they wait for the user.
 
-before isolating, classify the candidate list into two buckets, and write both on `.cursor/gdpstack/trash-clean.md`:
+before isolating, classify the candidate list into two buckets, and write both on `.gdpstack/trash-clean.md`:
 
 - obvious trash: no need to ask the user.
 - uncertain files, including inventory unused objects and any other file that is not clearly trash: list them and wait for the user to determine keep or delete, per file or as a set.
@@ -52,7 +52,7 @@ flowchart TD
     AFTER -->|cap, not a pass| R
 ```
 
-gather both buckets, and the user's keep or delete decisions, in `.cursor/gdpstack/trash-clean.md`. isolate only obvious trash plus approved uncertain files in `.cursor/gdpstack/trash-holding/`, and write a restore path index at `.cursor/gdpstack/trash-holding/restore-index.md` with the original project path for each held file. do not permanently delete at isolate time, and do not commit `trash-holding/` or the restore index.
+gather both buckets, and the user's keep or delete decisions, in `.gdpstack/trash-clean.md`. isolate only obvious trash plus approved uncertain files in `.gdpstack/trash-holding/`, and write a restore path index at `.gdpstack/trash-holding/restore-index.md` with the original project path for each held file. do not permanently delete at isolate time, and do not commit `trash-holding/` or the restore index.
 
 playtest before isolate and after isolate with `/gdp5-playtest-feature` and `/gdp5-playtest-system` on the full map, not a blast radius, and not feel-fun or inventory eval. if the before result and the after result are the same, the held files were unused, and you may ask to delete them. if the before test already failed, an after failure does not prove that the held files were needed. if the after result is worse than the before result, those files were needed.
 
