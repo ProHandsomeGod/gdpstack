@@ -19,7 +19,7 @@ pro tip: in any agent harness, you may ask the agent to setup for you.
 
 | per project setup |  |
 |:---|:---|
-| `/gdp1-setup-everything` | initial setup, suggested to rerun if gdpstack updated |
+| `/gdp1-setup` | initial setup, suggested to rerun if gdpstack updated |
 
 ## **how to use**
 
@@ -33,7 +33,7 @@ pro tip: after working on a task, consider writing the related permanent feature
 
 | some useful skills |  |
 |:---|:---|
-| `/gdp1-setup-everything` | when project info outdated or incorrect |
+| `/gdp1-setup` | when project info outdated or incorrect |
 | `/gdp2-what-happened` | tell you what, why, and what affected from previous edits |
 | `/gdp4-revamp-inventory`, `/gdp4-revamp-system` | for spaghetti codes revamping |
 | `/gdp4-more-fun` | enchant the game by psychology, hci, and creative fun |
@@ -90,16 +90,15 @@ flowchart TD
 | efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light/medium + sometimes [eval full skill] is enough. ultimate if you are rich </ul> |
 | user's project rules | `[project_folder].gdpstack/rules/project-rules.md` | set your rules for the project |
 
-## skills (32)
+## skills (31)
 
 | main flow (1) | |
 |:---|:---|
 | [`/game-dev-mode`](skills/game-dev-mode/SKILL.md) | to delegate tasks |
 
-| initial (3) | |
+| initial (2) | |
 |:---|:---|
-| [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) | for setup or update (setup, map updates) |
-| [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) | for mdc and initial setup (`.gdpstack/rules/gdpstack.mdc`, `.gdpstack/rules/edit-rules.md`, inventory, system map, settings, project rules). |
+| [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) | for setup or update, including `.gdpstack/rules/gdpstack.mdc`, `.gdpstack/rules/edit-rules.md`, inventory, system map, settings, project rules. |
 | [`/gdp1-settings`](skills/gdp1-settings/SKILL.md) | to set if flows eval and improve fun; main thread effort; edit project rules |
 
 | view (4) | |
@@ -120,8 +119,8 @@ flowchart TD
 | [`/gdp4-revamp-inventory`](skills/gdp4-revamp-inventory/SKILL.md) | to revamp reusable objects |
 | [`/gdp4-revamp-system`](skills/gdp4-revamp-system/SKILL.md) | to revamp systems so each system is written once and every related one uses it |
 | [`/gdp4-more-fun`](skills/gdp4-more-fun/SKILL.md) | psychology and hci adjustments, followed by general fun improvements |
-| [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) | find unused files, isolate, playtest before and after, move back if failed, pending delete if passed |
 | [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) | to auto improve the game |
+| [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) | find unused files, isolate, playtest before and after, move back if failed, pending delete if passed |
 
 | eval playtest (12) |  |
 |:---|:---|

@@ -39,7 +39,7 @@ Main reads `.gdpstack/rules/settings.md`. Follow `skills-common/settings.md`. If
 
 Main reads `.gdpstack/rules/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
-Main reads `.gdpstack/rules/edit-rules.md` for the in-task edit rules. If that file is missing, tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`. Main also reads `.gdpstack/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates.
+Main reads `.gdpstack/rules/edit-rules.md` for the in-task edit rules. If that file is missing, tell the user to re-run `/gdp1-setup`. Main also reads `.gdpstack/rules/gdpstack.mdc` for always-on pointers, hook isolation, and proof gates.
 
 Then copy the flow steps into the session todolist tool (`TodoWrite` if the session offers it; otherwise keep the list in the reply and update it at each phase). Do not paste the full checklist under the chat `# Todo` heading. The `# Todo` heading may still mark that phase. Confirm macro direction (scope, effort, and what is on the list) before you delegate. Do not do the work or load large diffs on main.
 

@@ -17,7 +17,7 @@ The user can declare the scope when they call this skill. A declared scope wins 
 
 ## read before you judge
 
-1. `.gdpstack/rules/edit-rules.md`. If the file is missing, that is a named fail: tell the user to re-run `/gdp1-setup` or `/gdp1-setup-everything`, then stop unless they ask you to run setup now.
+1. `.gdpstack/rules/edit-rules.md`. If the file is missing, that is a named fail: tell the user to re-run `/gdp1-setup`, then stop unless they ask you to run setup now.
 2. `.gdpstack/rules/project-rules.md`. If the file is missing or empty, there are no extra user rules. User rules add constraints. They cannot waive gdpstack gates.
 
 ## judge

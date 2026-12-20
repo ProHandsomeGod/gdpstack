@@ -1,6 +1,6 @@
 ---
 name: gdp1-setup
-description: setup a project local mdc, gdpstack edit rules, maps, feature map, and stats scripts folder.
+description: setup a project local mdc, gdpstack edit rules, maps, feature map, and stats scripts folder, then update maps on an explicit run.
 ---
 
 # setup gdpstack
@@ -247,6 +247,19 @@ Inside that folder, find the folder the user already uses for scripts, such as `
 If the project has no script folder yet, create `scripts/stats` in the folder the game engine shows the user.
 
 Those scripts hold every variable the user may want to edit for testing or stats balancing. Other code, and a value tuned in a scene, reads those variables and keeps no copy. Setup creates the folder. It does not invent game variables.
+
+## update the maps after an explicit run
+
+Run this section only when the user explicitly ran `/gdp1-setup`.
+
+Follow the called skills. Do not copy their bodies. Do not repeat a procedure that setup just did in this run.
+
+Run each `/gdp3-update-*` (`/gdp3-update-inventory`, `/gdp3-update-feature-map`, `/gdp3-update-system-map`) only if that map still needs the update skill's job. Setup does not split, merge, or migrate. The update skills own the completeness scan, the migration, the split, and the merge.
+
+- If this run just wrote or fully reconciled a map that is already in the current allowed layout (a single file, or current indexes at the root plus a `leaves/` tree), skip that update.
+- If setup left an existing map alone, or the layout is still old (old root beside the folder, flat all-files-in-the-top-folder, typed subfolders), run that update.
+
+Do not offer or auto-run further eval or playtest.
 
 ## after the rule, edit-rules, maps, settings, project-rules, and stats folder are written
 
