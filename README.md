@@ -5,26 +5,26 @@ game dev play stack, the game dev flow for any game project. ~~definitely not re
 core ideas are project maps & improve edit quality & auto playtest eval.
 
 | goals | good for |
-|---|---|
+|:---|:---|
 | achieve automation for big projects, with: <ul><li> index mapping for memory control <li> systems distinction for edit without reading other systems <li> systems consistency for no redundant systems <li> custom project rules <li> auto evaluation to fix issues before you notice </li></ul> | <ul><li> indie dev <li> vibe coding <li> project quality <li> long term projects maintenance <li> bringing legacy projects alive <li> token efficiency in long term </li></ul> |
 
-## **install**
+## **setup**
 
 | one time setup |  |
-|---|---|
+|:---|:---|
 | Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import | if failed: clone repo to `~/.cursor/plugins/local/` -> reload cursor |
 | `/add-plugin pstack` -> `/setup-pstack` | **optional** [pstack](https://github.com/cursor/plugins/tree/main/pstack), for `/poteto-mode` inner loop |
 
 pro tip: in any agent harness, you may ask the agent to setup for you.
 
 | per project setup |  |
-|---|---|
+|:---|:---|
 | `/gdp1-setup-everything` | initial setup, suggested to rerun if gdpstack updated |
 
-## **to use**
+## **how to use**
 
 | main skills |  |
-|---|---|
+|:---|:---|
 | `/game-dev-mode` | give a checkable pass or fail like "Add a double jump so the player can reach high platforms" |
 | `/gdp1-settings` | set effort, set auto eval/edit fun, set project rules |
 | `/gdp6-evalp-full` | full gameplay eval and edit |
@@ -32,7 +32,7 @@ pro tip: in any agent harness, you may ask the agent to setup for you.
 pro tip: after working on a task, consider writing the related permanent features in project-rules.md, so that they won't be changed in the future.
 
 | some useful skills |  |
-|---|---|
+|:---|:---|
 | `/gdp1-setup-everything` | when project info outdated or incorrect |
 | `/gdp2-what-happened` | tell you what, why, and what affected from previous edits |
 | `/gdp4-revamp-inventory`, `/gdp4-revamp-system` | for spaghetti codes revamping |
@@ -71,7 +71,7 @@ flowchart TD
 ### details fyi
 
 | categories | docs |
-|---|---|
+|:---|:---|
 | main | [[1, 2, 3] main work flow](docs/1-work-flow.md) |
 | maps | [[2, 3] map storages](docs/2-map-storage.md) \| [[2, 3] inventory](docs/2-inventory.md) \| [[2, 3] systems map](docs/2-systems-map.md) \| [[3] feature map](docs/2-feature-map.md) |
 | edits | [[2, 3] edit checkpoint](docs/1-edit-checkpoint.md) \| [[2, 3] what happened](docs/2-what-happened.md) |
@@ -85,7 +85,7 @@ flowchart TD
 ## [[-] settings](docs/1-settings.md): `/gdp1-settings` (per project)
 
 | settings | options |  |
-|---|---|---|
+|:---|:---|:---|
 | auto fun eval, edit | true/`*false*` | true if you want more possibilities, ~~i didn't say in what way :)~~ |
 | efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light/medium + sometimes [eval full skill] is enough. ultimate if you are rich </ul> |
 | user's project rules | `[project_folder].gdpstack/rules/project-rules.md` | set your rules for the project |
@@ -93,30 +93,30 @@ flowchart TD
 ## skills (32)
 
 | main flow (1) | |
-|---|---|
+|:---|:---|
 | [`/game-dev-mode`](skills/game-dev-mode/SKILL.md) | to delegate tasks |
 
 | initial (3) | |
-|---|---|
+|:---|:---|
 | [`/gdp1-setup-everything`](skills/gdp1-setup-everything/SKILL.md) | for setup or update (setup, map updates) |
 | [`/gdp1-setup`](skills/gdp1-setup/SKILL.md) | for mdc and initial setup (`.gdpstack/rules/gdpstack.mdc`, `.gdpstack/rules/edit-rules.md`, inventory, system map, settings, project rules). |
 | [`/gdp1-settings`](skills/gdp1-settings/SKILL.md) | to set if flows eval and improve fun; main thread effort; edit project rules |
 
 | view (4) | |
-|---|---|
+|:---|:---|
 | [`/gdp2-view-inventory`](skills/gdp2-view-inventory/SKILL.md) | to read the reusable objects |
 | [`/gdp2-view-feature-map`](skills/gdp2-view-feature-map/SKILL.md) | to read the feature map. |
 | [`/gdp2-view-system-map`](skills/gdp2-view-system-map/SKILL.md) | to read the systems map. |
 | [`/gdp2-what-happened`](skills/gdp2-what-happened/SKILL.md) | to table what changed, why, and what affected |
 
 | index (3) | |
-|---|---|
+|:---|:---|
 | [`/gdp3-update-inventory`](skills/gdp3-update-inventory/SKILL.md) | to scan the project and refresh the inventory (reusable objects) |
 | [`/gdp3-update-feature-map`](skills/gdp3-update-feature-map/SKILL.md) | to scan the project and refresh the feature map (how to play) |
 | [`/gdp3-update-system-map`](skills/gdp3-update-system-map/SKILL.md) | to scan the project and refresh the systems map |
 
 | edit (5) | |
-|---|---|
+|:---|:---|
 | [`/gdp4-revamp-inventory`](skills/gdp4-revamp-inventory/SKILL.md) | to revamp reusable objects |
 | [`/gdp4-revamp-system`](skills/gdp4-revamp-system/SKILL.md) | to revamp systems so each system is written once and every related one uses it |
 | [`/gdp4-more-fun`](skills/gdp4-more-fun/SKILL.md) | psychology and hci adjustments, followed by general fun improvements |
@@ -124,7 +124,7 @@ flowchart TD
 | [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) | to auto improve the game |
 
 | eval playtest (12) |  |
-|---|---|
+|:---|:---|
 | [`/gdp5-eval-inventory`](skills/gdp5-eval-inventory/SKILL.md) | to eval whether objects should be reusable, and whether they are flexible enough |
 | [`/gdp5-eval-system`](skills/gdp5-eval-system/SKILL.md) | to eval whether any system should be separated, or any systems that should be combined |
 | [`/gdp5-eval-rules`](skills/gdp5-eval-rules/SKILL.md) | to eval if the project follow gdpstack edit rules and user's project rules |
@@ -139,7 +139,7 @@ flowchart TD
 | [`/gdp5-evalp-auto`](skills/gdp5-evalp-auto/SKILL.md) | to auto eval or playtest with minimal input |
 
 | eval playtest edit loop (4) | |
-|---|---|
+|:---|:---|
 | [`/gdp6-evalp-light`](skills/gdp6-evalp-light/SKILL.md) | to run the eval set, then rules eval |
 | [`/gdp6-evalp-medium`](skills/gdp6-evalp-medium/SKILL.md) | to run the eval set, then headless playtest set, then auto eval, then rules eval |
 | [`/gdp6-evalp-full`](skills/gdp6-evalp-full/SKILL.md) | to run the eval set, then one playtest set with distinct metric judges, then auto eval, then rules eval |
@@ -152,7 +152,7 @@ loops use an eval-fix subagent until a direct pass with no fix, or until [agent 
 ## agents (2)
 
 | sub agents |  |
-|---|---|
+|:---|:---|
 | [`worker`](agents/worker.md) | editing agent for an assigned task, reads settings and rules before editing |
 | [`playtester`](agents/playtester.md) | spawn playtesters until one direct pass, for each playtester: plays, judges, and fixes until pass |
 
