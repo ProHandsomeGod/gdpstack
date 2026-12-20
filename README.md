@@ -4,11 +4,9 @@ game dev play stack, the game dev flow for any game project. ~~definitely not re
 
 core ideas are project maps & improve edit quality & auto playtest eval.
 
-| goal | good for |
+| goals | good for |
 |---|---|
 | achieve automation for big projects, with: <ul><li> index mapping for memory control <li> systems distinction for edit without reading other systems <li> systems consistency for no redundant systems <li> custom project rules <li> auto evaluation to fix issues before you notice </li></ul> | <ul><li> indie dev <li> vibe coding <li> project quality <li> long term projects maintenance <li> bringing legacy projects alive <li> token efficiency in long term </li></ul> |
-
-to ensure project safety, please use Git for version control.
 
 ## **install**
 
@@ -72,7 +70,7 @@ flowchart TD
 ```
 ### details fyi
 
-| category | docs |
+| categories | docs |
 |---|---|
 | main | [[1, 2, 3] main work flow](docs/1-work-flow.md) |
 | maps | [[2, 3] map storages](docs/2-map-storage.md) \| [[2, 3] inventory](docs/2-inventory.md) \| [[2, 3] systems map](docs/2-systems-map.md) \| [[3] feature map](docs/2-feature-map.md) |
@@ -86,7 +84,7 @@ flowchart TD
 
 ## [[-] settings](docs/1-settings.md): `/gdp1-settings` (per project)
 
-| setting | options |  |
+| settings | options |  |
 |---|---|---|
 | auto fun eval, edit | true/`*false*` | true if you want more possibilities, ~~i didn't say in what way :)~~ |
 | efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light/medium + sometimes [eval full skill] is enough. ultimate if you are rich </ul> |
@@ -96,7 +94,7 @@ flowchart TD
 
 | main flow (1) | |
 |---|---|
-| [`/game-dev-mode`](skills/game-dev-mode/SKILL.md) | for edit |
+| [`/game-dev-mode`](skills/game-dev-mode/SKILL.md) | to delegate tasks |
 
 | initial (3) | |
 |---|---|
@@ -122,7 +120,7 @@ flowchart TD
 | [`/gdp4-revamp-inventory`](skills/gdp4-revamp-inventory/SKILL.md) | to revamp reusable objects |
 | [`/gdp4-revamp-system`](skills/gdp4-revamp-system/SKILL.md) | to revamp systems so each system is written once and every related one uses it |
 | [`/gdp4-more-fun`](skills/gdp4-more-fun/SKILL.md) | psychology and hci adjustments, followed by general fun improvements |
-| [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) | find unused files, isolate, playtest before and after, move back if failed, pending delete if passed (disclaimer: protective measures are in place, 100% safety cannot be guaranteed. review if you afraid!) |
+| [`/gdp4-trash-clean`](skills/gdp4-trash-clean/SKILL.md) | find unused files, isolate, playtest before and after, move back if failed, pending delete if passed |
 | [`/gdp4-auto-improve`](skills/gdp4-auto-improve/SKILL.md) | to auto improve the game |
 
 | eval playtest (12) |  |
@@ -153,7 +151,7 @@ loops use an eval-fix subagent until a direct pass with no fix, or until [agent 
 
 ## agents (2)
 
-| sub agent |  |
+| sub agents |  |
 |---|---|
 | [`worker`](agents/worker.md) | editing agent for an assigned task, reads settings and rules before editing |
 | [`playtester`](agents/playtester.md) | spawn playtesters until one direct pass, for each playtester: plays, judges, and fixes until pass |
@@ -166,6 +164,8 @@ this plugin was developed and tested with:
 - DeepSeek Harness dsh
 
 ## ex
+
+working with agents' disclaimer: protective measures are in place, 100% safety cannot be guaranteed. to ensure project safety, please setup Git for version control.
 
 happy game development! :)
 
