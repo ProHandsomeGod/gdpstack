@@ -8,20 +8,18 @@ core ideas are project maps & improve edit quality & auto playtest eval.
 |:---|:---|
 | achieve automation for big projects, with: <ul><li> index mapping for memory control <li> systems distinction for edit without reading other systems <li> systems consistency for no redundant systems <li> custom project rules <li> auto evaluation to fix issues before you notice </li></ul> | <ul><li> indie dev <li> vibe coding <li> project quality <li> long term projects maintenance <li> bringing legacy projects alive <li> token efficiency in long term </li></ul> |
 
-## **setup**
+## setup
 
-| one time setup |  |
-|:---|:---|
-| Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import | if failed: clone repo to `~/.cursor/plugins/local/` -> reload cursor |
-| `/add-plugin pstack` -> `/setup-pstack` | **optional** [pstack](https://github.com/cursor/plugins/tree/main/pstack), for `/poteto-mode` inner loop |
+### one time setup
+- Cursor: Customize -> Plugins -> +Add -> From GitHub Repository -> [this repo's link](https://github.com/ProHandsomeGod/gdpstack) -> Import
+    - if failed: clone repo to `~/.cursor/plugins/local/` -> reload cursor
+    - **optional** `/add-plugin pstack` -> `/setup-pstack` [pstack](https://github.com/cursor/plugins/tree/main/pstack), for `/poteto-mode` inner loop
+- any harness: you may ask agent to setup for you.
 
-pro tip: in any agent harness, you may ask the agent to setup for you.
+### per project setup
+`/gdp1-setup` initial setup, suggested to rerun if gdpstack updated
 
-| per project setup |  |
-|:---|:---|
-| `/gdp1-setup` | initial setup, suggested to rerun if gdpstack updated |
-
-## **how to use**
+## how to use
 
 | main skills |  |
 |:---|:---|
@@ -40,9 +38,9 @@ pro tip: after working on a task, consider writing the related permanent feature
 | `/gdp4-trash-clean` | isolate trashes, hold for your delete by default |
 | `/gdp6-evalp-ultimate` | strict and heavy gameplay eval and edit |
 
-if you are goldfish, just remember [`/game-dev-mode` + what you want] when editing, and `/gdp6-evalp-full` when the project is a mess.
+more in the `skills` section.
 
-if you have a decent understanding of your project, consider reviewing the `skills` section and call them individually (could save tokens and better results, depends on your purpose).
+if you are goldfish, just remember [`/game-dev-mode` + what you want] when editing, and `/gdp6-evalp-full` when the project is a mess.
 
 ## work flow
 
@@ -52,33 +50,32 @@ in short, the flow is [1] prepare -> [2] edit -> [3] eval.
 
 ```mermaid
 flowchart TD
-    A["/game-dev-mode"] --> |"[1] prepare"| R["read settings, project rules, gdpstack rules"]
-    R --> |"[2] edit"| C{"effort level? ez task? pstack available?"}
-    C -->|medium / full / ultimate| D["write inner-loop.md"]
-    D --> E{"/poteto-mode tasks"}
-    C -->|"minimal / light | ez"| E2{"do the tasks"}
-    E -->|done| W["maps updates"]
-    E2 -->|done| W
-    W --> |"[3] eval"| G{"effort level?"}
-    G -->|minimal| I["output, cleanup"]
-    G -->|light / medium / full / ultimate| J{"evals and playtests on blast radius"}
-    J -->|finished after a fix| JNEW["spawn new subagent"]
-    JNEW --> J
-    J -->|cannot playtest| I
-    J -->|pass, no fix| I
-    I --> CU["finish"]
+    gdm["/game-dev-mode"] --> |"[1] prepare"| read["read settings, project rules, gdpstack rules"]
+
+    read --> |"[2] edit"| setting{"effort setting? ez task? pstack?"}
+    setting -->|"minimal / light | ez"| task["do the tasks"]
+    setting -->|medium / full / ultimate| inner["write inner-loop.md"]
+    inner --> poteto["/poteto-mode tasks"]
+    task --> map["maps updates"]
+    poteto --> map
+
+    map --> |"[3] eval"| setting2{"effort setting?"}
+    setting2 -->|minimal| output["output"]
+    setting2 -->|light / medium / full / ultimate| eval["evals and playtests on blast radius, then fix"]
+    eval --> output
+    output --> fin["cleanup"]
 ```
 ### details fyi
 
-| categories | docs |
+| categories | md docs |
 |:---|:---|
 | main | [[1, 2, 3] main work flow](docs/1-work-flow.md) |
 | maps | [[2, 3] map storages](docs/2-map-storage.md) \| [[2, 3] inventory](docs/2-inventory.md) \| [[2, 3] systems map](docs/2-systems-map.md) \| [[3] feature map](docs/2-feature-map.md) |
-| edits | [[2, 3] edit checkpoint](docs/1-edit-checkpoint.md) \| [[2, 3] what happened](docs/2-what-happened.md) |
-| eval / playtest | [[3] verify playtest](docs/3-verify-playtest.md) \| [[3] feel & fun](docs/3-feel-fun.md) \| [[3] light eval](docs/3-light-test.md) \| [[3] medium eval](docs/3-medium-test.md) \| [[3] full eval](docs/3-full-test.md) \| [[3] ultimate eval](docs/4-ultimate.md) |
-| ex | [[-] trash clean](docs/4-trash-clean.md) |
+| edits | [[2, 3] edit checkpoint](docs/3-edit-checkpoint.md) \| [[2, 3] what happened](docs/3-what-happened.md) |
+| eval / playtest | [[3] verify playtest](docs/4-verify-playtest.md) \| [[3] feel & fun](docs/4-feel-fun.md) \| [[3] light eval](docs/5-light-test.md) \| [[3] medium eval](docs/5-medium-test.md) \| [[3] full eval](docs/5-full-test.md) \| [[3] ultimate eval](docs/5-ultimate.md) |
+| ex | [[-] trash clean](docs/6-trash-clean.md) |
 
-- three maps: reusable objects (e.g. Godot node scenes, Unity prefabs), systems / functions, how player control the game
+- three maps: reusable objects (e.g. Godot node scenes, Unity prefabs) | systems / functions | how player control the game
 - before an edit: local git snapshot, roll back if the game breaks. does not need GitHub
 - playtest: headless -> driver+video -> real-time control playtest
 
@@ -86,9 +83,9 @@ flowchart TD
 
 | settings | options |  |
 |:---|:---|:---|
-| auto fun eval, edit | true/`*false*` | true if you want more possibilities, ~~i didn't say in what way :)~~ |
+| auto fun eval & edit | true/`*false*` | true if you want more possibilities, ~~i didn't say in what way :)~~ |
 | efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light/medium + sometimes [eval full skill] is enough. ultimate if you are rich </ul> |
-| user's project rules | `[project_folder].gdpstack/rules/project-rules.md` | set your rules for the project |
+| user's project rules | `<project_folder>.gdpstack/rules/project-rules.md` | set your rules for the project |
 
 ## skills (31)
 
@@ -150,7 +147,7 @@ loops use an eval-fix subagent until a direct pass with no fix, or until [agent 
 
 ## agents (2)
 
-| sub agents |  |
+| subagents |  |
 |:---|:---|
 | [`worker`](agents/worker.md) | editing agent for an assigned task, reads settings and rules before editing |
 | [`playtester`](agents/playtester.md) | spawn playtesters until one direct pass, for each playtester: plays, judges, and fixes until pass |

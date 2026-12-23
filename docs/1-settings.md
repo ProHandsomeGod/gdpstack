@@ -1,25 +1,35 @@
 # settings
 
-two project settings live at `.gdpstack/rules/settings.md`. change them with `/gdp1-settings`.
+change them with `/gdp1-settings`, settings at `<project folder>/.gdpstack/rules/settings.md`. 
 
-user project rules live at `.gdpstack/rules/project-rules.md`. setup writes that file only when it is missing, and never overwrites it. `/gdp1-settings` shows the path and the current text, and can help edit that file when you ask: it asks first, writes concise, keeps every request, drops a rule only if you said to remove it, and never silently rewrites. a missing or empty file means no extra user rules. user rules add constraints. they cannot waive gdpstack gates.
+## options
 
-- feel fun eval and edits in every flow that contains them:
-  - true or false.
-  - default false.
-- main thread effort: minimal, light, medium, full, or ultimate.
-  - minimal: after the task-done check, `/gdp2-what-happened`, and the map patch, no gdp6 playtest hook. never call `/poteto-mode`.
-  - light: after the task, `/gdp6-evalp-light` on the blast radius. never call `/poteto-mode`.
-  - medium: after the task, `/gdp6-evalp-medium` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
-  - full: after the task, `/gdp6-evalp-full` on the blast radius. call `/poteto-mode` when pstack is available and the task is not an easy fast task.
-  - ultimate: after the task, `/gdp6-evalp-ultimate` on the blast radius. always call `/poteto-mode` when pstack is available. a distinct `/gdp6-evalp-ultimate` call stays a full-map pre-release check.
-  - default light.
-- project rules, settings.
+| settings | option/`*default*` |
+|:---|:---|
+| auto fun eval & edit | true/`*false*` |
+| efforts | minimal/`*light*`/medium/full/ultimate |
+| user's project rules | `<project_folder>.gdpstack/rules/project-rules.md` |
 
-an easy fast task is a typo fix, a small local change in an existing file, a copy or rename with no behavior change, or a value tweak that does not add a system, a reusable object, or a new control path. any new system, new reusable object, new control path, or behavior change across more than one file is not an easy fast task. if pstack is missing, the worker agent always does the task without `/poteto-mode`.
+## descriptions
 
-from `/game-dev-mode`, light through ultimate are blast-radius scoped. recompute the blast radius after every edit, including inside eval and playtest loops. distinct skill calls with no declared scope still use the whole project. a user-declared scope on a direct evalp call still wins for that call.
+auto fun eval & edit:
+- when feel fun is off, skip the feel fun eval and fun improvement.
+- you can still call `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` directly.
 
-when feel fun is off, those flows skip the feel fun evalp and `/gdp4-more-fun`. you can still call `/gdp5-evalp-feel-fun` or `/gdp4-more-fun` directly.
+efforts:
+- game dev mode: on blast radius
+- project eval skills: on full project or user's input scope.
+---
+- minimal: only the task (with output what happened, update maps).
+- light: after the task, light eval.
+- medium: after the task, medium eval. call `/poteto-mode` when pstack is available and the task is not easy.
+- full: after the task, full eval. call `/poteto-mode` when pstack is available and the task is not easy.
+- ultimate: after the task, ultimate eval. always call `/poteto-mode` when pstack is available.
 
-`/game-dev-mode` reads these settings, project-rules, edit-rules, and the project `.mdc` before it spawns the `worker` agent. the worker reads settings, project-rules, and edit-rules again on spawn before it edits. see [work flow](1-work-flow.md).
+user's project rules:
+- edit the file: at `<project folder>/.gdpstack/rules/project-rules.md`.
+
+## ex
+
+- `/game-dev-mode` reads these settings, project-rules, edit-rules, and the project `.mdc`.
+- subagents reads settings, project-rules, and edit-rules again before it edits.
