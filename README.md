@@ -84,7 +84,7 @@ flowchart TD
 | settings | options |  |
 |:---|:---|:---|
 | auto fun eval & edit | true/`*false*` | true if you want more possibilities, ~~i didn't say in what way :)~~ |
-| efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light/medium + sometimes [eval full skill] is enough. ultimate if you are rich </ul> |
+| efforts | minimal/`*light*`/medium/full/ultimate | <ul><li> eval/playtest effort, `/poteto-mode` calling <li> normally, minimal/light + sometimes [full eval skill] is enough. ultimate if you are rich </ul> |
 | user's project rules | `<project_folder>.gdpstack/rules/project-rules.md` | set your rules for the project |
 
 ## skills (31)

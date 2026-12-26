@@ -7,13 +7,13 @@ description: present the project's reusable objects inventory.
 
 Run this in the game project, not in the gdpstack plugin folder. This skill only reads and presents the current inventory. Do not modify the project, and do not modify the inventory (the entry file, mid-indexes, `leaves/`, or `unused.md` under `.gdpstack/maps/inventory/`).
 
-The inventory is entered at `.gdpstack/maps/inventory/inventory.md`. It must list every reusable object in the project. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. On other engines, use the equivalent reusable objects. Layout, split, and read rules are in `skills-common/map-storage.md`.
+The inventory is entered at `.gdpstack/maps/inventory/INDEX.md`. It must list every reusable object in the project. In Godot, reusable objects are node scenes / placeable reusable objects, not every file under `assets/`. On other engines, use the equivalent reusable objects. Layout, split, and read rules are in `skills-common/map-storage.md`.
 
 Understand both the single-file and the type-tree shapes. Unused, if present, is `unused.md` in the inventory top folder, not in `leaves/`.
 
 ## read and present
 
-1. Always start at `.gdpstack/maps/inventory/inventory.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `inventory/` folder, including all of `leaves/`. If that home is missing but the old root `.gdpstack/maps/inventory.md` is still beside the folder, say the root is at the old location and point to `/gdp3-update-inventory`. You may present that file so the caller is not stuck. Do not migrate from this skill.
+1. Always start at `.gdpstack/maps/inventory/INDEX.md` if it exists. Open only the path you need (mid-indexes in that folder, then the leaf in `leaves/`). Do not read the whole `inventory/` folder, including all of `leaves/`. If that home is missing but the old root `.gdpstack/maps/INDEX.md` is still beside the folder, say the root is at the old location and point to `/gdp3-update-inventory`. You may present that file so the caller is not stuck. Do not migrate from this skill.
 2. Present the current index (types and paths), not every leaf body. Tell the caller how to open a branch. If the map is still a single entry file, present the index, then the per-object entries (Where, What it is, Users, Variants, Exceptions or notes).
 3. Do not invent entries in the reply to make the inventory look complete.
 
